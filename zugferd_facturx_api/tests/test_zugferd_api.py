@@ -2,6 +2,7 @@ import base64
 import hashlib
 import hmac
 import sys
+import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
@@ -63,7 +64,7 @@ def test_auth_and_paddle_webhook(monkeypatch):
 
     monkeypatch.setenv("PADDLE_WEBHOOK_SECRET", "pdl_test_secret")
     body = b'{"event_type":"subscription.created"}'
-    ts = "1700000000"
+    ts = str(int(time.time()))
     sig = hmac.new(b"pdl_test_secret", f"{ts}:".encode() + body, hashlib.sha256).hexdigest()
     r_ok = client.post("/webhooks/paddle", content=body, headers={"paddle-signature": f"ts={ts};h1={sig}"})
     assert r_ok.status_code == 200

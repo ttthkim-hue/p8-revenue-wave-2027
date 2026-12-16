@@ -1,9 +1,10 @@
 from __future__ import annotations
 
-import hashlib
 import hmac
 import os
 from fastapi import Header, HTTPException, status
+
+from upgrades.paddle_x402_guard import verify_paddle_signature_v2
 
 
 def verify_api_access(
@@ -24,14 +25,19 @@ def verify_api_access(
     raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Missing or invalid API key")
 
 
-def verify_paddle_signature(raw_body: bytes, paddle_signature: str | None, secret: str) -> bool:
-    if not paddle_signature or not secret:
-        return False
-    parts = dict(item.split("=", 1) for item in paddle_signature.split(";") if "=" in item)
-    ts = parts.get("ts")
-    h1 = parts.get("h1")
-    if not ts or not h1:
-        return False
-    signed_payload = f"{ts}:".encode("utf-8") + raw_body
-    digest = hmac.new(secret.encode("utf-8"), signed_payload, hashlib.sha256).hexdigest()
-    return hmac.compare_digest(digest, h1)
+def verify_paddle_signature(
+    raw_body: bytes,
+    paddle_signature: str | None,
+    secret: str,
+    *,
+    tolerance_sec: int = 300,
+    now_ts: int | None = None,
+) -> bool:
+    res = verify_paddle_signature_v2(
+        raw_body,
+        paddle_signature,
+        secret,
+        tolerance_sec=tolerance_sec,
+        now_ts=now_ts,
+    )
+    return res.valid
