@@ -3,6 +3,7 @@
 [![P8 Revenue Wave CI/CD](https://github.com/ttthkim-hue/p8-revenue-wave-2027/actions/workflows/revenue_ci_cd.yml/badge.svg)](https://github.com/ttthkim-hue/p8-revenue-wave-2027/actions/workflows/revenue_ci_cd.yml)
 [![Apify Store — AgentBill Guard MCP](https://img.shields.io/badge/Apify%20Store-AgentBill%20Guard%20MCP-00c853)](https://apify.com/ttthkim/p8-revenue-wave-2027)
 [![Live Validators](https://img.shields.io/badge/Live%20Tools-meshforge--wasm--pseo.pages.dev-38bdf8)](https://meshforge-wasm-pseo.pages.dev/)
+[![Glama MCP Server](https://glama.ai/mcp/servers/ttthkim-hue/p8-revenue-wave-2027/badges/score.svg)](https://glama.ai/mcp/servers/ttthkim-hue/p8-revenue-wave-2027)
 
 Zero-upload browser validators, GitHub Actions, Apify Pay-Per-Event MCP server, and commercial B2B APIs for EU regulatory compliance and 3D asset pipelines — backed by live **Paddle Billing** checkout and **Cloudflare Workers KV** instant license provisioning.
 
@@ -49,3 +50,5 @@ node --test paddle_license_worker/test_license_worker.mjs
 - **EN 16931 / ZUGFeRD**: [BR-DE-15 Buyer Reference](https://meshforge-wasm-pseo.pages.dev/errors/br-de-15-buyer-reference-error.html) · [BR-DE-16 Seller VAT ID](https://meshforge-wasm-pseo.pages.dev/errors/br-de-16-seller-tax-id-error.html) · [BR-CO-10 Line Net Sum](https://meshforge-wasm-pseo.pages.dev/errors/br-co-10-line-net-sum-mismatch.html)
 - **EAA PDF/UA Matterhorn**: [01-001 Untagged Content](https://meshforge-wasm-pseo.pages.dev/errors/matterhorn-01-001-untagged-real-content.html) · [01-005 MarkInfo](https://meshforge-wasm-pseo.pages.dev/errors/matterhorn-01-005-missing-markinfo.html) · [06-002 XMP Title](https://meshforge-wasm-pseo.pages.dev/errors/matterhorn-06-002-missing-xmp-title.html)
 - **EU CRA & BSI TR-03183-2**: [CRA Annex I SBOM](https://meshforge-wasm-pseo.pages.dev/errors/eu-cra-annex-i-sbom-cyclonedx-validator.html) · [BSI TR-03183-2](https://meshforge-wasm-pseo.pages.dev/errors/bsi-tr-03183-2-sbom-compliance-checker.html) · [GitHub Action (`cra-gate` v1.0.0)](https://github.com/ttthkim-hue/cra-gate)
+
+- **MeshForge 3D QA Gate (`meshforge-qa-gate`)**: [GitHub Action](https://github.com/ttthkim-hue/meshforge-qa-gate) · [Superhive MeshForge-RS](https://superhivemarket.com/creator/products/meshforge-rs)
