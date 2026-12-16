@@ -1,0 +1,3 @@
+name = "c2pa-verify-x402"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"

@@ -1,0 +1,9 @@
+{
+  "name": "p8-apify-mcp-actors",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Pay-Per-Event MCP-ready Apify vertical actors",
+  "scripts": {
+    "test": "node --test test_actors.mjs"
+  }
+}
