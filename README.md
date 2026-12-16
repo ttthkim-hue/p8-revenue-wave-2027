@@ -43,3 +43,9 @@ pip install -r zugferd_facturx_api/requirements.txt
 pytest -q
 node --test paddle_license_worker/test_license_worker.mjs
 ```
+
+## Top Compliance Error Diagnostics (30 Free Guides)
+
+- **EN 16931 / ZUGFeRD**: [BR-DE-15 Buyer Reference](https://meshforge-wasm-pseo.pages.dev/errors/br-de-15-buyer-reference-error.html) · [BR-DE-16 Seller VAT ID](https://meshforge-wasm-pseo.pages.dev/errors/br-de-16-seller-tax-id-error.html) · [BR-CO-10 Line Net Sum](https://meshforge-wasm-pseo.pages.dev/errors/br-co-10-line-net-sum-mismatch.html)
+- **EAA PDF/UA Matterhorn**: [01-001 Untagged Content](https://meshforge-wasm-pseo.pages.dev/errors/matterhorn-01-001-untagged-real-content.html) · [01-005 MarkInfo](https://meshforge-wasm-pseo.pages.dev/errors/matterhorn-01-005-missing-markinfo.html) · [06-002 XMP Title](https://meshforge-wasm-pseo.pages.dev/errors/matterhorn-06-002-missing-xmp-title.html)
+- **EU CRA & BSI TR-03183-2**: [CRA Annex I SBOM](https://meshforge-wasm-pseo.pages.dev/errors/eu-cra-annex-i-sbom-cyclonedx-validator.html) · [BSI TR-03183-2](https://meshforge-wasm-pseo.pages.dev/errors/bsi-tr-03183-2-sbom-compliance-checker.html) · [GitHub Action (`cra-gate` v1.0.0)](https://github.com/ttthkim-hue/cra-gate)
