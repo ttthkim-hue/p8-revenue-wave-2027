@@ -5,6 +5,7 @@ import os
 from fastapi import Header, HTTPException, status
 
 from upgrades.paddle_x402_guard import verify_paddle_signature_v2
+from .license_store import check_license_key
 
 
 def verify_api_access(
@@ -19,8 +20,12 @@ def verify_api_access(
             return "rapidapi"
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid RapidAPI proxy secret")
 
-    if x_api_key and x_api_key in expected_keys:
-        return "api_key"
+    if x_api_key:
+        if x_api_key in expected_keys:
+            return "api_key"
+        dyn = check_license_key(x_api_key)
+        if dyn.get("valid"):
+            return f"paddle_license:{dyn.get('product_code')}"
 
     raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Missing or invalid API key")
 

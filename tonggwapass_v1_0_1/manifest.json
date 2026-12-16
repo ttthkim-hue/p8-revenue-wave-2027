@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "TonggwaPass Seller Guard Pro",
+  "version": "1.0.1",
+  "description": "Real-time MFDS 2026 & KC/FDA prohibited claim highlighter for Korean e-commerce editors.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://sell.smartstore.naver.com/*", "https://wing.coupang.com/*"],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://sell.smartstore.naver.com/*", "https://wing.coupang.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

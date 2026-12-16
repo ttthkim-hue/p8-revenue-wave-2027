@@ -1,0 +1,11 @@
+name = "p8-paddle-license-worker"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+
+# Bind a Cloudflare KV namespace before production deploy:
+# [[kv_namespaces]]
+# binding = "LICENSES_KV"
+# id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+[vars]
+ENVIRONMENT = "production"

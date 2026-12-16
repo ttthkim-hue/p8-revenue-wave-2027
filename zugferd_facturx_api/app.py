@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import base64
 import hashlib
+import json
 import os
 from decimal import Decimal
 from typing import List, Optional
@@ -9,11 +10,13 @@ from typing import List, Optional
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from pydantic import BaseModel, Field
 
+from pdfua_fix.remediate import audit_pdfua, patch_pdfua_minimal
 from .auth import verify_api_access, verify_paddle_signature
 from .en16931 import InvoiceInput, InvoiceLine, build_en16931_xml, validate_en16931_xml
+from .license_store import check_license_key, upsert_license_from_paddle
 from .pdfa3 import build_pdfa3_with_embedded_xml, extract_embedded_xml
 
-app = FastAPI(title="ZUGFeRD / Factur-X EN 16931 API", version="1.0.0")
+app = FastAPI(title="ZUGFeRD / Factur-X & PDF/UA Commercial API", version="1.1.0")
 
 
 class LineItemReq(BaseModel):
@@ -45,9 +48,20 @@ class ValidatePayloadReq(BaseModel):
     xml_base64: Optional[str] = None
 
 
+class PdfUaReq(BaseModel):
+    pdf_base64: str
+    lang: str = "en-US"
+    title: str = "Accessible Document"
+
+
+class LicenseVerifyReq(BaseModel):
+    license_key: str
+    product_code: Optional[str] = None
+
+
 @app.get("/health")
 def health():
-    return {"status": "ok", "service": "zugferd-facturx-api", "en16931": True}
+    return {"status": "ok", "service": "p8-commercial-api", "en16931": True, "pdfua": True}
 
 
 @app.post("/v1/generate")
@@ -113,10 +127,45 @@ def validate_einvoice(req: ValidatePayloadReq, caller: str = Depends(verify_api_
     raise HTTPException(status_code=400, detail="Provide either pdf_base64 or xml_base64")
 
 
+@app.post("/v1/pdfua/audit")
+def pdfua_audit(req: PdfUaReq, caller: str = Depends(verify_api_access)):
+    pdf_bytes = base64.b64decode(req.pdf_base64)
+    res = audit_pdfua(pdf_bytes)
+    return {"caller": caller, "compliant": res.compliant, "missing_rules": res.missing_rules}
+
+
+@app.post("/v1/pdfua/remediate")
+def pdfua_remediate(req: PdfUaReq, caller: str = Depends(verify_api_access)):
+    pdf_bytes = base64.b64decode(req.pdf_base64)
+    try:
+        fixed = patch_pdfua_minimal(pdf_bytes, lang=req.lang, title=req.title)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
+    after = audit_pdfua(fixed)
+    return {
+        "caller": caller,
+        "compliant": after.compliant,
+        "missing_rules": after.missing_rules,
+        "pdf_base64": base64.b64encode(fixed).decode("ascii"),
+        "pdf_sha256": hashlib.sha256(fixed).hexdigest(),
+    }
+
+
+@app.post("/v1/license/verify")
+def license_verify(req: LicenseVerifyReq):
+    res = check_license_key(req.license_key, expected_product=req.product_code)
+    if not res.get("valid"):
+        raise HTTPException(status_code=403, detail=res)
+    return res
+
+
 @app.post("/webhooks/paddle")
 async def paddle_webhook(request: Request, paddle_signature: Optional[str] = Header(default=None)):
     raw = await request.body()
     secret = os.getenv("PADDLE_WEBHOOK_SECRET", "")
     if not verify_paddle_signature(raw, paddle_signature, secret):
         raise HTTPException(status_code=401, detail="Invalid Paddle signature")
-    return {"received": True}
+    payload = json.loads(raw.decode("utf-8"))
+    signing_secret = os.getenv("LICENSE_SIGNING_SECRET", secret)
+    provisioned = upsert_license_from_paddle(payload, signing_secret)
+    return {"received": True, **provisioned}
