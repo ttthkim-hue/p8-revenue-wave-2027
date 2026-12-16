@@ -1,25 +1,40 @@
 # P8 Compliance & MeshForge Commercial Suite
 
 [![P8 Revenue Wave CI/CD](https://github.com/ttthkim-hue/p8-revenue-wave-2027/actions/workflows/revenue_ci_cd.yml/badge.svg)](https://github.com/ttthkim-hue/p8-revenue-wave-2027/actions/workflows/revenue_ci_cd.yml)
+[![Apify Store — AgentBill Guard MCP](https://img.shields.io/badge/Apify%20Store-AgentBill%20Guard%20MCP-00c853)](https://apify.com/ttthkim/p8-revenue-wave-2027)
+[![Live Validators](https://img.shields.io/badge/Live%20Tools-meshforge--wasm--pseo.pages.dev-38bdf8)](https://meshforge-wasm-pseo.pages.dev/)
 
-Zero-upload browser validators, GitHub Actions, and commercial B2B APIs for EU regulatory compliance and 3D asset pipelines.
+Zero-upload browser validators, GitHub Actions, Apify Pay-Per-Event MCP server, and commercial B2B APIs for EU regulatory compliance and 3D asset pipelines — backed by live **Paddle Billing** checkout and **Cloudflare Workers KV** instant license provisioning.
 
-## Live Tools & Landing Pages (Cloudflare Pages)
+## Live Tools & Instant Checkout (Cloudflare Pages)
 
-- **Compliance & 3D Hub**: https://meshforge-wasm-pseo.pages.dev/
-- **ZUGFeRD / Factur-X EN 16931 Validator**: https://meshforge-wasm-pseo.pages.dev/zugferd-facturx.html
-- **EAA PDF/UA-1 Accessibility Auditor**: https://meshforge-wasm-pseo.pages.dev/pdfua-accessibility.html
-- **EU CRA SBOM Gate (`cra-gate`)**: https://meshforge-wasm-pseo.pages.dev/eu-cra-sbom-action.html
+- **Compliance & 3D Hub + License Verifier**: https://meshforge-wasm-pseo.pages.dev/
+- **ZUGFeRD 2.3 / Factur-X EN 16931 Validator ($29/mo API)**: https://meshforge-wasm-pseo.pages.dev/zugferd-facturx.html
+- **EAA PDF/UA-1 Accessibility Auditor ($19/mo API)**: https://meshforge-wasm-pseo.pages.dev/pdfua-accessibility.html
+- **EU CRA SBOM Gate (`cra-gate`, Free OSS / $49/mo Pro)**: https://meshforge-wasm-pseo.pages.dev/eu-cra-sbom-action.html
+- **AgentBill Guard MCP (Apify Store)**: https://apify.com/ttthkim/p8-revenue-wave-2027
 
 ## Products & Pricing
 
-| Module | Purpose | Free / OSS | Commercial Tier |
+| Module | Purpose | Free / OSS | Commercial Tier (Live Paddle) |
 | :--- | :--- | :--- | :--- |
 | `zugferd_facturx_api` | EN 16931 CII XML + PDF/A-3 e-invoicing | In-browser XML builder | **$29/mo** REST API |
 | `pdfua_fix` | EAA PDF/UA-1 accessibility remediation | In-browser PDF audit | **$19/mo** REST API |
-| `cra-gate` | EU CRA & BSI TR-03183-2 SBOM GitHub Action | MIT OSS Action | **$49/mo** Team VEX |
-| `apify_mcp_actors` | SaaS pricing diff, EU DPP/GPSR, review painpoints | Open-source MCP router | Pay-Per-Event Apify |
-| `paddle_license_worker` | HMAC-SHA256 Paddle webhook & KV license store | Included | Cloudflare Workers |
+| `cra-gate` / MeshForge Pro | EU CRA & BSI TR-03183-2 SBOM + 3D QA | MIT OSS Action + WASM | **$49/mo** Pro Suite |
+| `agentbill-apify-mcp` | AI Agent billing guardrails & SaaS pricing MCP | Open-source MCP server | **Pay-Per-Event** on Apify Store |
+| `paddle_license_worker` | HMAC-SHA256 Paddle webhook & KV license store | Included | Cloudflare Workers (`p8-paddle-license-worker`) |
+
+## MCP Client Quickstart (`AgentBill Guard MCP`)
+
+```json
+{
+  "mcpServers": {
+    "agentbill-guard": {
+      "url": "https://apify.com/ttthkim/p8-revenue-wave-2027"
+    }
+  }
+}
+```
 
 ## Quickstart (Local API & Tests)
 

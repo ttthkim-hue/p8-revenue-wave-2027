@@ -1,9 +1,11 @@
 # P8 Compliance & MeshForge WASM Tools
-> Client-side regulatory validators and commercial B2B compliance APIs.
+> Client-side EU regulatory validators, Apify Pay-Per-Event MCP server, and commercial B2B compliance APIs with instant Paddle checkout & Cloudflare KV license provisioning.
 
-- Hub & GLB/STL WASM Inspector: https://meshforge-wasm-pseo.pages.dev/
-- ZUGFeRD / Factur-X EN 16931 XML Builder & Validator ($29/mo API): https://meshforge-wasm-pseo.pages.dev/zugferd-facturx.html
+- Hub, Live Paddle Checkout & License Verifier: https://meshforge-wasm-pseo.pages.dev/
+- ZUGFeRD 2.3 / Factur-X EN 16931 XML Builder & Validator ($29/mo API): https://meshforge-wasm-pseo.pages.dev/zugferd-facturx.html
 - EAA PDF/UA-1 Accessibility Preflight Auditor ($19/mo API): https://meshforge-wasm-pseo.pages.dev/pdfua-accessibility.html
-- EU CRA SBOM Validator & GitHub Action (Free OSS / $49/mo Team): https://meshforge-wasm-pseo.pages.dev/eu-cra-sbom-action.html
+- EU CRA SBOM Validator & GitHub Action (Free OSS / $49/mo Pro): https://meshforge-wasm-pseo.pages.dev/eu-cra-sbom-action.html
+- AgentBill Guard MCP (Apify Store Pay-Per-Event): https://apify.com/ttthkim/p8-revenue-wave-2027
+- License Verification Endpoint: https://p8-paddle-license-worker.ttthkim.workers.dev/v1/license/verify
 - GitHub Monorepo: https://github.com/ttthkim-hue/p8-revenue-wave-2027
 - EU CRA Action Repo: https://github.com/ttthkim-hue/cra-gate

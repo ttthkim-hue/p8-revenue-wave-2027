@@ -3,11 +3,24 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>ZUGFeRD 2.3 &amp; Factur-X EN 16931 XML Generator &amp; Validator</title>
-  <meta name="description" content="Free client-side EN 16931 ZUGFeRD / Factur-X CII XML generator and VAT arithmetic validator. Upgrade to $29/mo REST API for PDF/A-3 embedding."/>
+  <title>ZUGFeRD 2.3 &amp; Factur-X EN 16931 XML Generator &amp; Validator ($29/mo API)</title>
+  <meta name="description" content="Free zero-upload EN 16931 ZUGFeRD 2.3 / Factur-X CII XML generator and VAT arithmetic validator for Germany &amp; France e-invoicing. Instant $29/mo REST API for PDF/A-3 embedding."/>
   <link rel="canonical" href="https://meshforge-wasm-pseo.pages.dev/zugferd-facturx.html"/>
+  <script src="https://cdn.paddle.com/paddle/v2/paddle.js" defer></script>
+  <script src="/p8-checkout.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ZUGFeRD 2.3 / Factur-X EN 16931 Validator & API",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web, REST API",
+    "url": "https://meshforge-wasm-pseo.pages.dev/zugferd-facturx.html",
+    "offers": {"@type": "Offer", "name": "ZUGFeRD / Factur-X Pro API", "price": "29", "priceCurrency": "USD"}
+  }
+  </script>
   <style>
-    :root{--bg:#0b1120;--card:#111827;--border:#1f2937;--text:#e5e7eb;--muted:#9ca3af;--accent:#38bdf8}
+    :root{--bg:#0b1120;--card:#111827;--border:#1f2937;--text:#e5e7eb;--muted:#9ca3af;--accent:#38bdf8;--green:#34d399}
     *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;line-height:1.6}
     header{border-bottom:1px solid var(--border);padding:14px 24px;display:flex;gap:16px;align-items:center;justify-content:space-between;max-width:960px;margin:0 auto}
     header a{color:var(--text);text-decoration:none;font-size:14px}
@@ -17,17 +30,19 @@
     label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
     input{width:100%;padding:8px 10px;border-radius:6px;border:1px solid var(--border);background:#020617;color:var(--text)}
     button,.btn{padding:10px 16px;border-radius:6px;border:0;background:var(--accent);color:#0b1120;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block;font-size:14px}
+    .btn.green{background:var(--green);color:#022c22}
+    .btn.sec{background:transparent;color:var(--accent);border:1px solid var(--accent)}
     pre{background:#020617;border:1px solid var(--border);padding:14px;border-radius:8px;overflow:auto;font-size:12px;color:#cbd5e1}
   </style>
 </head>
 <body>
   <header>
     <a href="/"><strong>&larr; P8 Compliance Hub</strong></a>
-    <nav style="display:flex;gap:14px"><a href="/pdfua-accessibility.html">PDF/UA</a><a href="/eu-cra-sbom-action.html">EU CRA</a></nav>
+    <nav style="display:flex;gap:14px"><a href="/pdfua-accessibility.html">PDF/UA</a><a href="/eu-cra-sbom-action.html">EU CRA</a><a href="/#license-verify">Verify Key</a></nav>
   </header>
   <main>
-    <h1>EN 16931 ZUGFeRD / Factur-X XML Generator &amp; Validator</h1>
-    <p style="color:var(--muted)">Validate line totals, VAT arithmetic, and generate Cross-Industry Invoice (CII) XML locally in your browser. Need automated PDF/A-3 embedding? Use the <strong>$29/mo REST API</strong>.</p>
+    <h1>EN 16931 ZUGFeRD 2.3 / Factur-X XML Generator &amp; Validator</h1>
+    <p style="color:var(--muted)">Validate line totals, VAT arithmetic, and generate Cross-Industry Invoice (CII) XML locally in your browser with zero file uploads. Need automated PDF/A-3 embedding for Germany &amp; France B2B e-invoicing? Activate the <strong>$29/mo REST API</strong> instantly.</p>
     <section class="card">
       <div class="row">
         <div><label>Invoice Number (BT-1)</label><input id="invNo" value="INV-2026-1001"/></div>
@@ -41,7 +56,8 @@
       </div>
       <div style="margin-top:16px;display:flex;gap:12px;flex-wrap:wrap;align-items:center">
         <button id="genBtn">Generate &amp; Validate CII XML</button>
-        <a class="btn" style="background:transparent;color:var(--accent);border:1px solid var(--accent)" href="mailto:ttthkim@gmail.com?subject=ZUGFeRD%20Factur-X%20Pro%20API%20Key%20(%2429%2Fmo)">Get $29/mo PDF/A-3 API Key</a>
+        <button class="btn sec" id="copyXmlBtn">Copy XML</button>
+        <button class="btn green" data-paddle-plan="zugferd">Subscribe $29/mo — Instant API Key</button>
       </div>
     </section>
     <section class="card">
@@ -50,11 +66,10 @@
       <pre id="xmlOut"></pre>
     </section>
     <section class="card">
-      <h2 style="margin-top:0;font-size:16px">REST API Quickstart ($29/mo)</h2>
-      <pre>curl -X POST https://api.p8compliance.dev/v1/generate \
-  -H "x-api-key: ZF-PRO-YOUR-KEY" \
+      <h2 style="margin-top:0;font-size:16px">REST API Quickstart ($29/mo — Instant Provisioning via Paddle)</h2>
+      <pre>curl -X POST https://p8-paddle-license-worker.ttthkim.workers.dev/v1/license/verify \
   -H "content-type: application/json" \
-  -d '{"invoice_number":"INV-2026-1001","issue_date_yyyymmdd":"20261216","seller_name":"MeshForge GmbH","seller_vat_id":"DE123456789","buyer_name":"Acme SAS","lines":[{"line_id":"1","name":"Consulting","quantity":"2","unit_price":"100.00","vat_rate_pct":"19.00"}]}'</pre>
+  -d '{"license_key":"ZF-PRO-YOUR-KEY","product_code":"zugferd"}'</pre>
     </section>
   </main>
   <script>
@@ -97,6 +112,10 @@
     </ram:ApplicableHeaderTradeSettlement>
   </rsm:SupplyChainTradeTransaction>
 </rsm:CrossIndustryInvoice>`;
+    });
+    document.getElementById("copyXmlBtn").addEventListener("click", () => {
+      const txt = document.getElementById("xmlOut").textContent;
+      if (txt && navigator.clipboard) navigator.clipboard.writeText(txt);
     });
   </script>
 </body>

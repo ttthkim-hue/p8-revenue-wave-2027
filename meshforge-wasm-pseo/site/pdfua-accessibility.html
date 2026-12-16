@@ -4,31 +4,50 @@
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>EAA PDF/UA-1 Accessibility Preflight Auditor ($19/mo API)</title>
-  <meta name="description" content="Check PDF documents for European Accessibility Act (EAA) PDF/UA-1 compliance locally in your browser: StructTreeRoot, MarkInfo, Lang, Title, and PDF/A-3 AF tags."/>
+  <meta name="description" content="Zero-upload browser PDF/UA-1 preflight auditor for European Accessibility Act (EAA) compliance: StructTreeRoot, MarkInfo, Lang, Title, and PDF/A-3 AF tags. Instant $19/mo API."/>
   <link rel="canonical" href="https://meshforge-wasm-pseo.pages.dev/pdfua-accessibility.html"/>
+  <script src="https://cdn.paddle.com/paddle/v2/paddle.js" defer></script>
+  <script src="/p8-checkout.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "EAA PDF/UA-1 Accessibility Preflight & Remediation API",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web, REST API",
+    "url": "https://meshforge-wasm-pseo.pages.dev/pdfua-accessibility.html",
+    "offers": {"@type": "Offer", "name": "PDF/UA Fix Pro API", "price": "19", "priceCurrency": "USD"}
+  }
+  </script>
   <style>
-    :root{--bg:#0b1120;--card:#111827;--border:#1f2937;--text:#e5e7eb;--muted:#9ca3af;--accent:#38bdf8}
+    :root{--bg:#0b1120;--card:#111827;--border:#1f2937;--text:#e5e7eb;--muted:#9ca3af;--accent:#38bdf8;--green:#34d399}
     *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;line-height:1.6}
     header{border-bottom:1px solid var(--border);padding:14px 24px;display:flex;gap:16px;align-items:center;justify-content:space-between;max-width:960px;margin:0 auto}
     header a{color:var(--text);text-decoration:none;font-size:14px}
     main{max-width:960px;margin:0 auto;padding:32px 24px}
     .card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px;margin:18px 0}
-    .btn{padding:10px 16px;border-radius:6px;background:var(--accent);color:#0b1120;font-weight:600;text-decoration:none;display:inline-block;font-size:14px;margin-top:12px}
+    button,.btn{padding:10px 16px;border-radius:6px;border:0;background:var(--green);color:#022c22;font-weight:600;text-decoration:none;display:inline-block;font-size:14px;margin-top:12px;cursor:pointer}
     pre{background:#020617;border:1px solid var(--border);padding:14px;border-radius:8px;overflow:auto;font-size:13px;color:#cbd5e1}
   </style>
 </head>
 <body>
   <header>
     <a href="/"><strong>&larr; P8 Compliance Hub</strong></a>
-    <nav style="display:flex;gap:14px"><a href="/zugferd-facturx.html">ZUGFeRD</a><a href="/eu-cra-sbom-action.html">EU CRA</a></nav>
+    <nav style="display:flex;gap:14px"><a href="/zugferd-facturx.html">ZUGFeRD</a><a href="/eu-cra-sbom-action.html">EU CRA</a><a href="/#license-verify">Verify Key</a></nav>
   </header>
   <main>
     <h1>EAA PDF/UA-1 Accessibility Preflight Auditor</h1>
-    <p style="color:var(--muted)">Drop any PDF to scan structural accessibility markers locally in your browser (zero upload). Need automated server-side remediation? Upgrade to the <strong>$19/mo PDF/UA Fix API</strong>.</p>
+    <p style="color:var(--muted)">Drop any PDF to scan structural accessibility markers locally in your browser (zero upload). Need automated server-side EAA PDF/UA-1 remediation? Activate the <strong>$19/mo PDF/UA Fix API</strong> instantly via Paddle.</p>
     <section class="card">
       <input type="file" id="pdfInput" accept=".pdf,application/pdf"/>
       <pre id="out">Select a .pdf file to audit PDF/UA-1 readiness...</pre>
-      <a class="btn" href="mailto:ttthkim@gmail.com?subject=PDFUA%20Pro%20API%20Key%20(%2419%2Fmo)">Request $19/mo Remediation API Key</a>
+      <button class="btn" data-paddle-plan="pdfua">Subscribe $19/mo — Instant API Key</button>
+    </section>
+    <section class="card">
+      <h2 style="margin-top:0;font-size:16px">License Verification &amp; API Quickstart ($19/mo)</h2>
+      <pre>curl -X POST https://p8-paddle-license-worker.ttthkim.workers.dev/v1/license/verify \
+  -H "content-type: application/json" \
+  -d '{"license_key":"UA-PRO-YOUR-KEY","product_code":"pdfua"}'</pre>
     </section>
   </main>
   <script>

@@ -6,6 +6,8 @@
   <title>P8 Compliance &amp; MeshForge WASM — EN 16931, PDF/UA, EU CRA &amp; 3D Mesh Tools</title>
   <meta name="description" content="Zero-upload browser validators &amp; commercial B2B APIs for EU EN 16931 ZUGFeRD/Factur-X e-invoicing, EAA PDF/UA accessibility, EU CRA SBOM gates, and Rust WASM GLB/STL mesh inspection."/>
   <link rel="canonical" href="https://meshforge-wasm-pseo.pages.dev/"/>
+  <script src="https://cdn.paddle.com/paddle/v2/paddle.js" defer></script>
+  <script src="/p8-checkout.js" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -13,11 +15,12 @@
     "name": "P8 Compliance & MeshForge WASM Suite",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "Web, Linux, Windows, macOS",
+    "url": "https://meshforge-wasm-pseo.pages.dev/",
     "offers": [
       {"@type": "Offer", "name": "Browser WASM Validators", "price": "0", "priceCurrency": "USD"},
       {"@type": "Offer", "name": "PDF/UA Accessibility API", "price": "19", "priceCurrency": "USD"},
       {"@type": "Offer", "name": "ZUGFeRD / Factur-X EN 16931 API", "price": "29", "priceCurrency": "USD"},
-      {"@type": "Offer", "name": "MeshForge Pro / CRA Team", "price": "49", "priceCurrency": "USD"}
+      {"@type": "Offer", "name": "EU CRA / MeshForge Pro", "price": "49", "priceCurrency": "USD"}
     ]
   }
   </script>
@@ -31,8 +34,10 @@
     .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:28px 0}
     .card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px;display:flex;flex-direction:column;justify-content:space-between}
     .badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:#0f172a;color:var(--accent);border:1px solid #1e3a8a;margin-bottom:8px}
-    .btn{display:inline-block;padding:9px 14px;border-radius:6px;background:var(--accent);color:#0b1120;font-weight:600;text-decoration:none;font-size:14px;margin-top:12px;text-align:center}
+    .btn{display:inline-block;padding:9px 14px;border-radius:6px;background:var(--accent);color:#0b1120;font-weight:600;text-decoration:none;font-size:14px;margin-top:10px;text-align:center;border:0;cursor:pointer}
     .btn.sec{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+    .btn.green{background:var(--green);color:#022c22}
+    input[type="text"],select{padding:9px 12px;border-radius:6px;border:1px solid var(--border);background:#020617;color:var(--text);font-size:14px}
     pre{background:#020617;border:1px solid var(--border);padding:14px;border-radius:8px;overflow:auto;font-size:13px;color:#cbd5e1}
     table{width:100%;border-collapse:collapse;margin:24px 0;font-size:14px}
     th,td{border-bottom:1px solid var(--border);padding:10px 8px;text-align:left}
@@ -43,25 +48,30 @@
   <header>
     <strong>P8 Compliance &amp; MeshForge</strong>
     <nav class="nav">
-      <a href="/">MeshForge WASM</a>
+      <a href="/">Hub</a>
       <a href="/zugferd-facturx.html">ZUGFeRD / Factur-X</a>
       <a href="/pdfua-accessibility.html">EAA PDF/UA</a>
       <a href="/eu-cra-sbom-action.html">EU CRA SBOM</a>
+      <a href="#paddle-checkout">Pricing</a>
+      <a href="https://apify.com/ttthkim/p8-revenue-wave-2027" target="_blank" rel="noopener">Apify MCP</a>
       <a href="https://github.com/ttthkim-hue/p8-revenue-wave-2027" target="_blank" rel="noopener">GitHub</a>
     </nav>
   </header>
   <main>
-    <h1>Client-Side Compliance &amp; 3D Mesh Validators</h1>
-    <p style="color:var(--muted);max-width:740px">Run deterministic EU regulatory checks and Rust WebAssembly 3D mesh inspection directly in your browser with zero file uploads, or upgrade to automated REST APIs and CI gates.</p>
+    <h1>Zero-Upload EU Compliance &amp; 3D Mesh Validators</h1>
+    <p style="color:var(--muted);max-width:760px">Run deterministic EU regulatory checks (EN 16931 e-invoicing, EAA PDF/UA-1, EU CRA SBOM) and Rust WebAssembly 3D mesh inspection locally in your browser, or activate an instant commercial API key via Paddle.</p>
 
     <section class="grid">
       <article class="card">
         <div>
           <span class="badge">EU E-Invoicing · $29/mo API</span>
-          <h2 style="margin:6px 0;font-size:18px">ZUGFeRD / Factur-X</h2>
-          <p style="color:var(--muted);font-size:14px">Generate &amp; validate EN 16931 CII XML and PDF/A-3 embedded e-invoices for Germany &amp; France.</p>
+          <h2 style="margin:6px 0;font-size:18px">ZUGFeRD 2.3 / Factur-X</h2>
+          <p style="color:var(--muted);font-size:14px">Generate &amp; validate EN 16931 CII XML and PDF/A-3 embedded e-invoices for Germany &amp; France B2B mandates.</p>
         </div>
-        <a class="btn" href="/zugferd-facturx.html">Open Live Validator</a>
+        <div>
+          <a class="btn" style="width:100%" href="/zugferd-facturx.html">Open Live Validator</a>
+          <button class="btn sec" style="width:100%" data-paddle-plan="zugferd">Subscribe $29/mo</button>
+        </div>
       </article>
       <article class="card">
         <div>
@@ -69,48 +79,96 @@
           <h2 style="margin:6px 0;font-size:18px">PDF/UA Accessibility</h2>
           <p style="color:var(--muted);font-size:14px">Audit PDF StructTreeRoot, MarkInfo, Lang, and Title tags locally before European Accessibility Act enforcement.</p>
         </div>
-        <a class="btn" href="/pdfua-accessibility.html">Audit PDF in Browser</a>
+        <div>
+          <a class="btn" style="width:100%" href="/pdfua-accessibility.html">Audit PDF in Browser</a>
+          <button class="btn sec" style="width:100%" data-paddle-plan="pdfua">Subscribe $19/mo</button>
+        </div>
       </article>
       <article class="card">
         <div>
-          <span class="badge">EU CRA · OSS / $49/mo</span>
-          <h2 style="margin:6px 0;font-size:18px">CRA SBOM GitHub Action</h2>
-          <p style="color:var(--muted);font-size:14px">Validate CycloneDX &amp; SPDX SBOMs against EU Cyber Resilience Act &amp; BSI TR-03183-2 in CI.</p>
+          <span class="badge">EU CRA · OSS / $49/mo Pro</span>
+          <h2 style="margin:6px 0;font-size:18px">CRA SBOM &amp; MeshForge Pro</h2>
+          <p style="color:var(--muted);font-size:14px">Validate CycloneDX &amp; SPDX SBOMs against EU Cyber Resilience Act &amp; BSI TR-03183-2, plus MeshForge Pro automation.</p>
         </div>
-        <a class="btn" href="/eu-cra-sbom-action.html">Check SBOM / Get Action</a>
+        <div>
+          <a class="btn" style="width:100%" href="/eu-cra-sbom-action.html">Check SBOM / Get Action</a>
+          <button class="btn sec" style="width:100%" data-paddle-plan="meshforge">Subscribe $49/mo</button>
+        </div>
       </article>
       <article class="card">
         <div>
-          <span class="badge">Rust WASM · Free / $49/mo</span>
-          <h2 style="margin:6px 0;font-size:18px">MeshForge 3D Inspector</h2>
-          <p style="color:var(--muted);font-size:14px">Instant client-side GLB/STL header &amp; geometry preflight. Pro Blender Addon available on Superhive.</p>
+          <span class="badge">Apify Store · Pay-Per-Event</span>
+          <h2 style="margin:6px 0;font-size:18px">AgentBill Guard MCP</h2>
+          <p style="color:var(--muted);font-size:14px">Serverless MCP server on Apify Store for SaaS pricing diffs, EU DPP/GPSR checks, and AI agent billing guardrails.</p>
         </div>
-        <a class="btn sec" href="#glb-tool">Inspect GLB Below</a>
+        <div>
+          <a class="btn green" style="width:100%" href="https://apify.com/ttthkim/p8-revenue-wave-2027" target="_blank" rel="noopener">Run on Apify Store</a>
+          <a class="btn sec" style="width:100%" href="#glb-tool">Inspect GLB Below</a>
+        </div>
       </article>
     </section>
 
-    <section id="glb-tool" class="card" style="margin-top:24px">
-      <h2 style="margin-top:0">MeshForge WASM — Instant Browser GLB &amp; STL Inspector</h2>
-      <p style="color:var(--muted)">Zero server upload. Runs 100% locally in your browser.</p>
-      <input type="file" id="glbInput" accept=".glb,.gltf,.stl"/>
-      <pre id="out">Select a .glb, .gltf, or .stl file to inspect...</pre>
-    </section>
-
-    <section id="paddle-checkout" style="margin-top:32px">
-      <h2>Commercial API &amp; Pro Licensing</h2>
+    <section id="paddle-checkout" class="card" style="margin-top:24px">
+      <h2 style="margin-top:0">Instant Commercial API Licensing (Paddle Live)</h2>
+      <p style="color:var(--muted);margin-top:0;font-size:14px">Checkout is processed securely by Paddle (Merchant of Record — VAT/Sales Tax invoices included). Your API license key is provisioned automatically within seconds via Cloudflare Workers KV.</p>
       <table>
-        <thead><tr><th>Product</th><th>Free Browser / OSS</th><th>Pro API / License</th><th>Activation</th></tr></thead>
+        <thead><tr><th>Product</th><th>Free Browser / OSS</th><th>Commercial Tier</th><th>Instant Activation</th></tr></thead>
         <tbody>
-          <tr><td>ZUGFeRD / Factur-X EN 16931</td><td>In-browser XML builder &amp; validator</td><td><strong>$29/mo</strong> (PDF/A-3 + REST API)</td><td><a style="color:var(--accent)" href="mailto:ttthkim@gmail.com?subject=ZUGFeRD%20Pro%20API%20Key%20Request">Request Pro Key</a></td></tr>
-          <tr><td>EAA PDF/UA Remediation</td><td>In-browser PDF/UA structure audit</td><td><strong>$19/mo</strong> (Auto-patch REST API)</td><td><a style="color:var(--accent)" href="mailto:ttthkim@gmail.com?subject=PDFUA%20Pro%20API%20Key%20Request">Request Pro Key</a></td></tr>
-          <tr><td>EU CRA SBOM Gate</td><td>MIT GitHub Action (<code>cra-gate@v0.1.0</code>)</td><td><strong>$49/mo</strong> (Team CSAF VEX support)</td><td><a style="color:var(--accent)" href="https://github.com/ttthkim-hue/cra-gate" target="_blank" rel="noopener">GitHub Repo</a></td></tr>
-          <tr><td>MeshForge-RS (Blender 4.2–5.2)</td><td>Browser GLB/STL inspector</td><td><strong>$29–$99</strong> (Indie / Pro / Studio)</td><td><a style="color:var(--accent)" href="https://github.com/ttthkim-hue/meshforge-qa-gate" target="_blank" rel="noopener">MeshForge QA Gate</a></td></tr>
+          <tr>
+            <td><strong>ZUGFeRD / Factur-X EN 16931</strong></td>
+            <td>In-browser XML builder &amp; validator</td>
+            <td><strong>$29/mo</strong> (PDF/A-3 + REST API)</td>
+            <td><button class="btn" style="margin:0" data-paddle-plan="zugferd">Buy $29/mo</button></td>
+          </tr>
+          <tr>
+            <td><strong>EAA PDF/UA-1 Remediation</strong></td>
+            <td>In-browser PDF/UA structure audit</td>
+            <td><strong>$19/mo</strong> (Auto-patch REST API)</td>
+            <td><button class="btn" style="margin:0" data-paddle-plan="pdfua">Buy $19/mo</button></td>
+          </tr>
+          <tr>
+            <td><strong>EU CRA SBOM &amp; MeshForge Pro</strong></td>
+            <td>MIT GitHub Action + WASM Inspector</td>
+            <td><strong>$49/mo</strong> (Team VEX + Pro Suite)</td>
+            <td><button class="btn" style="margin:0" data-paddle-plan="meshforge">Buy $49/mo</button></td>
+          </tr>
+          <tr>
+            <td><strong>AgentBill Guard MCP</strong></td>
+            <td>Open-source MCP router</td>
+            <td><strong>Pay-Per-Event</strong> (Apify Store)</td>
+            <td><a class="btn sec" style="margin:0" href="https://apify.com/ttthkim/p8-revenue-wave-2027" target="_blank" rel="noopener">Open Apify</a></td>
+          </tr>
         </tbody>
       </table>
     </section>
+
+    <section id="license-verify" class="card" style="margin-top:24px">
+      <h2 style="margin-top:0;font-size:18px">Verify License Key (Live Edge Endpoint)</h2>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <input type="text" id="licKeyInput" placeholder="ZF-PRO-... / UA-PRO-... / MF-PRO-..." style="flex:1;min-width:240px"/>
+        <select id="licProdSelect">
+          <option value="">Any Product</option>
+          <option value="zugferd">ZUGFeRD / Factur-X (zugferd)</option>
+          <option value="pdfua">PDF/UA Fix (pdfua)</option>
+          <option value="meshforge">EU CRA / MeshForge Pro (meshforge)</option>
+        </select>
+        <button class="btn" style="margin:0" id="verifyLicBtn">Verify Key</button>
+      </div>
+      <pre id="licOut" style="margin-top:12px">Enter a provisioned Pro license key to verify status against https://p8-paddle-license-worker.ttthkim.workers.dev/v1/license/verify</pre>
+    </section>
+
+    <section id="glb-tool" class="card" style="margin-top:24px">
+      <h2 style="margin-top:0;font-size:18px">MeshForge WASM — Instant Browser GLB &amp; STL Inspector</h2>
+      <p style="color:var(--muted);margin-top:0">Zero server upload. Runs 100% locally in your browser.</p>
+      <input type="file" id="glbInput" accept=".glb,.gltf,.stl"/>
+      <pre id="out">Select a .glb, .gltf, or .stl file to inspect...</pre>
+    </section>
   </main>
   <footer>
-    Built by Tae-hyung Kim · <a style="color:var(--accent)" href="/llms.txt">llms.txt</a> · <a style="color:var(--accent)" href="/sitemap.xml">sitemap.xml</a> · <a style="color:var(--accent)" href="https://github.com/ttthkim-hue/p8-revenue-wave-2027">Source</a>
+    Built by Tae-hyung Kim · Contact: <a style="color:var(--accent)" href="mailto:ttthkim@gmail.com">ttthkim@gmail.com</a> · 14-day refund policy via Paddle ·
+    <a style="color:var(--accent)" href="/llms.txt">llms.txt</a> ·
+    <a style="color:var(--accent)" href="/sitemap.xml">sitemap.xml</a> ·
+    <a style="color:var(--accent)" href="https://github.com/ttthkim-hue/p8-revenue-wave-2027" target="_blank" rel="noopener">Source</a>
   </footer>
   <script>
     const out = document.getElementById("out");
@@ -133,6 +191,20 @@
           ok: true, format: file.name.toLowerCase().endsWith(".stl") ? "STL" : "GLTF/BINARY",
           filename: file.name, actual_bytes: buf.length, engine: "meshforge_wasm_v1"
         }, null, 2);
+      }
+    });
+
+    document.getElementById("verifyLicBtn").addEventListener("click", async () => {
+      const key = document.getElementById("licKeyInput").value.trim();
+      const prod = document.getElementById("licProdSelect").value;
+      const licOut = document.getElementById("licOut");
+      if (!key) { licOut.textContent = "Please enter a license key."; return; }
+      licOut.textContent = "Checking edge KV...";
+      try {
+        const r = await window.P8Checkout.verify(key, prod);
+        licOut.textContent = JSON.stringify({ http_status: r.status, ...r.body }, null, 2);
+      } catch (err) {
+        licOut.textContent = JSON.stringify({ ok: false, error: String(err) }, null, 2);
       }
     });
   </script>

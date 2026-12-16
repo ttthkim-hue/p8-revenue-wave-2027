@@ -4,6 +4,7 @@
 const PRODUCT_PREFIX_MAP = {
   pro_01m9ytzmwd2amqwp5z2742cm8r: { code: "zugferd", prefix: "ZF-PRO-" },
   pro_01m9yv010cyfdn513ywq8z8gps: { code: "pdfua", prefix: "UA-PRO-" },
+  pro_01m9zdqv6dvg8a1cvm7n1z8k12: { code: "meshforge", prefix: "MF-PRO-" },
   tonggwapass_pro: { code: "tonggwapass", prefix: "TP-PRO-" },
   meshforge_pro: { code: "meshforge", prefix: "MF-PRO-" },
 };
@@ -135,6 +136,7 @@ export async function handleRequest(request, env = {}) {
       ok: true,
       service: "p8-paddle-license-worker",
       kv_bound: Boolean(env && env.LICENSES_KV),
+      products: Object.keys(PRODUCT_PREFIX_MAP).filter((k) => k.startsWith("pro_")),
     });
   }
 
@@ -155,7 +157,8 @@ export async function handleRequest(request, env = {}) {
     }
 
     const eventType = payload.event_type || "unknown";
-    const subId = payload?.data?.subscription_id || payload?.data?.id || "sub_unknown";
+    const txId = payload?.data?.id || "";
+    const subId = payload?.data?.subscription_id || txId || "sub_unknown";
     const product = resolveProduct(payload);
     const licenseKey = await generateDeterministicKey(product.prefix, subId, env.LICENSE_SIGNING_SECRET || secret);
 
@@ -173,6 +176,7 @@ export async function handleRequest(request, env = {}) {
     const record = {
       license_key: licenseKey,
       subscription_id: subId,
+      transaction_id: txId || null,
       product_code: product.code,
       status,
       event_type: eventType,
@@ -180,6 +184,9 @@ export async function handleRequest(request, env = {}) {
     };
     await store.put(`key:${licenseKey}`, record);
     await store.put(`sub:${subId}`, record);
+    if (txId) {
+      await store.put(`tx:${txId}`, record);
+    }
 
     return jsonResponse({
       ok: true,
@@ -188,6 +195,21 @@ export async function handleRequest(request, env = {}) {
       product_code: product.code,
       license_key: licenseKey,
       status,
+    });
+  }
+
+  if (url.pathname === "/v1/license/lookup" && request.method === "GET") {
+    const tx = (url.searchParams.get("tx") || "").trim();
+    const sub = (url.searchParams.get("sub") || "").trim();
+    if (!tx && !sub) return jsonResponse({ found: false, error: "MISSING_TX_OR_SUB" }, 400);
+    const record = (tx ? await store.get(`tx:${tx}`) : null) || (sub ? await store.get(`sub:${sub}`) : null);
+    if (!record) return jsonResponse({ found: false, status: "pending" }, 404);
+    return jsonResponse({
+      found: true,
+      license_key: record.license_key,
+      product_code: record.product_code,
+      status: record.status,
+      updated_at: record.updated_at,
     });
   }
 

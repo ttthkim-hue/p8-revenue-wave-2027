@@ -3,11 +3,24 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>EU CRA SBOM Validator &amp; GitHub Action (cra-gate)</title>
-  <meta name="description" content="Validate CycloneDX and SPDX SBOMs against EU Cyber Resilience Act (CRA) and BSI TR-03183-2 requirements in browser or CI/CD."/>
+  <title>EU CRA SBOM Validator &amp; GitHub Action (cra-gate) — Free OSS / $49/mo Pro</title>
+  <meta name="description" content="Validate CycloneDX and SPDX SBOMs against EU Cyber Resilience Act (CRA) and BSI TR-03183-2 requirements in browser or CI/CD. Upgrade to $49/mo EU CRA / MeshForge Pro."/>
   <link rel="canonical" href="https://meshforge-wasm-pseo.pages.dev/eu-cra-sbom-action.html"/>
+  <script src="https://cdn.paddle.com/paddle/v2/paddle.js" defer></script>
+  <script src="/p8-checkout.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "EU CRA SBOM Gate & MeshForge Pro",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web, GitHub Actions, Linux, Windows, macOS",
+    "url": "https://meshforge-wasm-pseo.pages.dev/eu-cra-sbom-action.html",
+    "offers": {"@type": "Offer", "name": "EU CRA / MeshForge Pro", "price": "49", "priceCurrency": "USD"}
+  }
+  </script>
   <style>
-    :root{--bg:#0b1120;--card:#111827;--border:#1f2937;--text:#e5e7eb;--muted:#9ca3af;--accent:#38bdf8}
+    :root{--bg:#0b1120;--card:#111827;--border:#1f2937;--text:#e5e7eb;--muted:#9ca3af;--accent:#38bdf8;--green:#34d399}
     *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;line-height:1.6}
     header{border-bottom:1px solid var(--border);padding:14px 24px;display:flex;gap:16px;align-items:center;justify-content:space-between;max-width:960px;margin:0 auto}
     header a{color:var(--text);text-decoration:none;font-size:14px}
@@ -15,21 +28,26 @@
     .card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px;margin:18px 0}
     textarea{width:100%;height:140px;background:#020617;color:var(--text);border:1px solid var(--border);border-radius:6px;padding:10px;font-family:monospace;font-size:12px}
     button,.btn{padding:10px 16px;border-radius:6px;border:0;background:var(--accent);color:#0b1120;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block;font-size:14px;margin-top:10px}
+    .btn.green{background:var(--green);color:#022c22}
+    .btn.sec{background:transparent;color:var(--accent);border:1px solid var(--accent)}
     pre{background:#020617;border:1px solid var(--border);padding:14px;border-radius:8px;overflow:auto;font-size:13px;color:#cbd5e1}
   </style>
 </head>
 <body>
   <header>
     <a href="/"><strong>&larr; P8 Compliance Hub</strong></a>
-    <nav style="display:flex;gap:14px"><a href="/zugferd-facturx.html">ZUGFeRD</a><a href="/pdfua-accessibility.html">PDF/UA</a></nav>
+    <nav style="display:flex;gap:14px"><a href="/zugferd-facturx.html">ZUGFeRD</a><a href="/pdfua-accessibility.html">PDF/UA</a><a href="/#license-verify">Verify Key</a></nav>
   </header>
   <main>
     <h1>EU Cyber Resilience Act (CRA) SBOM Gate</h1>
-    <p style="color:var(--muted)">Check CycloneDX or SPDX JSON SBOMs for EU CRA &amp; BSI TR-03183-2 completeness in-browser, or add our free GitHub Action to your CI workflow.</p>
+    <p style="color:var(--muted)">Check CycloneDX or SPDX JSON SBOMs for EU CRA &amp; BSI TR-03183-2 completeness locally in-browser, use our MIT GitHub Action, or upgrade to <strong>$49/mo EU CRA / MeshForge Pro</strong> for team CSAF VEX &amp; automated compliance pipelines.</p>
     <section class="card">
       <label style="font-size:13px;color:var(--muted)">Paste CycloneDX / SPDX JSON:</label>
       <textarea id="sbom">{"bomFormat":"CycloneDX","specVersion":"1.5","metadata":{"component":{"name":"demo-app","version":"1.0.0"}},"components":[{"name":"openssl","version":"3.0.13","purl":"pkg:generic/openssl@3.0.13","licenses":[{"license":{"id":"Apache-2.0"}}]}]}</textarea>
-      <button id="checkBtn">Validate CRA SBOM</button>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <button id="checkBtn">Validate CRA SBOM</button>
+        <button class="btn green" data-paddle-plan="meshforge">Subscribe $49/mo — EU CRA / MeshForge Pro</button>
+      </div>
       <pre id="out">Click "Validate CRA SBOM" to inspect...</pre>
     </section>
     <section class="card">
@@ -38,7 +56,7 @@
   uses: ttthkim-hue/cra-gate@v0.1.0
   with:
     sbom: sbom.cdx.json</pre>
-      <a class="btn" href="https://github.com/ttthkim-hue/cra-gate" target="_blank" rel="noopener">View cra-gate on GitHub</a>
+      <a class="btn sec" href="https://github.com/ttthkim-hue/cra-gate" target="_blank" rel="noopener">View cra-gate on GitHub</a>
     </section>
   </main>
   <script>
