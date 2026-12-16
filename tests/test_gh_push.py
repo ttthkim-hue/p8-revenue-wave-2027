@@ -13,7 +13,7 @@ def _ensure_repo_and_push(repo_dir: Path, repo_name: str, desc: str, tag: str | 
     _run(["git", "config", "user.name", "ttthkim-hue"], repo_dir)
     _run(["git", "config", "user.email", "ttthkim@gmail.com"], repo_dir)
     _run(["git", "add", "-A"], repo_dir)
-    _run(["git", "commit", "-m", f"Initial release: {repo_name}"], repo_dir)
+    _run(["git", "commit", "-m", f"Wire 2026 OSS hardening upgrades & CI/CD: {repo_name}"], repo_dir)
 
     chk = _run(["gh", "repo", "view", f"ttthkim-hue/{repo_name}"], repo_dir)
     if chk.returncode != 0:
