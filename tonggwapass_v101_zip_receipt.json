@@ -1,0 +1,13 @@
+{
+  "zip": "C:\\AI-Native\\workspaces\\TONGGWAPASS_WEB\\commercial_chrome_guard\\dist\\tonggwapass_chrome_guard_v1.0.1.zip",
+  "bytes": 2557,
+  "files": [
+    "manifest.json",
+    "popup.js",
+    "popup.html",
+    "content.js"
+  ],
+  "permissions": [
+    "storage"
+  ]
+}

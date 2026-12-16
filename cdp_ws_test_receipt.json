@@ -1,0 +1,25 @@
+{
+  "dap_exists": true,
+  "ws_connect_ok": false,
+  "ws_error": "ModuleNotFoundError(\"No module named 'playwright'\")",
+  "chrome_version": null,
+  "contexts_count": null,
+  "pages_count": null,
+  "wrangler_files": [
+    "C:\\Users\\ttthk\\AppData\\Roaming\\xdg.config\\.wrangler\\metrics.json",
+    "C:\\Users\\ttthk\\AppData\\Roaming\\xdg.config\\.wrangler\\logs\\wrangler-2026-07-29_02-25-56_686.log",
+    "C:\\Users\\ttthk\\AppData\\Roaming\\xdg.config\\.wrangler\\logs\\wrangler-2026-07-29_02-30-24_445.log",
+    "C:\\Users\\ttthk\\AppData\\Roaming\\xdg.config\\.wrangler\\logs\\wrangler-2026-07-29_02-30-57_078.log",
+    "C:\\Users\\ttthk\\AppData\\Roaming\\xdg.config\\.wrangler\\logs\\wrangler-2026-07-29_02-32-31_162.log",
+    "C:\\Users\\ttthk\\AppData\\Roaming\\xdg.config\\.wrangler\\logs\\wrangler-2026-07-29_02-35-02_975.log",
+    "C:\\Users\\ttthk\\AppData\\Roaming\\xdg.config\\.wrangler\\logs\\wrangler-2026-07-29_02-41-27_036.log",
+    "C:\\Users\\ttthk\\AppData\\Roaming\\xdg.config\\.wrangler\\logs\\wrangler-2026-07-29_02-55-03_182.log",
+    "C:\\Users\\ttthk\\AppData\\Roaming\\xdg.config\\.wrangler\\logs\\wrangler-2026-07-29_03-00-19_488.log",
+    "C:\\Users\\ttthk\\AppData\\Roaming\\xdg.config\\.wrangler\\logs\\wrangler-2026-07-29_03-03-43_839.log",
+    "C:\\Users\\ttthk\\AppData\\Roaming\\xdg.config\\.wrangler\\registry\\site-creator-vinext-starter"
+  ],
+  "ws_url_port": "9222",
+  "chrome_launchers_found": [
+    "C:\\Users\\ttthk\\AppData\\Roaming\\Microsoft\\Internet Explorer\\Quick Launch\\User Pinned\\TaskBar\\Google Chrome.lnk"
+  ]
+}

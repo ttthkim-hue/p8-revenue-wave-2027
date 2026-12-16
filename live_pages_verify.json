@@ -1,0 +1,32 @@
+{
+  "https://meshforge-wasm-pseo.pages.dev/": {
+    "status": 200,
+    "ok": true,
+    "has_title": true
+  },
+  "https://meshforge-wasm-pseo.pages.dev/zugferd-facturx.html": {
+    "status": 200,
+    "ok": true,
+    "has_title": true
+  },
+  "https://meshforge-wasm-pseo.pages.dev/pdfua-accessibility.html": {
+    "status": 200,
+    "ok": true,
+    "has_title": true
+  },
+  "https://meshforge-wasm-pseo.pages.dev/eu-cra-sbom-action.html": {
+    "status": 200,
+    "ok": true,
+    "has_title": true
+  },
+  "https://meshforge-wasm-pseo.pages.dev/sitemap.xml": {
+    "status": 200,
+    "ok": true,
+    "has_title": true
+  },
+  "https://meshforge-wasm-pseo.pages.dev/llms.txt": {
+    "status": 200,
+    "ok": true,
+    "has_title": true
+  }
+}

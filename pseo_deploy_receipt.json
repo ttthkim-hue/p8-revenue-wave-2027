@@ -1,0 +1,36 @@
+{
+  "build": {
+    "generated_pages": 30,
+    "total_sitemap_urls": 34,
+    "out_dir": "C:\\AI-Native\\workspaces\\SOLVER_VV_ENGINE\\personal_products\\p8_revenue_wave_2027\\meshforge-wasm-pseo\\site"
+  },
+  "checked_live_files": 35,
+  "zero_placeholders": true,
+  "git_logs": [
+    {
+      "cmd": "node --test paddle_license_worker/test_license_worker.mjs",
+      "rc": 0,
+      "out": "\u2714 Paddle webhook provisions key and cancellation revokes it (26.9887ms)\n\u2714 Rejects invalid signature and supports multi-h1 rotation (1.8803ms)\n\u2139 tests 2\n\u2139 suites 0\n\u2139 pass 2\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 123.8547"
+    },
+    {
+      "cmd": "git add glama.json",
+      "rc": 0,
+      "out": "warning: in the working copy of 'glama.json', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'growth_engine/build_pseo_pages.py', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'growth_engine/pseo_keyword_matrix.json', LF will be replaced by CRLF the next time Git touches it"
+    },
+    {
+      "cmd": "git commit -m",
+      "rc": 0,
+      "out": "[main 42952c1] feat(pseo): wire 30 high-intent compliance pages to live Paddle checkout + glama.json\n 35 files changed, 3763 insertions(+), 5 deletions(-)\n create mode 100644 glama.json\n create mode 100644 growth_engine/build_pseo_pages.py\n create mode 100644 growth_engine/pseo_keyword_matrix.json\n create mode 100644 meshforge-wasm-pseo/site/errors/br-16-invoice-line-required.html\n create mode 100"
+    },
+    {
+      "cmd": "git push origin",
+      "rc": 0,
+      "out": "To https://github.com/ttthkim-hue/p8-revenue-wave-2027.git\n   98ba189..42952c1  main -> main"
+    },
+    {
+      "cmd": "git rev-parse --short",
+      "rc": 0,
+      "out": "42952c1"
+    }
+  ]
+}

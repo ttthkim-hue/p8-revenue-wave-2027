@@ -1,0 +1,22 @@
+[
+  {
+    "cmd": "node",
+    "rc": 0,
+    "out": "\u2714 Paddle webhook provisions key and cancellation revokes it (29.1324ms)\n\u2714 Rejects invalid signature and supports multi-h1 rotation (1.5966ms)\n\u2139 tests 2\n\u2139 suites 0\n\u2139 pass 2\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 35.0288\n"
+  },
+  {
+    "cmd": "git",
+    "rc": 0,
+    "out": "warning: in the working copy of 'agentbill-apify-mcp/.actor/actor.json', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'paddle_license_worker/wrangler.toml', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'agentbill-apify-mcp/.actor/input_schema.json', LF will be replaced by CRLF the next time Git touches it\nwarni"
+  },
+  {
+    "cmd": "git",
+    "rc": 0,
+    "out": "[main 7c7841b] feat(deploy): bind P8_LICENSES_KV and add Apify MCP input/output schemas\n 7 files changed, 177 insertions(+), 4 deletions(-)\n create mode 100644 agentbill-apify-mcp/.actor/actor.json\n create mode 100644 agentbill-apify-mcp/.actor/input_schema.json\n create mode 100644 agentbill-apify-mcp/.actor/output_schema.json\n create mode 100644 agentbill-apify-mcp/Dockerfile\n create mode 100644 "
+  },
+  {
+    "cmd": "git",
+    "rc": 0,
+    "out": "To https://github.com/ttthkim-hue/p8-revenue-wave-2027.git\n   8016a97..7c7841b  main -> main\n"
+  }
+]

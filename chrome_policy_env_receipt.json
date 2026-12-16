@@ -1,0 +1,17 @@
+{
+  "chrome_version": null,
+  "chrome_policies_hkcu": null,
+  "chrome_policies_hklm": null,
+  "launchers": [
+    "C:\\Users\\ttthk\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\P8 Chrome (CDP 9222).lnk"
+  ],
+  "env_tokens_present": {
+    "CLOUDFLARE_API_TOKEN": false,
+    "CF_API_TOKEN": false,
+    "APIFY_TOKEN": false,
+    "PYPI_API_TOKEN": false,
+    "TWINE_PASSWORD": false,
+    "NPM_TOKEN": false,
+    "PADDLE_API_KEY": false
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "apify_5061_files": [
+    "agentbill-apify-mcp/.actor/actor.json",
+    "agentbill-apify-mcp/Dockerfile",
+    "agentbill-apify-mcp/server.py",
+    "agentbill-apify-mcp/tests/test_agentbill_mcp.py"
+  ],
+  "apify_5061_rc": 0,
+  "cws_files": [],
+  "cws_env": []
+}

@@ -1,0 +1,4 @@
+{
+  "status": 200,
+  "body": "{\"ok\":true,\"service\":\"p8-paddle-license-worker\",\"kv_bound\":true}"
+}

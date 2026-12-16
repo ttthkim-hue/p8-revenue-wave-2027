@@ -1,0 +1,42 @@
+{
+  "http_json_version": {
+    "ok": false,
+    "error": "<HTTPError 404: 'Not Found'>"
+  },
+  "http_json_list": {
+    "ok": false,
+    "error": "<HTTPError 404: 'Not Found'>"
+  },
+  "devtools_active_port": {
+    "default_user_data": {
+      "exists": true,
+      "port": "9222",
+      "ws_path": "/devtools/browser/071fe0fd-f8a0-46eb-990a-7af2fc8898e6"
+    },
+    "cdp_profile": {
+      "exists": false
+    }
+  },
+  "chrome_processes": [
+    {
+      "pid": 55624,
+      "cmdline": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe --source-shortcut-location=taskbar"
+    }
+  ],
+  "cli_auth": {
+    "wrangler_whoami": {
+      "rc": -1,
+      "out": "TimeoutExpired(['C:\\\\Users\\\\ttthk\\\\AppData\\\\Local\\\\Microsoft\\\\WinGet\\\\Packages\\\\OpenJS.NodeJS.LTS_Microsoft.Winget.Source_8wekyb3d8bbwe\\\\node-v24.19.0-win-x64\\\\npx.CMD', '--no-install', 'wrangler', 'w"
+    },
+    "npm_whoami": {
+      "rc": 1,
+      "out": "npm error code ENEEDAUTH\nnpm error need auth This command requires you to be logged in.\nnpm error need auth You need to authorize this machine using `npm adduser`\nnpm error A complete log of this run can be found in: C:\\Users\\ttthk\\AppData\\Local\\npm-cache\\_logs\\2026-12-16T08_59_48_830Z-debug-0.log"
+    }
+  },
+  "credential_files": {
+    "wrangler_config": true,
+    "apify_auth": false,
+    "pypirc": false,
+    "npmrc": false
+  }
+}

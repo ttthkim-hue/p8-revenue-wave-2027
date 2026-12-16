@@ -1,0 +1,46 @@
+{
+  "edit_rc": 0,
+  "edit_out": "",
+  "view_rc": 0,
+  "repo_meta": {
+    "description": "Zero-upload WASM validators, EN 16931 ZUGFeRD/Factur-X & PDF/UA APIs, EU CRA SBOM Gate, and AgentBill Guard MCP.",
+    "homepageUrl": "https://meshforge-wasm-pseo.pages.dev",
+    "name": "p8-revenue-wave-2027",
+    "repositoryTopics": [
+      {
+        "name": "cyclonedx"
+      },
+      {
+        "name": "eaa-2025"
+      },
+      {
+        "name": "en16931"
+      },
+      {
+        "name": "eu-cra"
+      },
+      {
+        "name": "factur-x"
+      },
+      {
+        "name": "mcp-server"
+      },
+      {
+        "name": "pdf-ua"
+      },
+      {
+        "name": "rust"
+      },
+      {
+        "name": "sbom"
+      },
+      {
+        "name": "wasm"
+      },
+      {
+        "name": "zugferd"
+      }
+    ],
+    "url": "https://github.com/ttthkim-hue/p8-revenue-wave-2027"
+  }
+}

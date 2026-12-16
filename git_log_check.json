@@ -1,0 +1,9 @@
+{
+  "log": [
+    "8016a97 feat(pseo): launch interactive EN16931, PDF/UA, EU CRA validators & funding",
+    "439c73b Merge remote-tracking branch 'origin/main'",
+    "df40e5e Stage 1 revenue upgrade: Paddle license worker, unified API auth, checkout UI, CWS v1.0.1",
+    "81a4b8b Wire 2026 OSS hardening upgrades & CI/CD: p8-revenue-wave-2027",
+    "7be71ad Add meshforge-wasm-pseo/site for Cloudflare Pages"
+  ]
+}

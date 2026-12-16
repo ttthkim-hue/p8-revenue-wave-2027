@@ -1,0 +1,30 @@
+{
+  "bins": {
+    "git": "C:\\Program Files\\Git\\cmd\\git.EXE",
+    "gh": "C:\\Users\\ttthk\\AppData\\Local\\Microsoft\\WinGet\\Packages\\GitHub.cli_Microsoft.Winget.Source_8wekyb3d8bbwe\\bin\\gh.EXE",
+    "wrangler": null,
+    "npx": "C:\\Users\\ttthk\\AppData\\Local\\Microsoft\\WinGet\\Packages\\OpenJS.NodeJS.LTS_Microsoft.Winget.Source_8wekyb3d8bbwe\\node-v24.19.0-win-x64\\npx.CMD",
+    "apify": null,
+    "npm": "C:\\Users\\ttthk\\AppData\\Local\\Microsoft\\WinGet\\Packages\\OpenJS.NodeJS.LTS_Microsoft.Winget.Source_8wekyb3d8bbwe\\node-v24.19.0-win-x64\\npm.CMD",
+    "flyctl": null,
+    "fly": null,
+    "railway": null,
+    "vercel": null,
+    "docker": null,
+    "twine": null
+  },
+  "auth": {
+    "gh": {
+      "rc": 0,
+      "out": "github.com\n  \u2713 Logged in to github.com account ttthkim-hue (keyring)\n  - Active account: true\n  - Git operations protocol: https\n  - Token: github_pat_11B2OGAUY09FUUney0S13D_***********************************************************"
+    },
+    "wrangler_npx": {
+      "rc": -1,
+      "out": "[WinError 2] \uc9c0\uc815\ub41c \ud30c\uc77c\uc744 \ucc3e\uc744 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4"
+    },
+    "npm": {
+      "rc": -1,
+      "out": "[WinError 2] \uc9c0\uc815\ub41c \ud30c\uc77c\uc744 \ucc3e\uc744 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4"
+    }
+  }
+}

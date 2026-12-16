@@ -1,0 +1,12 @@
+{
+  "files": [
+    "apify_mcp_actors/actors/eu_dpp_gpsr.mjs",
+    "apify_mcp_actors/actors/review_painpoint.mjs",
+    "apify_mcp_actors/actors/saas_pricing_diff.mjs",
+    "apify_mcp_actors/mcp_router.mjs",
+    "apify_mcp_actors/package.json",
+    "apify_mcp_actors/test_actors.mjs",
+    "apify_mcp_actors/tests/test_apify_actors.py"
+  ],
+  "rc": 0
+}

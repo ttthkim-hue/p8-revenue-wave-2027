@@ -1,0 +1,10 @@
+{
+  "dap_exists": true,
+  "ws_test": {
+    "ok": false,
+    "error": "timeout_4s_waiting_for_approval_or_open"
+  },
+  "lnk_info": null,
+  "lnk_has_remote_debug": false,
+  "lnk_has_user_data_dir": false
+}

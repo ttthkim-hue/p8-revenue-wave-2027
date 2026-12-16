@@ -1,0 +1,6 @@
+{
+  "section": "## \ud83d\udcb9 <a name=\"finance\"></a>Finance",
+  "branch": "add-p8-revenue-wave-mcp",
+  "pr_rc": 1,
+  "pr_out": "pull request create failed: GraphQL: Resource not accessible by personal access token (createPullRequest)"
+}

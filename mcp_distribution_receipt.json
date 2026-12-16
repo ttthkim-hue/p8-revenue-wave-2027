@@ -1,0 +1,14 @@
+{
+  "cra_gate_edit_rc": 0,
+  "cra_gate_out": "",
+  "glama_raw_status": 200,
+  "glama_maintainers": [
+    "ttthkim-hue"
+  ],
+  "punkpeye_api_rc": 0,
+  "punkpeye_meta": {
+    "default_branch": "main",
+    "full_name": "punkpeye/awesome-mcp-servers",
+    "stargazers_count": 99247
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "repos": [
+    {
+      "description": "Private HALO P8 native workspace",
+      "isPrivate": true,
+      "name": "halo-p8-native-private",
+      "url": "https://github.com/ttthkim-hue/halo-p8-native-private"
+    },
+    {
+      "description": "ZUGFeRD/Factur-X API, Apify Pay-Per-Event MCP Actors, PDF/UA Fixer, SlopShield, C2PA-Verify x402",
+      "isPrivate": false,
+      "name": "p8-revenue-wave-2027",
+      "url": "https://github.com/ttthkim-hue/p8-revenue-wave-2027"
+    },
+    {
+      "description": "Local-first deterministic solar PV, LiFePO4 BESS (HiGHS LP), CC BY 4.0 EU negative-price fixtures & RO-Crate 1.1 reproducibility workbench (AGPL-3.0)",
+      "isPrivate": false,
+      "name": "heliostack",
+      "url": "https://github.com/ttthkim-hue/heliostack"
+    },
+    {
+      "description": "Deterministic EU CRA & BSI TR-03183-2 SBOM Validator & CSAF VEX Generator (GitHub Action + Rust CLI)",
+      "isPrivate": false,
+      "name": "cra-gate",
+      "url": "https://github.com/ttthkim-hue/cra-gate"
+    },
+    {
+      "description": "Deterministic 10-Gate GLB/OBJ 3D Asset QA Gate CLI & Studio Waitlist (MeshForge Studio)",
+      "isPrivate": false,
+      "name": "meshforge-qa-gate",
+      "url": "https://github.com/ttthkim-hue/meshforge-qa-gate"
+    },
+    {
+      "description": "\ud1b5\uacfc\ud328\uc2a4(TonggwaPass) - \uc218\uc785 KC\u00b7\ud55c\uae00\ub77c\ubca8\u00b7\uc2dd\uc57d\ucc98 2026\u00b7\ubbf8\uad6d FDA MoCRA \ubb34\ub8cc \uaddc\uc81c \uc0ac\uc804\uac80\uc218",
+      "isPrivate": false,
+      "name": "tonggwapass",
+      "url": "https://github.com/ttthkim-hue/tonggwapass"
+    },
+    {
+      "description": "MeshForge-RS v1.0.0 native Rust QEM & PBR Blender 4.2-5.2 extension",
+      "isPrivate": true,
+      "name": "meshforge-rs",
+      "url": "https://github.com/ttthkim-hue/meshforge-rs"
+    },
+    {
+      "description": "Private academic homepage for Prof. Kim Jin-gyeom. Designed and maintained from Grok chat via GitHub only.",
+      "isPrivate": true,
+      "name": "kim-jingyeom-homepage",
+      "url": "https://github.com/ttthkim-hue/kim-jingyeom-homepage"
+    },
+    {
+      "description": "Clean-room Agent Harness for Google Physical-Engineering's Last Exam (PLE) 2027 (Apache-2.0)",
+      "isPrivate": true,
+      "name": "ple-2027-harness",
+      "url": "https://github.com/ttthkim-hue/ple-2027-harness"
+    },
+    {
+      "description": "",
+      "isPrivate": true,
+      "name": "neurips-2026-smart-buildings",
+      "url": "https://github.com/ttthkim-hue/neurips-2026-smart-buildings"
+    },
+    {
+      "description": "Local-first AI API billing forensics, runaway spike detection, auto-fix guardrail code generator, and multi-client agency PDF invoicing (CLI + MCP + Web Workstation, 100% free MIT)",
+      "isPrivate": false,
+      "name": "agentbill",
+      "url": "https://github.com/ttthkim-hue/agentbill"
+    },
+    {
+      "description": "\ud83e\udd16 The largest directory for AI-ready documentation and tools implementing the proposed llms.txt standard",
+      "isPrivate": false,
+      "name": "llms-txt-hub",
+      "url": "https://github.com/ttthkim-hue/llms-txt-hub"
+    },
+    {
+      "description": "Awesome MCP Servers - A curated list of Model Context Protocol servers",
+      "isPrivate": false,
+      "name": "awesome-mcp-servers",
+      "url": "https://github.com/ttthkim-hue/awesome-mcp-servers"
+    },
+    {
+      "description": "S25 daily voice transcripts, text only",
+      "isPrivate": true,
+      "name": "s25-daynotes",
+      "url": "https://github.com/ttthkim-hue/s25-daynotes"
+    },
+    {
+      "description": "Deterministic pre-flight physical-integrity, schema, and RO-Crate 1.1 validator for open materials and scientific datasets (MIT)",
+      "isPrivate": false,
+      "name": "openfair-mat",
+      "url": "https://github.com/ttthkim-hue/openfair-mat"
+    },
+    {
+      "description": "Computational Thermo-Fluids, Solar PV & Open Science",
+      "isPrivate": false,
+      "name": "ttthkim-hue",
+      "url": "https://github.com/ttthkim-hue/ttthkim-hue"
+    },
+    {
+      "description": "Dual-track analytic B-Rep and watertight implicit Sheet-TPMS CAD-to-CFD synthesis and QA toolkit",
+      "isPrivate": false,
+      "name": "tpms2cfd",
+      "url": "https://github.com/ttthkim-hue/tpms2cfd"
+    },
+    {
+      "description": "Portable SMT-aware co-scheduling, OpenMP anti-pinning, DFT+U MLIP manifold guard, and Blackwell CUDA 13 Ozaki VRAM-wall advisor for Quantum ESPRESSO (MIT)",
+      "isPrivate": false,
+      "name": "p8-dft-tuner",
+      "url": "https://github.com/ttthkim-hue/p8-dft-tuner"
+    },
+    {
+      "description": "Taichi LBM Gyroid SCR catalyst support CFD",
+      "isPrivate": false,
+      "name": "taichi_lbm_ref_gyroid",
+      "url": "https://github.com/ttthkim-hue/taichi_lbm_ref_gyroid"
+    },
+    {
+      "description": "",
+      "isPrivate": true,
+      "name": "rahul-purbia-collab",
+      "url": "https://github.com/ttthkim-hue/rahul-purbia-collab"
+    }
+  ],
+  "live_urls": {
+    "https://meshforge-wasm-pseo.pages.dev/": {
+      "status": 200,
+      "ok": true
+    },
+    "https://ttthkim-hue.github.io/tonggwapass/": {
+      "status": 200,
+      "ok": true
+    },
+    "https://github.com/ttthkim-hue/cra-gate": {
+      "status": 200,
+      "ok": true
+    },
+    "https://github.com/ttthkim-hue/p8-revenue-wave-2027": {
+      "status": 200,
+      "ok": true
+    }
+  }
+}

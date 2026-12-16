@@ -1,0 +1,9 @@
+{
+  "gh_auth": {
+    "rc": 0,
+    "out": "github.com\n  ✓ Logged in to github.com account ttthkim-hue (keyring)\n  - Active account: true\n  - Git operations protocol: https\n  - Token: github_pat_11B2OGAUY09FUUney0S13D_***********************************************************\n"
+  },
+  "wrangler_cfg": {
+    "err": "unsupported operand type(s) for +: 'NoneType' and 'NoneType'"
+  }
+}
