@@ -1,0 +1,45 @@
+{
+  "runs": [
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-16T05:58:34Z",
+      "databaseId": 49730797464,
+      "headSha": "7be71ad337a1726c219179b2f4a63b1b20b8df1d",
+      "name": "P8 Revenue Wave CI/CD & Self-Healing Canary",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-16T05:57:02Z",
+      "databaseId": 49730596888,
+      "headSha": "68d8c16aa819c617e332557c8c3bfa20413ae08a",
+      "name": "P8 Revenue Wave CI/CD & Self-Healing Canary",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-16T05:52:47Z",
+      "databaseId": 49730030117,
+      "headSha": "ac3f505b5bf91ff25854dfb4e8f5657973a8123e",
+      "name": "P8 Revenue Wave CI/CD & Self-Healing Canary",
+      "status": "completed"
+    },
+    {
+      "conclusion": "failure",
+      "createdAt": "2026-12-16T05:51:28Z",
+      "databaseId": 49729849898,
+      "headSha": "3972d8f2c678d2b9f260c8e5e6b1f9d461eca04d",
+      "name": "P8 Revenue Wave CI/CD & Self-Healing Canary",
+      "status": "completed"
+    },
+    {
+      "conclusion": "failure",
+      "createdAt": "2026-12-16T05:27:41Z",
+      "databaseId": 49726619185,
+      "headSha": "5061d45392d063620b585c2b65279adb8769116e",
+      "name": "P8 Revenue Wave CI/CD & Self-Healing Canary",
+      "status": "completed"
+    }
+  ],
+  "latest_fail_log": "rust-cra-sbom-gate\tRun cargo test --manifest-path cra_sbom_gate/Cargo.toml\t\ufeff2026-12-16T05:51:32.2089993Z ##[group]Run cargo test --manifest-path cra_sbom_gate/Cargo.toml\nrust-cra-sbom-gate\tRun cargo test --manifest-path cra_sbom_gate/Cargo.toml\t2026-12-16T05:51:32.2090924Z ^[[36;1mcargo test --manifest-path cra_sbom_gate/Cargo.toml^[[0m\nrust-cra-sbom-gate\tRun cargo test --manifest-path cra_sbom_gate/Cargo.toml\t2026-12-16T05:51:32.2118808Z shell: /usr/bin/bash -e {0}\nrust-cra-sbom-gate\tRun cargo test --manifest-path cra_sbom_gate/Cargo.toml\t2026-12-16T05:51:32.2119328Z env:\nrust-cra-sbom-gate\tRun cargo test --manifest-path cra_sbom_gate/Cargo.toml\t2026-12-16T05:51:32.2119757Z   CARGO_HOME: /home/runner/.cargo\nrust-cra-sbom-gate\tRun cargo test --manifest-path cra_sbom_gate/Cargo.toml\t2026-12-16T05:51:32.2120301Z   CARGO_INCREMENTAL: 0\nrust-cra-sbom-gate\tRun cargo test --manifest-path cra_sbom_gate/Cargo.toml\t2026-12-16T05:51:32.2120782Z   CARGO_TERM_COLOR: always\nrust-cra-sbom-gate\tRun cargo test --manifest-path cra_sbom_gate/Cargo.toml\t2026-12-16T05:51:32.2121272Z ##[endgroup]\nrust-cra-sbom-gate\tRun cargo test --manifest-path cra_sbom_gate/Cargo.toml\t2026-12-16T05:51:32.2561555Z ^[[1m^[[91merror^[[0m: manifest path `cra_sbom_gate/Cargo.toml` does not exist\nrust-cra-sbom-gate\tRun cargo test --manifest-path cra_sbom_gate/Cargo.toml\t2026-12-16T05:51:32.2584309Z ##[error]Process completed with exit code 101.\n"
+}

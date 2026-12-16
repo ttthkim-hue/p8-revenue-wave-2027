@@ -1,1 +1,18 @@
-[{"conclusion":"failure","name":"P8 Revenue Wave CI/CD & Self-Healing Canary","status":"completed","url":"https://github.com/ttthkim-hue/p8-revenue-wave-2027/actions/runs/49729849898"}]
+{
+  "wave": [
+    {
+      "conclusion": "success",
+      "name": "P8 Revenue Wave CI/CD & Self-Healing Canary",
+      "status": "completed",
+      "url": "https://github.com/ttthkim-hue/p8-revenue-wave-2027/actions/runs/49730030117"
+    }
+  ],
+  "cra": [
+    {
+      "conclusion": "success",
+      "name": "CI",
+      "status": "completed",
+      "url": "https://github.com/ttthkim-hue/cra-gate/actions/runs/49723960457"
+    }
+  ]
+}

@@ -31,10 +31,3 @@ jobs:
         with:
           node-version: "22"
       - run: node --test upgrades/test_x402_worker.mjs c2pa_verify/test_c2pa.mjs slopshield/test_slopshield.mjs apify_mcp_actors/test_actors.mjs
-
-  rust-cra-sbom-gate:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-      - run: cargo test --manifest-path cra_sbom_gate/Cargo.toml
