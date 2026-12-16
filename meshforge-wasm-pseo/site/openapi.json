@@ -1,0 +1,98 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "P8 Compliance & MeshForge Commercial License API",
+    "version": "1.0.0",
+    "description": "Edge license verification and lookup endpoints backed by Paddle Billing and Cloudflare Workers KV for ZUGFeRD/Factur-X ($29/mo), PDF/UA ($19/mo), and EU CRA / MeshForge Pro ($49/mo).",
+    "contact": {
+      "email": "ttthkim@gmail.com",
+      "url": "https://meshforge-wasm-pseo.pages.dev/trust.html"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://p8-paddle-license-worker.ttthkim.workers.dev",
+      "description": "Production Cloudflare Edge Worker"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Edge service health & KV binding check",
+        "responses": {
+          "200": {
+            "description": "Service healthy"
+          }
+        }
+      }
+    },
+    "/v1/license/verify": {
+      "post": {
+        "summary": "Verify an active commercial API license key",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "license_key"
+                ],
+                "properties": {
+                  "license_key": {
+                    "type": "string",
+                    "example": "UA-PRO-YOUR-KEY"
+                  },
+                  "product_code": {
+                    "type": "string",
+                    "enum": [
+                      "zugferd",
+                      "pdfua",
+                      "meshforge"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "License verification result"
+          },
+          "401": {
+            "description": "Invalid or revoked license key"
+          }
+        }
+      }
+    },
+    "/v1/license/lookup": {
+      "post": {
+        "summary": "Lookup provisioned license key by Paddle transaction ID",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "transaction_id"
+                ],
+                "properties": {
+                  "transaction_id": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Provisioned license record"
+          }
+        }
+      }
+    }
+  }
+}

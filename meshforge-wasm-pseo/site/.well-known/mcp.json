@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "name": "AgentBill Guard MCP & P8 Compliance Suite",
+  "description": "Serverless MCP server for AI agent billing guardrails, SaaS pricing diffs, EU EN 16931 ZUGFeRD/Factur-X, EAA PDF/UA, and EU CRA SBOM compliance.",
+  "homepage": "https://meshforge-wasm-pseo.pages.dev/",
+  "trust_center": "https://meshforge-wasm-pseo.pages.dev/trust.html",
+  "openapi": "https://meshforge-wasm-pseo.pages.dev/openapi.json",
+  "endpoints": {
+    "apify_mcp_store": "https://apify.com/ttthkim/p8-revenue-wave-2027",
+    "github_monorepo": "https://github.com/ttthkim-hue/p8-revenue-wave-2027",
+    "cra_github_action": "https://github.com/ttthkim-hue/cra-gate"
+  }
+}
