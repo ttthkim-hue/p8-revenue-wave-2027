@@ -4,4 +4,34 @@
   <url><loc>https://meshforge-wasm-pseo.pages.dev/zugferd-facturx.html</loc><priority>0.9</priority></url>
   <url><loc>https://meshforge-wasm-pseo.pages.dev/pdfua-accessibility.html</loc><priority>0.9</priority></url>
   <url><loc>https://meshforge-wasm-pseo.pages.dev/eu-cra-sbom-action.html</loc><priority>0.9</priority></url>
+  <url><loc>https://meshforge-wasm-pseo.pages.dev/errors/br-de-15-buyer-reference-error.html</loc><priority>0.8</priority></url>
+  <url><loc>https://meshforge-wasm-pseo.pages.dev/errors/br-de-16-seller-tax-id-error.html</loc><priority>0.8</priority></url>
+  <url><loc>https://meshforge-wasm-pseo.pages.dev/errors/br-co-10-line-net-sum-mismatch.html</loc><priority>0.8</priority></url>
+  <url><loc>https://meshforge-wasm-pseo.pages.dev/errors/br-co-13-tax-exclusive-total-error.html</loc><priority>0.8</priority></url>
+  <url><loc>https://meshforge-wasm-pseo.pages.dev/errors/br-co-15-grand-total-with-vat-error.html</loc><priority>0.8</priority></url>
+  <url><loc>https://meshforge-wasm-pseo.pages.dev/errors/br-16-invoice-line-required.html</loc><priority>0.8</priority></url>
+  <url><loc>https://meshforge-wasm-pseo.pages.dev/errors/br-s-08-vat-category-s-breakdown.html</loc><priority>0.8</priority></url>
+  <url><loc>https://meshforge-wasm-pseo.pages.dev/errors/peppol-en16931-r001-business-process.html</loc><priority>0.8</priority></url>
+  <url><loc>https://meshforge-wasm-pseo.pages.dev/errors/factur-x-pdfa3-xml-embedding-error.html</loc><priority>0.8</priority></url>
+  <url><loc>https://meshforge-wasm-pseo.pages.dev/errors/zugferd-23-profile-urn-validation.html</loc><priority>0.8</priority></url>
+  <url><loc>https://meshforge-wasm-pseo.pages.dev/errors/bt-2-issue-date-format-102.html</loc><priority>0.8</priority></url>
+  <url><loc>https://meshforge-wasm-pseo.pages.dev/errors/french-facturx-2026-mandate-validator.html</loc><priority>0.8</priority></url>
+  <url><loc>https://meshforge-wasm-pseo.pages.dev/errors/matterhorn-01-001-untagged-real-content.html</loc><priority>0.8</priority></url>
+  <url><loc>https://meshforge-wasm-pseo.pages.dev/errors/matterhorn-01-005-missing-markinfo.html</loc><priority>0.8</priority></url>
+  <url><loc>https://meshforge-wasm-pseo.pages.dev/errors/matterhorn-06-002-missing-xmp-title.html</loc><priority>0.8</priority></url>
+  <url><loc>https://meshforge-wasm-pseo.pages.dev/errors/matterhorn-07-001-display-doc-title.html</loc><priority>0.8</priority></url>
+  <url><loc>https://meshforge-wasm-pseo.pages.dev/errors/matterhorn-11-001-missing-natural-language.html</loc><priority>0.8</priority></url>
+  <url><loc>https://meshforge-wasm-pseo.pages.dev/errors/matterhorn-13-004-figure-missing-alt-text.html</loc><priority>0.8</priority></url>
+  <url><loc>https://meshforge-wasm-pseo.pages.dev/errors/matterhorn-14-001-heading-hierarchy-skipped.html</loc><priority>0.8</priority></url>
+  <url><loc>https://meshforge-wasm-pseo.pages.dev/errors/matterhorn-15-003-table-th-scope-missing.html</loc><priority>0.8</priority></url>
+  <url><loc>https://meshforge-wasm-pseo.pages.dev/errors/matterhorn-28-002-link-annotation-nesting.html</loc><priority>0.8</priority></url>
+  <url><loc>https://meshforge-wasm-pseo.pages.dev/errors/eaa-2025-pdf-accessibility-compliance-checker.html</loc><priority>0.8</priority></url>
+  <url><loc>https://meshforge-wasm-pseo.pages.dev/errors/eu-cra-article-14-enisa-srp-24h-reporting.html</loc><priority>0.8</priority></url>
+  <url><loc>https://meshforge-wasm-pseo.pages.dev/errors/eu-cra-annex-i-sbom-cyclonedx-validator.html</loc><priority>0.8</priority></url>
+  <url><loc>https://meshforge-wasm-pseo.pages.dev/errors/bsi-tr-03183-2-sbom-compliance-checker.html</loc><priority>0.8</priority></url>
+  <url><loc>https://meshforge-wasm-pseo.pages.dev/errors/cyclonedx-vs-spdx-eu-cra-compliance.html</loc><priority>0.8</priority></url>
+  <url><loc>https://meshforge-wasm-pseo.pages.dev/errors/github-action-eu-cra-sbom-gate.html</loc><priority>0.8</priority></url>
+  <url><loc>https://meshforge-wasm-pseo.pages.dev/errors/eu-cra-vex-csaf-advisory-generator.html</loc><priority>0.8</priority></url>
+  <url><loc>https://meshforge-wasm-pseo.pages.dev/errors/eu-cra-default-important-critical-classifier.html</loc><priority>0.8</priority></url>
+  <url><loc>https://meshforge-wasm-pseo.pages.dev/errors/rust-wasm-sbom-mesh-compliance-pipeline.html</loc><priority>0.8</priority></url>
 </urlset>

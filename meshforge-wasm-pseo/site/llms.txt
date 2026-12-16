@@ -1,11 +1,43 @@
 # P8 Compliance & MeshForge WASM Tools
-> Client-side EU regulatory validators, Apify Pay-Per-Event MCP server, and commercial B2B compliance APIs with instant Paddle checkout & Cloudflare KV license provisioning.
+> Client-side regulatory validators and commercial B2B compliance APIs (Paddle Live + Cloudflare Workers KV).
 
-- Hub, Live Paddle Checkout & License Verifier: https://meshforge-wasm-pseo.pages.dev/
-- ZUGFeRD 2.3 / Factur-X EN 16931 XML Builder & Validator ($29/mo API): https://meshforge-wasm-pseo.pages.dev/zugferd-facturx.html
+- Hub & GLB/STL WASM Inspector: https://meshforge-wasm-pseo.pages.dev/
+- ZUGFeRD / Factur-X EN 16931 XML Builder & Validator ($29/mo API): https://meshforge-wasm-pseo.pages.dev/zugferd-facturx.html
 - EAA PDF/UA-1 Accessibility Preflight Auditor ($19/mo API): https://meshforge-wasm-pseo.pages.dev/pdfua-accessibility.html
 - EU CRA SBOM Validator & GitHub Action (Free OSS / $49/mo Pro): https://meshforge-wasm-pseo.pages.dev/eu-cra-sbom-action.html
-- AgentBill Guard MCP (Apify Store Pay-Per-Event): https://apify.com/ttthkim/p8-revenue-wave-2027
-- License Verification Endpoint: https://p8-paddle-license-worker.ttthkim.workers.dev/v1/license/verify
+- Live License Worker: https://p8-paddle-license-worker.ttthkim.workers.dev/v1/license/verify
+- Apify Store AgentBill Guard MCP: https://apify.com/ttthkim/p8-revenue-wave-2027
 - GitHub Monorepo: https://github.com/ttthkim-hue/p8-revenue-wave-2027
 - EU CRA Action Repo: https://github.com/ttthkim-hue/cra-gate
+
+## High-Intent Error & Compliance Guides (30 Pages)
+- [BR-DE-15] Fix EN 16931 / XRechnung Error BR-DE-15 (Missing Buyer Reference BT-10): https://meshforge-wasm-pseo.pages.dev/errors/br-de-15-buyer-reference-error.html
+- [BR-DE-16] Fix ZUGFeRD 2.3 / XRechnung Error BR-DE-16 (Seller VAT ID BT-31 / Tax Number BT-32): https://meshforge-wasm-pseo.pages.dev/errors/br-de-16-seller-tax-id-error.html
+- [BR-CO-10] Fix EN 16931 Error BR-CO-10 (Sum of Invoice Line Net Amounts BT-106 Mismatch): https://meshforge-wasm-pseo.pages.dev/errors/br-co-10-line-net-sum-mismatch.html
+- [BR-CO-13] Fix EN 16931 Error BR-CO-13 (Invoice Total Without VAT BT-109 Mismatch): https://meshforge-wasm-pseo.pages.dev/errors/br-co-13-tax-exclusive-total-error.html
+- [BR-CO-15] Fix ZUGFeRD Error BR-CO-15 (Invoice Total With VAT BT-112 Mismatch): https://meshforge-wasm-pseo.pages.dev/errors/br-co-15-grand-total-with-vat-error.html
+- [BR-16] Fix EN 16931 Error BR-16 (Invoice Must Contain at Least One Line BG-25): https://meshforge-wasm-pseo.pages.dev/errors/br-16-invoice-line-required.html
+- [BR-S-08] Fix ZUGFeRD / Factur-X Error BR-S-08 (Standard Rate VAT Category S Taxable Amount): https://meshforge-wasm-pseo.pages.dev/errors/br-s-08-vat-category-s-breakdown.html
+- [PEPPOL-EN16931-R001] Fix PEPPOL-EN16931-R001 (Business Process BT-23 Missing or Invalid): https://meshforge-wasm-pseo.pages.dev/errors/peppol-en16931-r001-business-process.html
+- [FX-PDFA3-AF] Fix Factur-X / ZUGFeRD PDF/A-3b Embedded factur-x.xml AFRelationship Error: https://meshforge-wasm-pseo.pages.dev/errors/factur-x-pdfa3-xml-embedding-error.html
+- [BT-24-URN] ZUGFeRD 2.3 & Factur-X 1.07 Profile URN Validator (MINIMUM / EN16931 / EXTENDED): https://meshforge-wasm-pseo.pages.dev/errors/zugferd-23-profile-urn-validation.html
+- [BT-2-102] Fix ZUGFeRD Date Error BT-2 (DateTimeString format='102' YYYYMMDD Required): https://meshforge-wasm-pseo.pages.dev/errors/bt-2-issue-date-format-102.html
+- [FR-2026-PDP] France 2026/2027 Factur-X e-Invoicing Mandatory Validator & API: https://meshforge-wasm-pseo.pages.dev/errors/french-facturx-2026-mandate-validator.html
+- [MH-01-001] Fix PDF/UA Matterhorn 01-001 (Real Content Not Tagged / Missing Artifact): https://meshforge-wasm-pseo.pages.dev/errors/matterhorn-01-001-untagged-real-content.html
+- [MH-01-005] Fix PDF/UA Matterhorn 01-005 (Catalog Missing /MarkInfo << /Marked true >>): https://meshforge-wasm-pseo.pages.dev/errors/matterhorn-01-005-missing-markinfo.html
+- [MH-06-002] Fix PDF/UA Matterhorn 06-002 (XMP Metadata Missing dc:title): https://meshforge-wasm-pseo.pages.dev/errors/matterhorn-06-002-missing-xmp-title.html
+- [MH-07-001] Fix PDF/UA Matterhorn 07-001 (ViewerPreferences DisplayDocTitle Not True): https://meshforge-wasm-pseo.pages.dev/errors/matterhorn-07-001-display-doc-title.html
+- [MH-11-001] Fix PDF/UA Matterhorn 11-001 (Natural Language /Lang Missing in Catalog): https://meshforge-wasm-pseo.pages.dev/errors/matterhorn-11-001-missing-natural-language.html
+- [MH-13-004] Fix PDF/UA Matterhorn 13-004 (Figure Structure Element Missing /Alt Text): https://meshforge-wasm-pseo.pages.dev/errors/matterhorn-13-004-figure-missing-alt-text.html
+- [MH-14-001] Fix PDF/UA Matterhorn 14-001 (Skipped Heading Level H1 to H3): https://meshforge-wasm-pseo.pages.dev/errors/matterhorn-14-001-heading-hierarchy-skipped.html
+- [MH-15-003] Fix PDF/UA Matterhorn 15-003 (Table Header TH Missing Scope Attribute): https://meshforge-wasm-pseo.pages.dev/errors/matterhorn-15-003-table-th-scope-missing.html
+- [MH-28-002] Fix PDF/UA Matterhorn 28-002 (Link Annotation Not Nested Inside Link Tag): https://meshforge-wasm-pseo.pages.dev/errors/matterhorn-28-002-link-annotation-nesting.html
+- [EAA-2025] European Accessibility Act (EAA) PDF/UA-1 Compliance Checker & Auto-Fix API: https://meshforge-wasm-pseo.pages.dev/errors/eaa-2025-pdf-accessibility-compliance-checker.html
+- [CRA-ART-14] EU CRA Article 14 ENISA SRP 24h / 72h Vulnerability Reporting Checklist & CI Gate: https://meshforge-wasm-pseo.pages.dev/errors/eu-cra-article-14-enisa-srp-24h-reporting.html
+- [CRA-ANNEX-I] EU CRA Annex I Part II Machine-Readable SBOM Validator (CycloneDX 1.6 & SPDX 3.0): https://meshforge-wasm-pseo.pages.dev/errors/eu-cra-annex-i-sbom-cyclonedx-validator.html
+- [BSI-TR-03183] German BSI TR-03183-2 SBOM Technical Guideline Validator & GitHub Action: https://meshforge-wasm-pseo.pages.dev/errors/bsi-tr-03183-2-sbom-compliance-checker.html
+- [CDX-VS-SPDX] CycloneDX vs SPDX for EU Cyber Resilience Act (CRA): Which Format Passes Audit?: https://meshforge-wasm-pseo.pages.dev/errors/cyclonedx-vs-spdx-eu-cra-compliance.html
+- [CRA-GHA] Zero-Config Rust GitHub Action for EU CRA SBOM & Vulnerability Gating: https://meshforge-wasm-pseo.pages.dev/errors/github-action-eu-cra-sbom-gate.html
+- [CRA-VEX] EU CRA VEX & CSAF Security Advisory Validator for Software Manufacturers: https://meshforge-wasm-pseo.pages.dev/errors/eu-cra-vex-csaf-advisory-generator.html
+- [CRA-CLASS] EU CRA Product Classification Checker (Default vs Important Class I/II vs Critical): https://meshforge-wasm-pseo.pages.dev/errors/eu-cra-default-important-critical-classifier.html
+- [MESH-CRA] Client-Side WASM Compliance & 3D Asset Integrity Pipeline (MeshForge Pro): https://meshforge-wasm-pseo.pages.dev/errors/rust-wasm-sbom-mesh-compliance-pipeline.html

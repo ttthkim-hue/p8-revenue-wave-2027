@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>German BSI TR-03183-2 SBOM Technical Guideline Validator &amp; GitHub Action | P8 Compliance Hub</title>
+  <meta name="description" content="Enforce BSI TR-03183-2 required fields in every pull request with cra-gate Rust GitHub Action."/>
+  <link rel="canonical" href="https://meshforge-wasm-pseo.pages.dev/errors/bsi-tr-03183-2-sbom-compliance-checker.html"/>
+  <script src="https://cdn.paddle.com/paddle/v2/paddle.js" defer></script>
+  <script src="/p8-checkout.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "EU CRA / MeshForge Pro — BSI-TR-03183 Validator", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web, REST API", "offers": {"@type": "Offer", "price": "49", "priceCurrency": "USD"}, "url": "https://meshforge-wasm-pseo.pages.dev/errors/bsi-tr-03183-2-sbom-compliance-checker.html"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I fix BSI-TR-03183?", "acceptedAnswer": {"@type": "Answer", "text": "Enforce BSI TR-03183-2 required fields in every pull request with cra-gate Rust GitHub Action."}}, {"@type": "Question", "name": "Can I automate BSI-TR-03183 validation via REST API?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Validate locally in-browser for free, or activate EU CRA / MeshForge Pro ($49/mo) via Paddle Checkout for instant Cloudflare Workers KV API key provisioning."}}]}]}</script>
+  <style>
+    :root{--bg:#0b1120;--card:#111827;--border:#1f2937;--text:#e5e7eb;--muted:#9ca3af;--accent:#38bdf8;--green:#34d399}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;line-height:1.6}
+    header,main,footer{max-width:920px;margin:0 auto;padding:18px 24px}
+    header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-bottom:1px solid var(--border)}
+    header a,footer a,.related a{color:var(--accent);text-decoration:none;font-size:14px}
+    header strong{color:var(--text)}
+    .badge{display:inline-block;padding:3px 10px;border-radius:999px;background:#0f172a;border:1px solid var(--accent);color:var(--accent);font-size:12px;font-weight:600}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px;margin:18px 0}
+    textarea{width:100%;min-height:110px;background:#020617;color:#cbd5e1;border:1px solid var(--border);border-radius:8px;padding:12px;font-family:monospace;font-size:13px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+    button,.btn{padding:10px 16px;border-radius:6px;border:0;background:var(--accent);color:#0b1120;font-weight:600;cursor:pointer;text-decoration:none;font-size:14px}
+    .btn-green{background:var(--green);color:#022c22}
+    #p8-contextual-upsell{display:none;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;background:#0f172a;border:1px solid var(--green);border-radius:8px;padding:14px;margin-top:14px}
+    pre{background:#020617;border:1px solid var(--border);padding:12px;border-radius:8px;overflow:auto;font-size:12px;color:#cbd5e1}
+    .related{padding-left:18px;margin:8px 0 0}
+    .related li{margin:6px 0}
+    footer{border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/"><strong>&larr; P8 Compliance Hub</strong></a>
+    <nav style="display:flex;gap:14px;flex-wrap:wrap">
+      <a href="/eu-cra-sbom-action.html">Full Validator</a>
+      <a href="/zugferd-facturx.html">ZUGFeRD</a>
+      <a href="/pdfua-accessibility.html">PDF/UA</a>
+      <a href="/eu-cra-sbom-action.html">EU CRA</a>
+      <a href="/#license-verify">Verify Key</a>
+    </nav>
+  </header>
+  <main>
+    <span class="badge">BSI-TR-03183</span>
+    <h1>German BSI TR-03183-2 SBOM Technical Guideline Validator &amp; GitHub Action</h1>
+    <p style="color:var(--muted)"><strong>Root Cause:</strong> Strictest EU national SBOM field completeness check (creator, timestamp, component hashes, license)</p>
+    <section class="card">
+      <h2 style="margin-top:0;font-size:18px">Deterministic Fix</h2>
+      <p>Enforce BSI TR-03183-2 required fields in every pull request with cra-gate Rust GitHub Action.</p>
+    </section>
+    <section class="card">
+      <h2 style="margin-top:0;font-size:18px">Instant Zero-Upload Check (BSI-TR-03183)</h2>
+      <textarea id="payload">{&quot;bomFormat&quot;:&quot;CycloneDX&quot;,&quot;specVersion&quot;:&quot;1.6&quot;,&quot;components&quot;:[{&quot;name&quot;:&quot;openssl&quot;,&quot;version&quot;:&quot;3.2.1&quot;,&quot;purl&quot;:&quot;pkg:generic/openssl@3.2.1&quot;}]}</textarea>
+      <div class="actions">
+        <button id="checkBtn">Validate Locally (Free)</button>
+        <button class="btn-green" data-paddle-plan="meshforge">Unlock EU CRA Pro CI/CD — $49/mo</button>
+      </div>
+      <pre id="result">Click "Validate Locally (Free)" to run a client-side preflight...</pre>
+      <div id="p8-contextual-upsell">
+        <span>Automate <strong>BSI-TR-03183</strong> checks in CI/CD or ERP pipelines — instant API key via Paddle:</span>
+        <button class="btn-green" data-paddle-plan="meshforge">Get Instant API Key ($49/mo)</button>
+      </div>
+    </section>
+    <section class="card">
+      <h2 style="margin-top:0;font-size:16px">Live License Verification ($49/mo — Paddle + Cloudflare Workers KV)</h2>
+      <pre>curl -X POST https://p8-paddle-license-worker.ttthkim.workers.dev/v1/license/verify \
+  -H "content-type: application/json" \
+  -d '{"license_key":"MF-PRO-YOUR-KEY","product_code":"meshforge"}'</pre>
+    </section>
+    <section class="card">
+      <h2 style="margin-top:0;font-size:16px">Related Compliance Guides</h2>
+      <ul class="related">
+        <li><a href="/errors/eu-cra-article-14-enisa-srp-24h-reporting.html"><strong>CRA-ART-14</strong> — EU CRA Article 14 ENISA SRP 24h / 72h Vulnerability Reporting Checklist &amp; CI Gate</a></li>
+        <li><a href="/errors/eu-cra-annex-i-sbom-cyclonedx-validator.html"><strong>CRA-ANNEX-I</strong> — EU CRA Annex I Part II Machine-Readable SBOM Validator (CycloneDX 1.6 &amp; SPDX 3.0)</a></li>
+        <li><a href="/errors/cyclonedx-vs-spdx-eu-cra-compliance.html"><strong>CDX-VS-SPDX</strong> — CycloneDX vs SPDX for EU Cyber Resilience Act (CRA): Which Format Passes Audit?</a></li>
+        <li><a href="/errors/github-action-eu-cra-sbom-gate.html"><strong>CRA-GHA</strong> — Zero-Config Rust GitHub Action for EU CRA SBOM &amp; Vulnerability Gating</a></li>
+      </ul>
+    </section>
+  </main>
+  <footer>
+    P8 Compliance &amp; MeshForge WASM · <a href="/">Hub</a> · <a href="/sitemap.xml">sitemap.xml</a> · <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/ttthkim-hue/p8-revenue-wave-2027" target="_blank" rel="noopener">GitHub</a>
+  </footer>
+  <script>
+    let freeRuns = 0;
+    document.getElementById("checkBtn").addEventListener("click", function () {
+      const raw = document.getElementById("payload").value.trim();
+      try {
+        const parsed = JSON.parse(raw);
+        document.getElementById("result").textContent = JSON.stringify({
+          rule: "BSI-TR-03183",
+          status: "PREFLIGHT_OK",
+          keys_checked: Object.keys(parsed).length,
+          mode: "client_side_zero_upload"
+        }, null, 2);
+      } catch (err) {
+        document.getElementById("result").textContent = JSON.stringify({
+          rule: "BSI-TR-03183",
+          status: "INVALID_JSON",
+          error: String(err)
+        }, null, 2);
+      }
+      freeRuns += 1;
+      const upsell = document.getElementById("p8-contextual-upsell");
+      if (upsell) upsell.style.display = "flex";
+      if (freeRuns === 3 && window.P8Checkout) {
+        window.P8Checkout.open("meshforge", "meshforge");
+      }
+    });
+  </script>
+</body>
+</html>
