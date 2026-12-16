@@ -34,6 +34,11 @@
     .btn.sec{background:transparent;color:var(--accent);border:1px solid var(--accent)}
     pre{background:#020617;border:1px solid var(--border);padding:14px;border-radius:8px;overflow:auto;font-size:12px;color:#cbd5e1}
   </style>
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="ZUGFeRD 2.3 / Factur-X EN 16931 Validator & API ($29/mo)"/>
+  <meta property="og:description" content="Zero-upload browser EN 16931 CII XML validator and PDF/A-3 e-invoicing REST API."/>
+  <meta property="og:url" content="https://meshforge-wasm-pseo.pages.dev/zugferd-facturx.html"/>
+  <meta name="twitter:card" content="summary"/>
 </head>
 <body>
   <header>
@@ -70,6 +75,24 @@
       <pre>curl -X POST https://p8-paddle-license-worker.ttthkim.workers.dev/v1/license/verify \
   -H "content-type: application/json" \
   -d '{"license_key":"ZF-PRO-YOUR-KEY","product_code":"zugferd"}'</pre>
+    </section>
+
+    <section id="hub-error-guides" class="card" style="margin-top:24px">
+      <h2 style="margin-top:0">ZUGFeRD / Factur-X EN 16931 Error Diagnostics (10 Guides)</h2>
+      <ul style="columns:2;gap:24px;padding-left:18px;margin:0;font-size:14px">
+        <li><a href="/errors/br-de-15-buyer-reference-error.html"><strong>BR-DE-15</strong> — Fix EN 16931 / XRechnung Error BR-DE-15 (Missing Buyer Reference BT-10)</a></li>
+        <li><a href="/errors/br-de-16-seller-tax-id-error.html"><strong>BR-DE-16</strong> — Fix ZUGFeRD 2.3 / XRechnung Error BR-DE-16 (Seller VAT ID BT-31 / Tax Number BT-32)</a></li>
+        <li><a href="/errors/br-co-10-line-net-sum-mismatch.html"><strong>BR-CO-10</strong> — Fix EN 16931 Error BR-CO-10 (Sum of Invoice Line Net Amounts BT-106 Mismatch)</a></li>
+        <li><a href="/errors/br-co-13-tax-exclusive-total-error.html"><strong>BR-CO-13</strong> — Fix EN 16931 Error BR-CO-13 (Invoice Total Without VAT BT-109 Mismatch)</a></li>
+        <li><a href="/errors/br-co-15-grand-total-with-vat-error.html"><strong>BR-CO-15</strong> — Fix ZUGFeRD Error BR-CO-15 (Invoice Total With VAT BT-112 Mismatch)</a></li>
+        <li><a href="/errors/br-16-invoice-line-required.html"><strong>BR-16</strong> — Fix EN 16931 Error BR-16 (Invoice Must Contain at Least One Line BG-25)</a></li>
+        <li><a href="/errors/br-s-08-vat-category-s-breakdown.html"><strong>BR-S-08</strong> — Fix ZUGFeRD / Factur-X Error BR-S-08 (Standard Rate VAT Category S Taxable Amount)</a></li>
+        <li><a href="/errors/peppol-en16931-r001-business-process.html"><strong>PEPPOL-EN16931-R001</strong> — Fix PEPPOL-EN16931-R001 (Business Process BT-23 Missing or Invalid)</a></li>
+        <li><a href="/errors/factur-x-pdfa3-xml-embedding-error.html"><strong>FX-PDFA3-AF</strong> — Fix Factur-X / ZUGFeRD PDF/A-3b Embedded factur-x.xml AFRelationship Error</a></li>
+        <li><a href="/errors/zugferd-23-profile-urn-validation.html"><strong>BT-24-URN</strong> — ZUGFeRD 2.3 & Factur-X 1.07 Profile URN Validator (MINIMUM / EN16931 / EXTENDED)</a></li>
+        <li><a href="/errors/bt-2-issue-date-format-102.html"><strong>BT-2-102</strong> — Fix ZUGFeRD Date Error BT-2 (DateTimeString format='102' YYYYMMDD Required)</a></li>
+        <li><a href="/errors/french-facturx-2026-mandate-validator.html"><strong>FR-2026-PDP</strong> — France 2026/2027 Factur-X e-Invoicing Mandatory Validator & API</a></li>
+      </ul>
     </section>
   </main>
   <script>

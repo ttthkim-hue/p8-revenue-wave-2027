@@ -29,6 +29,11 @@
     button,.btn{padding:10px 16px;border-radius:6px;border:0;background:var(--green);color:#022c22;font-weight:600;text-decoration:none;display:inline-block;font-size:14px;margin-top:12px;cursor:pointer}
     pre{background:#020617;border:1px solid var(--border);padding:14px;border-radius:8px;overflow:auto;font-size:13px;color:#cbd5e1}
   </style>
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="EAA 2025/2026 PDF/UA Accessibility Validator & API ($19/mo)"/>
+  <meta property="og:description" content="Zero-upload Matterhorn Protocol PDF/UA-1 preflight auditor and remediation REST API."/>
+  <meta property="og:url" content="https://meshforge-wasm-pseo.pages.dev/pdfua-accessibility.html"/>
+  <meta name="twitter:card" content="summary"/>
 </head>
 <body>
   <header>
@@ -48,6 +53,22 @@
       <pre>curl -X POST https://p8-paddle-license-worker.ttthkim.workers.dev/v1/license/verify \
   -H "content-type: application/json" \
   -d '{"license_key":"UA-PRO-YOUR-KEY","product_code":"pdfua"}'</pre>
+    </section>
+
+    <section id="hub-error-guides" class="card" style="margin-top:24px">
+      <h2 style="margin-top:0">PDF/UA & Matterhorn Accessibility Error Diagnostics (10 Guides)</h2>
+      <ul style="columns:2;gap:24px;padding-left:18px;margin:0;font-size:14px">
+        <li><a href="/errors/matterhorn-01-001-untagged-real-content.html"><strong>MH-01-001</strong> — Fix PDF/UA Matterhorn 01-001 (Real Content Not Tagged / Missing Artifact)</a></li>
+        <li><a href="/errors/matterhorn-01-005-missing-markinfo.html"><strong>MH-01-005</strong> — Fix PDF/UA Matterhorn 01-005 (Catalog Missing /MarkInfo << /Marked true >>)</a></li>
+        <li><a href="/errors/matterhorn-06-002-missing-xmp-title.html"><strong>MH-06-002</strong> — Fix PDF/UA Matterhorn 06-002 (XMP Metadata Missing dc:title)</a></li>
+        <li><a href="/errors/matterhorn-07-001-display-doc-title.html"><strong>MH-07-001</strong> — Fix PDF/UA Matterhorn 07-001 (ViewerPreferences DisplayDocTitle Not True)</a></li>
+        <li><a href="/errors/matterhorn-11-001-missing-natural-language.html"><strong>MH-11-001</strong> — Fix PDF/UA Matterhorn 11-001 (Natural Language /Lang Missing in Catalog)</a></li>
+        <li><a href="/errors/matterhorn-13-004-figure-missing-alt-text.html"><strong>MH-13-004</strong> — Fix PDF/UA Matterhorn 13-004 (Figure Structure Element Missing /Alt Text)</a></li>
+        <li><a href="/errors/matterhorn-14-001-heading-hierarchy-skipped.html"><strong>MH-14-001</strong> — Fix PDF/UA Matterhorn 14-001 (Skipped Heading Level H1 to H3)</a></li>
+        <li><a href="/errors/matterhorn-15-003-table-th-scope-missing.html"><strong>MH-15-003</strong> — Fix PDF/UA Matterhorn 15-003 (Table Header TH Missing Scope Attribute)</a></li>
+        <li><a href="/errors/matterhorn-28-002-link-annotation-nesting.html"><strong>MH-28-002</strong> — Fix PDF/UA Matterhorn 28-002 (Link Annotation Not Nested Inside Link Tag)</a></li>
+        <li><a href="/errors/eaa-2025-pdf-accessibility-compliance-checker.html"><strong>EAA-2025</strong> — European Accessibility Act (EAA) PDF/UA-1 Compliance Checker & Auto-Fix API</a></li>
+      </ul>
     </section>
   </main>
   <script>
