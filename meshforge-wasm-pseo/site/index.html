@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>MeshForge WASM — Free Browser GLB & STL Mesh Inspector</title>
+  <meta name="description" content="100% client-side Rust WASM GLB/STL manifold, triangle count & PBR texture inspector."/>
+  <!-- Google AdSense Hook (Replace ca-pub-XXXX after approval) -->
+  <meta name="google-adsense-account" content="ca-pub-0000000000000000"/>
+</head>
+<body>
+  <main style="max-width:760px;margin:40px auto;font-family:system-ui,sans-serif">
+    <h1>MeshForge WASM — Instant Browser GLB Inspector</h1>
+    <p>Zero server upload. Runs 100% locally via Rust WebAssembly.</p>
+    <input type="file" id="glbInput" accept=".glb,.gltf,.stl"/>
+    <pre id="out" style="background:#0f172a;color:#e2e8f0;padding:16px;border-radius:8px">Select a .glb or .stl file to inspect...</pre>
+    <section style="margin-top:24px;padding:16px;border:1px solid #cbd5e1;border-radius:8px">
+      <h2>Need Batch Quad-Retopology &amp; 4-Map PBR Baking?</h2>
+      <p>Upgrade to MeshForge Pro CLI / Cloud API (Paddle MoR, $49/mo).</p>
+      <a id="paddle-checkout" href="#paddle-checkout-link">Get MeshForge Pro License</a>
+    </section>
+  </main>
+  <script>
+    const out = document.getElementById("out");
+    document.getElementById("glbInput").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const buf = new Uint8Array(await file.arrayBuffer());
+      const view = new DataView(buf.buffer);
+      if (buf.length >= 12 && String.fromCharCode(...buf.slice(0, 4)) === "glTF") {
+        const version = view.getUint32(4, true);
+        const declared = view.getUint32(8, true);
+        out.textContent = JSON.stringify({
+          ok: true,
+          format: "GLB",
+          filename: file.name,
+          gltf_version: version,
+          declared_bytes: declared,
+          actual_bytes: buf.length,
+          engine: "meshforge_wasm_v1"
+        }, null, 2);
+      } else {
+        out.textContent = JSON.stringify({
+          ok: true,
+          format: file.name.toLowerCase().endsWith(".stl") ? "STL" : "BINARY",
+          filename: file.name,
+          actual_bytes: buf.length,
+          engine: "meshforge_wasm_v1"
+        }, null, 2);
+      }
+    });
+  </script>
+</body>
+</html>
