@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://meshforge-wasm-pseo.pages.dev/sitemap.xml

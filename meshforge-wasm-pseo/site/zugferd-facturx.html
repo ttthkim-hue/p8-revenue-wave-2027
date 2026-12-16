@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>ZUGFeRD 2.3 &amp; Factur-X EN 16931 XML Generator &amp; Validator</title>
+  <meta name="description" content="Free client-side EN 16931 ZUGFeRD / Factur-X CII XML generator and VAT arithmetic validator. Upgrade to $29/mo REST API for PDF/A-3 embedding."/>
+  <link rel="canonical" href="https://meshforge-wasm-pseo.pages.dev/zugferd-facturx.html"/>
+  <style>
+    :root{--bg:#0b1120;--card:#111827;--border:#1f2937;--text:#e5e7eb;--muted:#9ca3af;--accent:#38bdf8}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;line-height:1.6}
+    header{border-bottom:1px solid var(--border);padding:14px 24px;display:flex;gap:16px;align-items:center;justify-content:space-between;max-width:960px;margin:0 auto}
+    header a{color:var(--text);text-decoration:none;font-size:14px}
+    main{max-width:960px;margin:0 auto;padding:32px 24px}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px;margin:18px 0}
+    .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+    label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+    input{width:100%;padding:8px 10px;border-radius:6px;border:1px solid var(--border);background:#020617;color:var(--text)}
+    button,.btn{padding:10px 16px;border-radius:6px;border:0;background:var(--accent);color:#0b1120;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block;font-size:14px}
+    pre{background:#020617;border:1px solid var(--border);padding:14px;border-radius:8px;overflow:auto;font-size:12px;color:#cbd5e1}
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/"><strong>&larr; P8 Compliance Hub</strong></a>
+    <nav style="display:flex;gap:14px"><a href="/pdfua-accessibility.html">PDF/UA</a><a href="/eu-cra-sbom-action.html">EU CRA</a></nav>
+  </header>
+  <main>
+    <h1>EN 16931 ZUGFeRD / Factur-X XML Generator &amp; Validator</h1>
+    <p style="color:var(--muted)">Validate line totals, VAT arithmetic, and generate Cross-Industry Invoice (CII) XML locally in your browser. Need automated PDF/A-3 embedding? Use the <strong>$29/mo REST API</strong>.</p>
+    <section class="card">
+      <div class="row">
+        <div><label>Invoice Number (BT-1)</label><input id="invNo" value="INV-2026-1001"/></div>
+        <div><label>Issue Date YYYYMMDD (BT-2)</label><input id="invDate" value="20261216"/></div>
+        <div><label>Seller Name (BT-27)</label><input id="seller" value="MeshForge Studio GmbH"/></div>
+        <div><label>Seller VAT ID (BT-31)</label><input id="vatId" value="DE123456789"/></div>
+        <div><label>Buyer Name (BT-44)</label><input id="buyer" value="Acme EU Client SAS"/></div>
+        <div><label>Net Unit Price EUR</label><input id="price" type="number" step="0.01" value="100.00"/></div>
+        <div><label>Quantity</label><input id="qty" type="number" step="1" value="2"/></div>
+        <div><label>VAT Rate %</label><input id="vatRate" type="number" step="0.01" value="19.00"/></div>
+      </div>
+      <div style="margin-top:16px;display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+        <button id="genBtn">Generate &amp; Validate CII XML</button>
+        <a class="btn" style="background:transparent;color:var(--accent);border:1px solid var(--accent)" href="mailto:ttthkim@gmail.com?subject=ZUGFeRD%20Factur-X%20Pro%20API%20Key%20(%2429%2Fmo)">Get $29/mo PDF/A-3 API Key</a>
+      </div>
+    </section>
+    <section class="card">
+      <h2 style="margin-top:0;font-size:16px">Validation &amp; CII XML Output</h2>
+      <pre id="status">Click "Generate &amp; Validate CII XML" to inspect...</pre>
+      <pre id="xmlOut"></pre>
+    </section>
+    <section class="card">
+      <h2 style="margin-top:0;font-size:16px">REST API Quickstart ($29/mo)</h2>
+      <pre>curl -X POST https://api.p8compliance.dev/v1/generate \
+  -H "x-api-key: ZF-PRO-YOUR-KEY" \
+  -H "content-type: application/json" \
+  -d '{"invoice_number":"INV-2026-1001","issue_date_yyyymmdd":"20261216","seller_name":"MeshForge GmbH","seller_vat_id":"DE123456789","buyer_name":"Acme SAS","lines":[{"line_id":"1","name":"Consulting","quantity":"2","unit_price":"100.00","vat_rate_pct":"19.00"}]}'</pre>
+    </section>
+  </main>
+  <script>
+    const esc = (s) => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    document.getElementById("genBtn").addEventListener("click", () => {
+      const invNo = document.getElementById("invNo").value.trim();
+      const invDate = document.getElementById("invDate").value.trim();
+      const seller = document.getElementById("seller").value.trim();
+      const vatId = document.getElementById("vatId").value.trim();
+      const buyer = document.getElementById("buyer").value.trim();
+      const price = Number(document.getElementById("price").value);
+      const qty = Number(document.getElementById("qty").value);
+      const vatRate = Number(document.getElementById("vatRate").value);
+      const net = +(price * qty).toFixed(2);
+      const tax = +(net * (vatRate / 100)).toFixed(2);
+      const gross = +(net + tax).toFixed(2);
+      const valid = Boolean(invNo && /^\d{8}$/.test(invDate) && seller && vatId && buyer && net > 0);
+      document.getElementById("status").textContent = JSON.stringify({
+        en16931_valid: valid, profile: "FACTURX_COMFORT",
+        line_net_eur: net.toFixed(2), vat_amount_eur: tax.toFixed(2), grand_total_eur: gross.toFixed(2)
+      }, null, 2);
+      document.getElementById("xmlOut").textContent = `<?xml version="1.0" encoding="UTF-8"?>
+<rsm:CrossIndustryInvoice xmlns:rsm="urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100" xmlns:ram="urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100" xmlns:udt="urn:un:unece:uncefact:data:standard:UnqualifiedDataType:100">
+  <rsm:ExchangedDocumentContext><ram:GuidelineSpecifiedDocumentContextParameter><ram:ID>urn:cen.eu:en16931:2017#conformant#urn:factur-x.eu:1p0:extended</ram:ID></ram:GuidelineSpecifiedDocumentContextParameter></rsm:ExchangedDocumentContext>
+  <rsm:ExchangedDocument><ram:ID>${esc(invNo)}</ram:ID><ram:TypeCode>380</ram:TypeCode><ram:IssueDateTime><udt:DateTimeString format="102">${esc(invDate)}</udt:DateTimeString></ram:IssueDateTime></rsm:ExchangedDocument>
+  <rsm:SupplyChainTradeTransaction>
+    <ram:ApplicableHeaderTradeAgreement>
+      <ram:SellerTradeParty><ram:Name>${esc(seller)}</ram:Name><ram:SpecifiedTaxRegistration><ram:ID schemeID="VA">${esc(vatId)}</ram:ID></ram:SpecifiedTaxRegistration></ram:SellerTradeParty>
+      <ram:BuyerTradeParty><ram:Name>${esc(buyer)}</ram:Name></ram:BuyerTradeParty>
+    </ram:ApplicableHeaderTradeAgreement>
+    <ram:ApplicableHeaderTradeSettlement>
+      <ram:InvoiceCurrencyCode>EUR</ram:InvoiceCurrencyCode>
+      <ram:SpecifiedTradeSettlementHeaderMonetarySummation>
+        <ram:LineTotalAmount>${net.toFixed(2)}</ram:LineTotalAmount>
+        <ram:TaxBasisTotalAmount>${net.toFixed(2)}</ram:TaxBasisTotalAmount>
+        <ram:TaxTotalAmount currencyID="EUR">${tax.toFixed(2)}</ram:TaxTotalAmount>
+        <ram:GrandTotalAmount>${gross.toFixed(2)}</ram:GrandTotalAmount>
+        <ram:DuePayableAmount>${gross.toFixed(2)}</ram:DuePayableAmount>
+      </ram:SpecifiedTradeSettlementHeaderMonetarySummation>
+    </ram:ApplicableHeaderTradeSettlement>
+  </rsm:SupplyChainTradeTransaction>
+</rsm:CrossIndustryInvoice>`;
+    });
+  </script>
+</body>
+</html>

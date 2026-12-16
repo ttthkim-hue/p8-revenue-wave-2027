@@ -1,4 +1,9 @@
-# MeshForge WASM Micro-Tools
-> 100% client-side Rust WASM 3D mesh inspector and optimizer.
-- Free Browser Tool: /index.html (GLB/STL validation)
-- Pro Batch CLI & Apify MCP: /#paddle-checkout
+# P8 Compliance & MeshForge WASM Tools
+> Client-side regulatory validators and commercial B2B compliance APIs.
+
+- Hub & GLB/STL WASM Inspector: https://meshforge-wasm-pseo.pages.dev/
+- ZUGFeRD / Factur-X EN 16931 XML Builder & Validator ($29/mo API): https://meshforge-wasm-pseo.pages.dev/zugferd-facturx.html
+- EAA PDF/UA-1 Accessibility Preflight Auditor ($19/mo API): https://meshforge-wasm-pseo.pages.dev/pdfua-accessibility.html
+- EU CRA SBOM Validator & GitHub Action (Free OSS / $49/mo Team): https://meshforge-wasm-pseo.pages.dev/eu-cra-sbom-action.html
+- GitHub Monorepo: https://github.com/ttthkim-hue/p8-revenue-wave-2027
+- EU CRA Action Repo: https://github.com/ttthkim-hue/cra-gate
