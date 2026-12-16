@@ -5,10 +5,19 @@
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>Fix EN 16931 Error BR-CO-10 (Sum of Invoice Line Net Amounts BT-106 Mismatch) | P8 Compliance Hub</title>
   <meta name="description" content="Compute BT-106 using exact 2-decimal Decimal arithmetic over every line BT-131; avoid binary float rounding."/>
+  <meta name="robots" content="index,follow,max-snippet:-1"/>
   <link rel="canonical" href="https://meshforge-wasm-pseo.pages.dev/errors/br-co-10-line-net-sum-mismatch.html"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:site_name" content="P8 Compliance &amp; MeshForge WASM"/>
+  <meta property="og:title" content="Fix EN 16931 Error BR-CO-10 (Sum of Invoice Line Net Amounts BT-106 Mismatch) | P8 Compliance Hub"/>
+  <meta property="og:description" content="Compute BT-106 using exact 2-decimal Decimal arithmetic over every line BT-131; avoid binary float rounding."/>
+  <meta property="og:url" content="https://meshforge-wasm-pseo.pages.dev/errors/br-co-10-line-net-sum-mismatch.html"/>
+  <meta name="twitter:card" content="summary"/>
+  <meta name="twitter:title" content="Fix EN 16931 Error BR-CO-10 (Sum of Invoice Line Net Amounts BT-106 Mismatch) | P8 Compliance Hub"/>
+  <meta name="twitter:description" content="Compute BT-106 using exact 2-decimal Decimal arithmetic over every line BT-131; avoid binary float rounding."/>
   <script src="https://cdn.paddle.com/paddle/v2/paddle.js" defer></script>
   <script src="/p8-checkout.js" defer></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "ZUGFeRD / Factur-X EN 16931 API — BR-CO-10 Validator", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web, REST API", "offers": {"@type": "Offer", "price": "29", "priceCurrency": "USD"}, "url": "https://meshforge-wasm-pseo.pages.dev/errors/br-co-10-line-net-sum-mismatch.html"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I fix BR-CO-10?", "acceptedAnswer": {"@type": "Answer", "text": "Compute BT-106 using exact 2-decimal Decimal arithmetic over every line BT-131; avoid binary float rounding."}}, {"@type": "Question", "name": "Can I automate BR-CO-10 validation via REST API?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Validate locally in-browser for free, or activate ZUGFeRD / Factur-X EN 16931 API ($29/mo) via Paddle Checkout for instant Cloudflare Workers KV API key provisioning."}}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "ZUGFeRD / Factur-X EN 16931 API — BR-CO-10 Validator", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web, REST API", "offers": {"@type": "Offer", "price": "29", "priceCurrency": "USD"}, "url": "https://meshforge-wasm-pseo.pages.dev/errors/br-co-10-line-net-sum-mismatch.html"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "P8 Compliance Hub", "item": "https://meshforge-wasm-pseo.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "ZUGFeRD / Factur-X EN 16931 API", "item": "https://meshforge-wasm-pseo.pages.dev/zugferd-facturx.html"}, {"@type": "ListItem", "position": 3, "name": "BR-CO-10", "item": "https://meshforge-wasm-pseo.pages.dev/errors/br-co-10-line-net-sum-mismatch.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I fix BR-CO-10?", "acceptedAnswer": {"@type": "Answer", "text": "Compute BT-106 using exact 2-decimal Decimal arithmetic over every line BT-131; avoid binary float rounding."}}, {"@type": "Question", "name": "Can I automate BR-CO-10 validation via REST API?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Validate locally in-browser for free, or activate ZUGFeRD / Factur-X EN 16931 API ($29/mo) via Paddle Checkout for instant Cloudflare Workers KV API key provisioning."}}]}]}</script>
   <style>
     :root{--bg:#0b1120;--card:#111827;--border:#1f2937;--text:#e5e7eb;--muted:#9ca3af;--accent:#38bdf8;--green:#34d399;--red:#f87171}
     *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;line-height:1.6}
@@ -58,7 +67,7 @@
         <button id="failBtn" class="btn-sec">Load Failing Sample</button>
         <button class="btn-green" data-paddle-plan="zugferd">Automate PDF/A-3 via API — $29/mo</button>
       </div>
-      <div class="trust">100% client-side execution (zero data leaves your browser) · Instant VAT/GST invoice via Paddle Merchant of Record</div>
+      <div class="trust">100% client-side execution (zero data leaves your browser) · Instant VAT/GST invoice via Paddle Merchant of Record · Cancel anytime</div>
       <pre id="result">Click "Validate Locally (Free)" or "Load Failing Sample" to run deterministic rule checks...</pre>
       <div id="p8-contextual-upsell">
         <span>Automate <strong>BR-CO-10</strong> checks in CI/CD or ERP pipelines — instant API key via Paddle:</span>

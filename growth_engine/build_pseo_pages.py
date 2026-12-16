@@ -6,7 +6,8 @@ Wires all 30 high-intent compliance & error-code pages directly to:
   - Failing vs. Passing sample loader + 1-click Copy API/CLI snippet
   - Live `/p8-checkout.js` (Paddle.js v2 Overlay + live Client-side Token + 3 live Price IDs)
   - Live Cloudflare Worker (`https://p8-paddle-license-worker.ttthkim.workers.dev/v1/license/lookup` & `/verify`)
-  - JSON-LD (`SoftwareApplication` + `FAQPage`), internal cross-links, 34-URL `sitemap.xml`, and `llms.txt`.
+  - JSON-LD (`SoftwareApplication` + `FAQPage` + `BreadcrumbList`), OpenGraph/Twitter meta,
+    internal cross-links, 34-URL `sitemap.xml` with `lastmod`, and `llms.txt`.
 
 Zero external dependencies (Python 3 stdlib only), $0 paid API, 0% GPU touch.
 """
@@ -19,6 +20,7 @@ from pathlib import Path
 from typing import Any
 
 WORKER_BASE = "https://p8-paddle-license-worker.ttthkim.workers.dev"
+LASTMOD_DATE = "2026-12-17"
 
 PRODUCT_META: dict[str, dict[str, str]] = {
     "zugferd": {
@@ -65,7 +67,8 @@ def render_error_page(
     slug = item["slug"]
     product = item["product"]
     meta = PRODUCT_META[product]
-    canonical = f"{base_url.rstrip('/')}/errors/{slug}.html"
+    root = base_url.rstrip("/")
+    canonical = f"{root}/errors/{slug}.html"
     title = html.escape(item["title"])
     code = html.escape(item["code"])
     intent = html.escape(item["intent"])
@@ -97,6 +100,14 @@ def render_error_page(
                     "url": canonical,
                 },
                 {
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                        {"@type": "ListItem", "position": 1, "name": "P8 Compliance Hub", "item": f"{root}/"},
+                        {"@type": "ListItem", "position": 2, "name": meta["name"], "item": f"{root}{meta['hub_href']}"},
+                        {"@type": "ListItem", "position": 3, "name": item["code"], "item": canonical},
+                    ],
+                },
+                {
                     "@type": "FAQPage",
                     "mainEntity": [
                         {
@@ -126,7 +137,16 @@ def render_error_page(
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>{title} | P8 Compliance Hub</title>
   <meta name="description" content="{fix_summary}"/>
+  <meta name="robots" content="index,follow,max-snippet:-1"/>
   <link rel="canonical" href="{canonical}"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:site_name" content="P8 Compliance &amp; MeshForge WASM"/>
+  <meta property="og:title" content="{title} | P8 Compliance Hub"/>
+  <meta property="og:description" content="{fix_summary}"/>
+  <meta property="og:url" content="{canonical}"/>
+  <meta name="twitter:card" content="summary"/>
+  <meta name="twitter:title" content="{title} | P8 Compliance Hub"/>
+  <meta name="twitter:description" content="{fix_summary}"/>
   <script src="https://cdn.paddle.com/paddle/v2/paddle.js" defer></script>
   <script src="/p8-checkout.js" defer></script>
   <script type="application/ld+json">{json_ld}</script>
@@ -179,7 +199,7 @@ def render_error_page(
         <button id="failBtn" class="btn-sec">Load Failing Sample</button>
         <button class="btn-green" data-paddle-plan="{product}">{cta_label}</button>
       </div>
-      <div class="trust">100% client-side execution (zero data leaves your browser) · Instant VAT/GST invoice via Paddle Merchant of Record</div>
+      <div class="trust">100% client-side execution (zero data leaves your browser) · Instant VAT/GST invoice via Paddle Merchant of Record · Cancel anytime</div>
       <pre id="result">Click "Validate Locally (Free)" or "Load Failing Sample" to run deterministic rule checks...</pre>
       <div id="p8-contextual-upsell">
         <span>Automate <strong>{code}</strong> checks in CI/CD or ERP pipelines — instant API key via Paddle:</span>
@@ -215,7 +235,7 @@ def render_error_page(
       if (PRODUCT === "zugferd") {{
         if (!p.bt10_buyer_ref || !String(p.bt10_buyer_ref).trim()) issues.push("BR-DE-15: Missing Buyer Reference (BT-10 / Leitweg-ID)");
         if (!p.seller_vat_id || !String(p.seller_vat_id).trim()) issues.push("BR-DE-16: Missing Seller VAT/Tax ID (BT-31/BT-32)");
-        if (!/^\d{{8}}$/.test(String(p.bt2_issue_date || ""))) issues.push("BT-2: Issue date must use format 102 (YYYYMMDD)");
+        if (!/^\\d{{8}}$/.test(String(p.bt2_issue_date || ""))) issues.push("BT-2: Issue date must use format 102 (YYYYMMDD)");
         const net = parseFloat(p.net || 0), vat = parseFloat(p.vat || 0), gross = parseFloat(p.gross || 0);
         if (Math.abs((net + vat) - gross) > 0.01) issues.push("BR-CO-15: Grand total (" + gross.toFixed(2) + ") != net + vat (" + (net + vat).toFixed(2) + ")");
         if (!Array.isArray(p.lines) || p.lines.length === 0) issues.push("BR-16: At least one invoice line (BG-25) is required");
@@ -334,7 +354,8 @@ def build_site(matrix_path: Path, out_dir: Path) -> dict[str, Any]:
         generated += 1
 
     sitemap_body = "\n".join(
-        f"  <url><loc>{u}</loc><priority>{p}</priority></url>" for u, p in urls
+        f"  <url><loc>{u}</loc><lastmod>{LASTMOD_DATE}</lastmod><priority>{p}</priority></url>"
+        for u, p in urls
     )
     sitemap_xml = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
