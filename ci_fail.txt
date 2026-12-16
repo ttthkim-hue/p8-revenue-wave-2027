@@ -1,0 +1,10 @@
+rust-cra-sbom-gate	Run cargo test --manifest-path cra_sbom_gate/Cargo.toml	﻿2026-12-16T05:51:32.2089993Z ##[group]Run cargo test --manifest-path cra_sbom_gate/Cargo.toml
+rust-cra-sbom-gate	Run cargo test --manifest-path cra_sbom_gate/Cargo.toml	2026-12-16T05:51:32.2090924Z ^[[36;1mcargo test --manifest-path cra_sbom_gate/Cargo.toml^[[0m
+rust-cra-sbom-gate	Run cargo test --manifest-path cra_sbom_gate/Cargo.toml	2026-12-16T05:51:32.2118808Z shell: /usr/bin/bash -e {0}
+rust-cra-sbom-gate	Run cargo test --manifest-path cra_sbom_gate/Cargo.toml	2026-12-16T05:51:32.2119328Z env:
+rust-cra-sbom-gate	Run cargo test --manifest-path cra_sbom_gate/Cargo.toml	2026-12-16T05:51:32.2119757Z   CARGO_HOME: /home/runner/.cargo
+rust-cra-sbom-gate	Run cargo test --manifest-path cra_sbom_gate/Cargo.toml	2026-12-16T05:51:32.2120301Z   CARGO_INCREMENTAL: 0
+rust-cra-sbom-gate	Run cargo test --manifest-path cra_sbom_gate/Cargo.toml	2026-12-16T05:51:32.2120782Z   CARGO_TERM_COLOR: always
+rust-cra-sbom-gate	Run cargo test --manifest-path cra_sbom_gate/Cargo.toml	2026-12-16T05:51:32.2121272Z ##[endgroup]
+rust-cra-sbom-gate	Run cargo test --manifest-path cra_sbom_gate/Cargo.toml	2026-12-16T05:51:32.2561555Z ^[[1m^[[91merror^[[0m: manifest path `cra_sbom_gate/Cargo.toml` does not exist
+rust-cra-sbom-gate	Run cargo test --manifest-path cra_sbom_gate/Cargo.toml	2026-12-16T05:51:32.2584309Z ##[error]Process completed with exit code 101.

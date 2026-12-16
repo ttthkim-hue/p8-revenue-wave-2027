@@ -21,7 +21,7 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install pytest fastapi pydantic httpx cryptography
-      - run: pytest -q tests/test_oss_upgrades_suite.py
+      - run: pytest -q zugferd_facturx_api/tests/test_zugferd_api.py pdfua_fix/tests/test_pdfua.py tests/test_wave2_node.py apify_mcp_actors/tests/test_apify_actors.py
 
   node-x402-gates:
     runs-on: ubuntu-latest
@@ -30,7 +30,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - run: node --test upgrades/test_x402_worker.mjs c2pa_verify/test_c2pa.mjs slopshield/test_slopshield.mjs
+      - run: node --test upgrades/test_x402_worker.mjs c2pa_verify/test_c2pa.mjs slopshield/test_slopshield.mjs apify_mcp_actors/test_actors.mjs
 
   rust-cra-sbom-gate:
     runs-on: ubuntu-latest
