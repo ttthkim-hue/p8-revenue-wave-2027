@@ -1,0 +1,4 @@
+{
+  "wave_ci": "[{\"conclusion\":\"failure\",\"name\":\"P8 Revenue Wave CI/CD & Self-Healing Canary\",\"status\":\"completed\"},{\"conclusion\":\"failure\",\"name\":\"P8 Revenue Wave CI/CD & Self-Healing Canary\",\"status\":\"completed\"},{\"conclusion\":\"failure\",\"name\":\"P8 Revenue Wave CI/CD & Self-Healing Canary\",\"status\":\"completed\"}]",
+  "cra_release": "{\"isDraft\":false,\"tagName\":\"v0.1.0\",\"url\":\"https://github.com/ttthkim-hue/cra-gate/releases/tag/v0.1.0\"}"
+}
