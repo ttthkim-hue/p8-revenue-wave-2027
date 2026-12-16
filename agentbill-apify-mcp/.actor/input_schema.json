@@ -1,0 +1,24 @@
+{
+  "title": "AgentBill FinOps MCP Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "daily_spend": {
+      "title": "Daily AI API Spend Series (USD)",
+      "type": "array",
+      "description": "Ordered daily spend amounts in USD to audit for runaway spikes via Modified Z-Score (MAD).",
+      "editor": "json",
+      "default": [12.5, 13.1, 12.8, 14.0, 98.5],
+      "prefill": [12.5, 13.1, 12.8, 14.0, 98.5]
+    },
+    "threshold_z": {
+      "title": "Modified Z-Score Threshold",
+      "type": "number",
+      "description": "Anomaly threshold above which a daily spend is flagged as a runaway spike.",
+      "default": 3.5,
+      "minimum": 1.0,
+      "maximum": 20.0
+    }
+  },
+  "required": ["daily_spend"]
+}

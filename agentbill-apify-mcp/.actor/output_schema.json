@@ -1,0 +1,11 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "AgentBill FinOps MCP Audit Result",
+  "properties": {
+    "audit_summary": {
+      "type": "string",
+      "title": "Audit Summary",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
