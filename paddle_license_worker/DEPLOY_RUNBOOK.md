@@ -4,7 +4,7 @@ This runbook connects `paddle_license_worker/worker.mjs` v2.0.0 to Cloudflare R2
 
 ## 1. Create Private Cloudflare R2 Bucket & Upload Pro ZIPs (`$0` Free Tier = 10 GB)
 1. In Cloudflare Dashboard -> **R2 Object Storage** -> create private bucket `meshforge-pro-bundles` (leave public access **OFF**).
-2. Upload strictly these 3 verified Pro archives from `C:\P8_최종검수\MeshForge_RS_v110_Pro_Private\` with exact object keys:
+2. Upload strictly these 3 verified Pro archives from your private Pro release archive folder with exact object keys:
    - `meshforge_rs_v110_pro_windows_x64.zip`
    - `meshforge_rs_v110_pro_macos_arm64.zip`
    - `meshforge_rs_v110_pro_linux_x64.zip`

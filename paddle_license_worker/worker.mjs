@@ -125,6 +125,8 @@ function resolveProduct(payload, env = {}) {
     if (pid === "pro_01m9yv010cyfdn513ywq8z8gps") return RETIRED_PDFUA;
   }
 
+  if (items.length > 0) return null;
+
   const customProduct = payload?.data?.custom_data?.product_code;
   if (customProduct === "meshforge") return TEAM;
   if (customProduct === "meshforge_indie") return INDIE;

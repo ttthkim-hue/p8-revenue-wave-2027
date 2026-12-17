@@ -214,6 +214,24 @@ test("3. Unknown product returns 422 and retired SKU returns ignored without iss
   assert.equal(retJson.ignored, true);
   assert.equal(retJson.reason, "RETIRED_PRODUCT");
   assert.equal("license_key" in retJson, false);
+
+  const spoofBody = JSON.stringify({
+    event_type: "transaction.completed",
+    data: {
+      id: "txn_spoof",
+      items: [{ price: { id: "pri_cheap_1usd" } }],
+      custom_data: { product_code: "meshforge" },
+    },
+  });
+  const spoofRes = await handleRequest(
+    new Request("https://worker.local/webhooks/paddle", {
+      method: "POST",
+      headers: { "paddle-signature": signPaddle(spoofBody, env.PADDLE_WEBHOOK_SECRET) },
+      body: spoofBody,
+    }),
+    env
+  );
+  assert.equal(spoofRes.status, 422);
 });
 
 test("4. Rejects invalid signature, stale replay window, and supports multi-h1 rotation", async () => {
