@@ -1,6 +1,10 @@
-FROM python:3.11-slim
+FROM node:22-slim
+
 WORKDIR /app
-RUN pip install --no-cache-dir fastapi uvicorn
-COPY server.py /app/server.py
-EXPOSE 8080
-CMD ["uvicorn", "server:app", "--host", "0.0.0.0", "--port", "8080"]
+COPY package.json ./
+RUN npm install --omit=dev
+COPY dist ./dist
+COPY mcp_core.mjs server.mjs stdio.mjs ./
+
+EXPOSE 4321
+CMD ["node", "server.mjs"]

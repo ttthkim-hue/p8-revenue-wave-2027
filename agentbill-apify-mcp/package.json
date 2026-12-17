@@ -1,0 +1,15 @@
+{
+  "name": "agentbill-mcp-server",
+  "version": "2.0.0",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^4.10.38"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "stdio": "node stdio.mjs",
+    "test": "node --test tests/test_agentbill_mcp.mjs"
+  }
+}

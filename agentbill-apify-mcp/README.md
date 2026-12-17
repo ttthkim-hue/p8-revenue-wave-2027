@@ -1,20 +1,11 @@
-# AgentBill MAD Anomaly Audit MCP
+# AgentBill Billing Forensics MCP Server (v2.0.0)
 
-Minimal Streamable HTTP MCP server for deterministic Modified Z-Score (MAD) anomaly detection on USD daily spend series.
+Full 8-module **AgentBill** billing forensics core exposed over both **Streamable HTTP MCP** (`POST /mcp`, `GET /health`) and **Stdio JSON-RPC 2.0** (`stdio.mjs`), powered by the MIT core in **[github.com/ttthkim-hue/agentbill](https://github.com/ttthkim-hue/agentbill)**.
 
-> Note: This lightweight server exposes **MAD spend spike detection only** (`agentbill_audit_spend`, no SaaS pricing diff or EU DPP/GPSR checks, and no Pay-Per-Event billing charged in code). For the full 4-tool MIT CLI, MCP server, and local-first billing forensics web workstation (CSV/JSON/PDF parsers, vector Dispute Evidence PDFs, client agency invoices, and guardrail generators), see **[github.com/ttthkim-hue/agentbill](https://github.com/ttthkim-hue/agentbill)**.
+## Tools (5)
 
-## Features
-
-- **Streamable HTTP MCP Transport** (`POST /mcp`, `GET /health`)
-- **Modified Z-Score (MAD) Anomaly Detection** (`agentbill_audit_spend` tool)
-- **Recommended Daily Cap Calculation** based on robust median spend
-
-## Input
-
-- `daily_spend` (`array<number>`, required): Daily AI API spend values in USD.
-- `threshold_z` (`number`, default `3.5`): Modified Z-Score threshold for flagging anomalies.
-
-## Output
-
-Returns `median_usd`, `mad_usd`, `anomaly_count`, `anomalies`, `recommended_daily_cap_usd`, and `billing_charged: false`.
+1. **`agentbill_audit_content`**: Parses raw OpenAI, Anthropic, Gemini, or AWS Bedrock CSV/JSON/JSONL or base64 PDF billing exports, detects runaway spikes via Modified Z-Score (MAD), reconciles rate-card deltas, projects savings, and drafts a dispute letter.
+2. **`agentbill_generate_dispute_pdf`**: Builds a multi-page vector Dispute & Refund Evidence Pack PDF (base64).
+3. **`agentbill_generate_client_invoices`**: Splits agency CSV/JSON usage logs by client/project/API key and renders client-ready vector PDF invoices (base64).
+4. **`agentbill_generate_fix_configs`**: Generates `agentbill-guard.ts`, `litellm-guard.yaml`, and `n8n-circuit-breaker.json`.
+5. **`agentbill_audit_spend`**: Lightweight MAD anomaly detector on a daily USD spend array (`billing_charged: false`).

@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
   "name": "io.github.ttthkim-hue/p8-revenue-wave-2027",
-  "description": "Minimal stdio MCP server for Modified Z-Score (MAD) AI API spend spike detection. Full CLI/MCP/web toolkit at ttthkim-hue/agentbill.",
-  "version": "1.1.0",
+  "description": "AgentBill Billing Forensics MCP server (v2.0.0, 5 tools: CSV/JSON/PDF statement audit, vector dispute PDFs, multi-client agency PDF invoices, preventive guardrails, and MAD spike detection).",
+  "version": "2.0.0",
   "repository": {
     "url": "https://github.com/ttthkim-hue/p8-revenue-wave-2027",
     "source": "github"

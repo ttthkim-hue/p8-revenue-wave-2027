@@ -1,7 +1,10 @@
-FROM python:3.11-slim
+FROM node:22-slim
 
 WORKDIR /app
-COPY LICENSE mcp_stdio_server.py /app/
+COPY LICENSE ./
+COPY agentbill-apify-mcp/package.json ./
+RUN npm install --omit=dev
+COPY agentbill-apify-mcp/dist ./dist
+COPY agentbill-apify-mcp/mcp_core.mjs agentbill-apify-mcp/stdio.mjs ./
 
-ENV PYTHONUNBUFFERED=1
-ENTRYPOINT ["python", "-u", "/app/mcp_stdio_server.py"]
+ENTRYPOINT ["node", "/app/stdio.mjs"]

@@ -1,9 +1,9 @@
 {
   "actorSpecification": 1,
   "name": "agentbill-apify-mcp",
-  "title": "AgentBill MAD Anomaly Audit MCP",
-  "description": "Minimal Streamable HTTP MCP server for deterministic Modified Z-Score (MAD) AI API spend spike detection. Full 4-tool MIT suite at github.com/ttthkim-hue/agentbill.",
-  "version": "1.1",
+  "title": "AgentBill Billing Forensics MCP",
+  "description": "Full 5-tool AgentBill MCP server (CSV/JSON/PDF AI billing forensics, vector dispute PDFs, agency client PDF invoices, guardrail code generators, and MAD anomaly audit). MIT source at github.com/ttthkim-hue/agentbill.",
+  "version": "2.0",
   "buildTag": "latest",
   "dockerfile": "../Dockerfile",
   "input": "./input_schema.json",

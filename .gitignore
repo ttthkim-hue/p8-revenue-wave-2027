@@ -2,5 +2,7 @@
 *.bak_*
 __pycache__/
 .pytest_cache/
+node_modules/
+agentbill-apify-mcp/node_modules/
 env_probe.json
 deploy_probe.json

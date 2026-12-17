@@ -1,12 +1,30 @@
 {
-  "title": "AgentBill FinOps MCP Input",
+  "title": "AgentBill Billing Forensics Input",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
+    "csvOrJsonText": {
+      "title": "Billing CSV / JSON / JSONL Content",
+      "type": "string",
+      "description": "Optional OpenAI/Anthropic/Gemini/Bedrock billing export text. If omitted alongside pdfBase64 and daily_spend, runs on the built-in incident sample.",
+      "editor": "textarea"
+    },
+    "pdfBase64": {
+      "title": "Billing Statement PDF (Base64)",
+      "type": "string",
+      "description": "Optional base64-encoded invoice PDF (max 10 MB decoded).",
+      "editor": "textfield"
+    },
+    "fileName": {
+      "title": "Logical File Name",
+      "type": "string",
+      "description": "Optional file name hint (e.g., billing.csv or invoice.pdf).",
+      "editor": "textfield"
+    },
     "daily_spend": {
       "title": "Daily AI API Spend Series (USD)",
       "type": "array",
-      "description": "Ordered daily spend amounts in USD to audit for runaway spikes via Modified Z-Score (MAD).",
+      "description": "Optional daily USD array for lightweight Modified Z-Score (MAD) anomaly screening.",
       "editor": "json",
       "default": [12.5, 13.1, 12.8, 14.0, 98.5],
       "prefill": [12.5, 13.1, 12.8, 14.0, 98.5]
@@ -14,11 +32,11 @@
     "threshold_z": {
       "title": "Modified Z-Score Threshold",
       "type": "number",
-      "description": "Anomaly threshold above which a daily spend is flagged as a runaway spike.",
+      "description": "Anomaly threshold above which spend spikes are flagged.",
       "default": 3.5,
       "minimum": 1.0,
       "maximum": 20.0
     }
   },
-  "required": ["daily_spend"]
+  "required": []
 }

@@ -11,19 +11,7 @@ permissions:
   contents: read
 
 jobs:
-  python-gates:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-      - run: pip install pytest fastapi pydantic httpx
-      - run: python -m py_compile mcp_stdio_server.py agentbill-apify-mcp/server.py
-      - run: pytest -q agentbill-apify-mcp/tests/test_agentbill_mcp.py
-      - run: python -c "import json, pathlib; [json.loads(pathlib.Path(p).read_text(encoding='utf-8')) for p in ['server.json', 'meshforge-wasm-pseo/site/openapi.json', 'meshforge-wasm-pseo/site/.well-known/mcp.json']]"
-
-  node-worker-gates:
+  node-gates:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -31,3 +19,6 @@ jobs:
         with:
           node-version: "22"
       - run: node --test paddle_license_worker/test_license_worker.mjs
+      - run: npm --prefix agentbill-apify-mcp install --omit=dev
+      - run: node --test agentbill-apify-mcp/tests/test_agentbill_mcp.mjs
+      - run: node -e "const fs=require('fs'); for (const p of ['server.json','meshforge-wasm-pseo/site/openapi.json','meshforge-wasm-pseo/site/.well-known/mcp.json','agentbill-apify-mcp/.actor/actor.json']) JSON.parse(fs.readFileSync(p,'utf8')); console.log('JSON_OK');"

@@ -3,6 +3,10 @@
   "fields": {
     "type": "object",
     "properties": {
+      "auditHash": { "type": "string" },
+      "totalRecords": { "type": "integer" },
+      "totalBilledUsd": { "type": "number" },
+      "totalExcessAnomalyUsd": { "type": "number" },
       "ok": { "type": "boolean" },
       "median_usd": { "type": "number" },
       "mad_usd": { "type": "number" },
@@ -13,22 +17,24 @@
   },
   "views": {
     "overview": {
-      "title": "Audit Overview",
+      "title": "Forensic Audit Overview",
       "transformation": {
         "fields": [
-          "median_usd",
-          "mad_usd",
-          "anomaly_count",
-          "recommended_daily_cap_usd"
+          "auditHash",
+          "totalRecords",
+          "totalBilledUsd",
+          "totalExcessAnomalyUsd",
+          "anomaly_count"
         ]
       },
       "display": {
         "component": "table",
         "properties": {
-          "median_usd": { "label": "Median (USD)", "format": "number" },
-          "mad_usd": { "label": "MAD (USD)", "format": "number" },
-          "anomaly_count": { "label": "Anomalies", "format": "number" },
-          "recommended_daily_cap_usd": { "label": "Recommended Cap (USD)", "format": "number" }
+          "auditHash": { "label": "Audit Digest", "format": "text" },
+          "totalRecords": { "label": "Records", "format": "number" },
+          "totalBilledUsd": { "label": "Total Billed (USD)", "format": "number" },
+          "totalExcessAnomalyUsd": { "label": "Excess Anomaly (USD)", "format": "number" },
+          "anomaly_count": { "label": "MAD Spikes", "format": "number" }
         }
       }
     }
