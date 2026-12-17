@@ -1,60 +1,50 @@
-# P8 Compliance & MeshForge Commercial Suite
+# MeshForge Studio & AgentBill — Licensing & Distribution Hub
 
 [![P8 Revenue Wave CI/CD](https://github.com/ttthkim-hue/p8-revenue-wave-2027/actions/workflows/revenue_ci_cd.yml/badge.svg)](https://github.com/ttthkim-hue/p8-revenue-wave-2027/actions/workflows/revenue_ci_cd.yml)
-[![Apify Store — AgentBill Guard MCP](https://img.shields.io/badge/Apify%20Store-AgentBill%20Guard%20MCP-00c853)](https://apify.com/ttthkim/p8-revenue-wave-2027)
-[![Live Validators](https://img.shields.io/badge/Live%20Tools-meshforge--wasm--pseo.pages.dev-38bdf8)](https://meshforge-wasm-pseo.pages.dev/)
+[![Live Hub](https://img.shields.io/badge/Live%20Hub-meshforge--wasm--pseo.pages.dev-38bdf8)](https://meshforge-wasm-pseo.pages.dev/)
 [![Glama MCP Server](https://glama.ai/mcp/servers/ttthkim-hue/p8-revenue-wave-2027/badges/score.svg)](https://glama.ai/mcp/servers/ttthkim-hue/p8-revenue-wave-2027)
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/ttthkim-hue/p8-revenue-wave-2027)
 
-Zero-upload browser validators, GitHub Actions, Apify Pay-Per-Event MCP server, and commercial B2B APIs for EU regulatory compliance and 3D asset pipelines — backed by live **Paddle Billing** checkout and **Cloudflare Workers KV** instant license provisioning.
+Production licensing hub, client-side GLB preflight landing page, and minimal MAD spend-anomaly MCP server for **MeshForge Studio** (priority #1) and **AgentBill** (priority #2).
 
-## Live Tools & Instant Checkout (Cloudflare Pages)
+## Live Services & Open-Source Repositories
 
-- **Compliance & 3D Hub + License Verifier**: https://meshforge-wasm-pseo.pages.dev/
-- **ZUGFeRD 2.3 / Factur-X EN 16931 Validator ($29/mo API)**: https://meshforge-wasm-pseo.pages.dev/zugferd-facturx.html
-- **EAA PDF/UA-1 Accessibility Auditor ($19/mo API)**: https://meshforge-wasm-pseo.pages.dev/pdfua-accessibility.html
-- **EU CRA SBOM Gate (`cra-gate`, Free OSS / $49/mo Pro)**: https://meshforge-wasm-pseo.pages.dev/eu-cra-sbom-action.html
-- **AgentBill Guard MCP (Apify Store)**: https://apify.com/ttthkim/p8-revenue-wave-2027
+- **Landing Hub & Client-Side JS GLB Preflight**: https://meshforge-wasm-pseo.pages.dev/
+- **Paddle Edge License Worker**: `https://p8-paddle-license-worker.ttthkim.workers.dev` (`/health`, `GET /v1/license/lookup`, `POST /v1/license/verify`)
+- **Free Open QA Gate CLI (`meshforge_qa_gate`, MIT)**: https://github.com/ttthkim-hue/meshforge-qa-gate
+- **AgentBill Billing Forensics Suite (MIT, full 4-tool CLI/MCP/web)**: https://github.com/ttthkim-hue/agentbill · https://ttthkim-hue.github.io/agentbill/
+- **Trust, Terms & Privacy**: [Trust & SLA](https://meshforge-wasm-pseo.pages.dev/trust.html) · [Terms](https://meshforge-wasm-pseo.pages.dev/terms.html) · [Privacy](https://meshforge-wasm-pseo.pages.dev/privacy.html) · [OpenAPI 3.1](https://meshforge-wasm-pseo.pages.dev/openapi.json)
 
-## Products & Pricing
+## Commercial Licensing (MeshForge Pro Team)
 
-| Module | Purpose | Free / OSS | Commercial Tier (Live Paddle) |
+| Tier | Scope | Pricing | Fulfillment |
 | :--- | :--- | :--- | :--- |
-| `zugferd_facturx_api` | EN 16931 CII XML + PDF/A-3 e-invoicing | In-browser XML builder | **$29/mo** REST API |
-| `pdfua_fix` | EAA PDF/UA-1 accessibility remediation | In-browser PDF audit | **$19/mo** REST API |
-| `cra-gate` / MeshForge Pro | EU CRA & BSI TR-03183-2 SBOM + 3D QA | MIT OSS Action + WASM | **$49/mo** Pro Suite |
-| `agentbill-apify-mcp` | AI Agent billing guardrails & SaaS pricing MCP | Open-source MCP server | **Pay-Per-Event** on Apify Store |
-| `paddle_license_worker` | HMAC-SHA256 Paddle webhook & KV license store | Included | Cloudflare Workers (`p8-paddle-license-worker`) |
+| **Open QA Gate** | 10-gate offline GLB/OBJ audit CLI + HTML scorecard | **$0** (MIT) | Public GitHub repository |
+| **MeshForge Pro Team** | Offline `MeshForge-RS v1.1.0` Pro bundle (Blender 4.2–5.2+ extension, native Rust CLI, 4-tool local MCP) + `meshforge_qa_gate` | **$49/mo** (Paddle MoR) | Instant Cloudflare KV license key + private download link emailed within 1 business day (14-day refund policy) |
 
-## MCP Client Quickstart (`AgentBill Guard MCP`)
+## Minimal Local Stdio MCP Server (`agentbill-mad-audit-mcp`)
+
+`mcp_stdio_server.py` exposes a zero-dependency stdio JSON-RPC 2.0 server with a single deterministic tool (`agentbill_audit_spend` using Modified Z-Score MAD anomaly detection):
 
 ```json
 {
   "mcpServers": {
-    "agentbill-guard": {
-      "url": "https://apify.com/ttthkim/p8-revenue-wave-2027"
+    "agentbill-mad-audit": {
+      "command": "python",
+      "args": ["path/to/p8-revenue-wave-2027/mcp_stdio_server.py"]
     }
   }
 }
 ```
 
-## Quickstart (Local API & Tests)
+## Verification Tests
 
 ```bash
-pip install -r zugferd_facturx_api/requirements.txt
-pytest -q
 node --test paddle_license_worker/test_license_worker.mjs
+python -m py_compile mcp_stdio_server.py agentbill-apify-mcp/server.py
+pytest -q agentbill-apify-mcp/tests/test_agentbill_mcp.py
 ```
 
-## Top Compliance Error Diagnostics (30 Free Guides)
+## Archived Prototypes (`_archived_20261217/`)
 
-- **EN 16931 / ZUGFeRD**: [BR-DE-15 Buyer Reference](https://meshforge-wasm-pseo.pages.dev/errors/br-de-15-buyer-reference-error.html) · [BR-DE-16 Seller VAT ID](https://meshforge-wasm-pseo.pages.dev/errors/br-de-16-seller-tax-id-error.html) · [BR-CO-10 Line Net Sum](https://meshforge-wasm-pseo.pages.dev/errors/br-co-10-line-net-sum-mismatch.html)
-- **EAA PDF/UA Matterhorn**: [01-001 Untagged Content](https://meshforge-wasm-pseo.pages.dev/errors/matterhorn-01-001-untagged-real-content.html) · [01-005 MarkInfo](https://meshforge-wasm-pseo.pages.dev/errors/matterhorn-01-005-missing-markinfo.html) · [06-002 XMP Title](https://meshforge-wasm-pseo.pages.dev/errors/matterhorn-06-002-missing-xmp-title.html)
-- **EU CRA & BSI TR-03183-2**: [CRA Annex I SBOM](https://meshforge-wasm-pseo.pages.dev/errors/eu-cra-annex-i-sbom-cyclonedx-validator.html) · [BSI TR-03183-2](https://meshforge-wasm-pseo.pages.dev/errors/bsi-tr-03183-2-sbom-compliance-checker.html) · [GitHub Action (`cra-gate` v1.0.0)](https://github.com/ttthkim-hue/cra-gate)
-
-- **MeshForge 3D QA Gate (`meshforge-qa-gate`)**: [GitHub Action](https://github.com/ttthkim-hue/meshforge-qa-gate) · [Superhive MeshForge-RS](https://superhivemarket.com/creator/products/meshforge-rs)
-
-## 30-Second Free Trial -> Instant API Key
-
-1. Run any browser validator free with zero file upload at [meshforge-wasm-pseo.pages.dev](https://meshforge-wasm-pseo.pages.dev/).
-2. Need CI/CD or REST API automation? Subscribe via Paddle (**$19/mo PDF/UA** · **$29/mo ZUGFeRD** · **$49/mo EU CRA Pro**) for instant Cloudflare KV key provisioning.
+Earlier unhosted/prototype EU compliance and secondary experiments (`zugferd_facturx_api`, `pdfua_fix`, `slopshield`, `c2pa_verify`, `apify_mcp_actors`, `growth_engine`, `upgrades`, `tonggwapass_v1_0_1`) were retired from the live storefront and archived under `_archived_20261217/`.

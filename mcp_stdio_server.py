@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Zero-dependency stdio JSON-RPC 2.0 MCP Server for AgentBill Guard & EU Compliance Suite.
+"""Minimal zero-dependency stdio JSON-RPC 2.0 MCP Server for AgentBill MAD spend anomaly detection.
 
-Supports Glama container introspection and standard MCP clients (Claude Desktop, Cursor, VS Code).
+For the full 4-tool local CLI/MCP/web suite (billing CSV/JSON/PDF parsers, dispute evidence PDFs,
+client agency invoices, and guardrail code generators), see https://github.com/ttthkim-hue/agentbill.
 """
 from __future__ import annotations
 
@@ -32,43 +33,6 @@ def mad_anomaly_audit(daily_spend: list[float], threshold_z: float = 3.5) -> dic
     }
 
 
-def validate_en16931_invoice(payload: dict[str, Any]) -> dict[str, Any]:
-    issues = []
-    if not str(payload.get("bt10_buyer_ref", "")).strip():
-        issues.append("BR-DE-15: Missing Buyer Reference (BT-10 / Leitweg-ID)")
-    if not str(payload.get("seller_vat_id", "")).strip():
-        issues.append("BR-DE-16: Missing Seller VAT/Tax ID (BT-31/BT-32)")
-    net = float(payload.get("net", 0))
-    vat = float(payload.get("vat", 0))
-    gross = float(payload.get("gross", 0))
-    if abs((net + vat) - gross) > 0.01:
-        issues.append(f"BR-CO-15: Grand total ({gross:.2f}) != net + vat ({net + vat:.2f})")
-    return {"ok": len(issues) == 0, "issues_count": len(issues), "issues": issues}
-
-
-def audit_pdfua_metadata(payload: dict[str, Any]) -> dict[str, Any]:
-    issues = []
-    if payload.get("mark_info_marked") is not True:
-        issues.append("Matterhorn 01-005: Catalog MarkInfo /Marked must be true")
-    if payload.get("struct_tree_root") is not True:
-        issues.append("Matterhorn 01-001: Missing StructTreeRoot")
-    if not str(payload.get("lang", "")).strip():
-        issues.append("Matterhorn 11-001: Missing document /Lang")
-    if not str(payload.get("dc_title", "")).strip():
-        issues.append("Matterhorn 06-002: Missing XMP dc:title")
-    return {"ok": len(issues) == 0, "issues_count": len(issues), "issues": issues}
-
-
-def validate_eu_cra_sbom(payload: dict[str, Any]) -> dict[str, Any]:
-    issues = []
-    if payload.get("bomFormat") not in ("CycloneDX", "SPDX"):
-        issues.append("CRA Annex I: bomFormat must be CycloneDX or SPDX")
-    comps = payload.get("components") or []
-    if not isinstance(comps, list) or len(comps) == 0:
-        issues.append("EU CRA: At least one SBOM component is required")
-    return {"ok": len(issues) == 0, "issues_count": len(issues), "issues": issues}
-
-
 TOOLS = [
     {
         "name": "agentbill_audit_spend",
@@ -81,45 +45,7 @@ TOOLS = [
                 "threshold_z": {"type": "number", "default": 3.5},
             },
         },
-    },
-    {
-        "name": "validate_en16931_invoice",
-        "description": "Deterministic EN 16931 / ZUGFeRD 2.3 / Factur-X invoice rule validator.",
-        "inputSchema": {
-            "type": "object",
-            "properties": {
-                "bt10_buyer_ref": {"type": "string"},
-                "seller_vat_id": {"type": "string"},
-                "net": {"type": "number"},
-                "vat": {"type": "number"},
-                "gross": {"type": "number"},
-            },
-        },
-    },
-    {
-        "name": "audit_pdfua_metadata",
-        "description": "Deterministic EAA PDF/UA-1 Matterhorn metadata preflight auditor.",
-        "inputSchema": {
-            "type": "object",
-            "properties": {
-                "mark_info_marked": {"type": "boolean"},
-                "struct_tree_root": {"type": "boolean"},
-                "lang": {"type": "string"},
-                "dc_title": {"type": "string"},
-            },
-        },
-    },
-    {
-        "name": "validate_eu_cra_sbom",
-        "description": "Deterministic EU Cyber Resilience Act (CRA) CycloneDX/SPDX SBOM validator.",
-        "inputSchema": {
-            "type": "object",
-            "properties": {
-                "bomFormat": {"type": "string"},
-                "components": {"type": "array", "items": {"type": "object"}},
-            },
-        },
-    },
+    }
 ]
 
 
@@ -138,7 +64,7 @@ def handle_request(req: dict[str, Any]) -> dict[str, Any] | None:
             "id": req_id,
             "result": {
                 "protocolVersion": params.get("protocolVersion", "2024-11-05"),
-                "serverInfo": {"name": "agentbill-guard-eu-compliance-mcp", "version": "1.0.0"},
+                "serverInfo": {"name": "agentbill-mad-audit-mcp", "version": "1.1.0"},
                 "capabilities": {"tools": {}},
             },
         }
@@ -149,12 +75,6 @@ def handle_request(req: dict[str, Any]) -> dict[str, Any] | None:
         args = params.get("arguments") or {}
         if name == "agentbill_audit_spend":
             res = mad_anomaly_audit(args.get("daily_spend", []), float(args.get("threshold_z", 3.5)))
-        elif name == "validate_en16931_invoice":
-            res = validate_en16931_invoice(args)
-        elif name == "audit_pdfua_metadata":
-            res = audit_pdfua_metadata(args)
-        elif name == "validate_eu_cra_sbom":
-            res = validate_eu_cra_sbom(args)
         else:
             return {"jsonrpc": "2.0", "id": req_id, "error": {"code": -32601, "message": f"Unknown tool: {name}"}}
         return {

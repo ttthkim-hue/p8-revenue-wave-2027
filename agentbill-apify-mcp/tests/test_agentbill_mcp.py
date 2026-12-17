@@ -27,4 +27,5 @@ def test_agentbill_mcp_mad_anomaly():
     assert payload["ok"] is True
     assert payload["anomaly_count"] == 1
     assert payload["anomalies"][0]["day_index"] == 4
-    assert payload["ppe_usd"] == 0.02
+    assert payload.get("billing_charged") is False
+    assert "ppe_usd" not in payload

@@ -1,12 +1,10 @@
-name: P8 Revenue Wave CI/CD & Self-Healing Canary
+name: P8 Revenue Wave CI/CD
 
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
-  schedule:
-    - cron: "0 */6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -20,14 +18,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install pytest fastapi pydantic httpx cryptography
-      - run: pytest -q zugferd_facturx_api/tests/test_zugferd_api.py pdfua_fix/tests/test_pdfua.py tests/test_wave2_node.py tests/test_revenue_e2e_pipeline.py apify_mcp_actors/tests/test_apify_actors.py
+      - run: pip install pytest fastapi pydantic httpx
+      - run: python -m py_compile mcp_stdio_server.py agentbill-apify-mcp/server.py
+      - run: pytest -q agentbill-apify-mcp/tests/test_agentbill_mcp.py
+      - run: python -c "import json, pathlib; [json.loads(pathlib.Path(p).read_text(encoding='utf-8')) for p in ['server.json', 'meshforge-wasm-pseo/site/openapi.json', 'meshforge-wasm-pseo/site/.well-known/mcp.json']]"
 
-  node-x402-gates:
+  node-worker-gates:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - run: node --test upgrades/test_x402_worker.mjs c2pa_verify/test_c2pa.mjs slopshield/test_slopshield.mjs apify_mcp_actors/test_actors.mjs paddle_license_worker/test_license_worker.mjs
+      - run: node --test paddle_license_worker/test_license_worker.mjs

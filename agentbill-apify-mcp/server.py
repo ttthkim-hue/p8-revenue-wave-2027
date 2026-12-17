@@ -1,4 +1,8 @@
-"""AgentBill Paid Apify Standby Streamable HTTP MCP Server ($0.02/call PPE)."""
+"""AgentBill MAD Anomaly Detection Streamable HTTP MCP Server (Free utility, no PPE billing charged).
+
+Provides Modified Z-Score (MAD) anomaly detection on USD daily spend series.
+For the full 4-tool MIT CLI/MCP/web suite, see https://github.com/ttthkim-hue/agentbill.
+"""
 from __future__ import annotations
 
 import json
@@ -7,8 +11,7 @@ from typing import Any
 
 from fastapi import FastAPI, Request
 
-app = FastAPI(title="AgentBill FinOps MCP Server", version="1.0.0")
-PPE_PRICE_USD = 0.02
+app = FastAPI(title="AgentBill MAD Audit MCP Server", version="1.1.0")
 
 
 def mad_anomaly_audit(daily_spend: list[float], threshold_z: float = 3.5) -> dict[str, Any]:
@@ -29,8 +32,7 @@ def mad_anomaly_audit(daily_spend: list[float], threshold_z: float = 3.5) -> dic
         "anomaly_count": len(anomalies),
         "anomalies": anomalies,
         "recommended_daily_cap_usd": round(med * 2.0, 2),
-        "ppe_event": "agentbill_audit",
-        "ppe_usd": PPE_PRICE_USD,
+        "billing_charged": False,
     }
 
 
@@ -52,7 +54,7 @@ async def mcp_handler(request: Request) -> dict[str, Any]:
             "id": req_id,
             "result": {
                 "protocolVersion": "2025-06-18",
-                "serverInfo": {"name": "agentbill-finops-mcp", "version": "1.0.0"},
+                "serverInfo": {"name": "agentbill-mad-audit-mcp", "version": "1.1.0"},
                 "capabilities": {"tools": {}},
             },
         }
@@ -64,7 +66,7 @@ async def mcp_handler(request: Request) -> dict[str, Any]:
                 "tools": [
                     {
                         "name": "agentbill_audit_spend",
-                        "description": "Detect AI API spend spikes using Modified Z-Score (MAD) ($0.02/call).",
+                        "description": "Detect AI API spend spikes using Modified Z-Score (MAD) anomaly detection.",
                         "inputSchema": {
                             "type": "object",
                             "required": ["daily_spend"],

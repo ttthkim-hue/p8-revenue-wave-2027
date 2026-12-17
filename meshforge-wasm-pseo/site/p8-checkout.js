@@ -1,11 +1,9 @@
-// P8 Revenue Wave — Live Paddle.js v2 Checkout & Instant License Key Delivery
+// MeshForge Studio — Live Paddle.js v2 Checkout & Edge KV License Provisioning
 (() => {
   const WORKER_BASE = "https://p8-paddle-license-worker.ttthkim.workers.dev";
   const PADDLE_CLIENT_TOKEN = "live_02f9850e2a1a6d72e5a201c238f";
 
   const PRICES = {
-    zugferd: "pri_01m9yvh8aevvhm3r1t34age73s",
-    pdfua: "pri_01m9yvjsss1z3w5pam0e6gpzcf",
     meshforge: "pri_01m9zdtdrgpq7mxf19v84xa9yj",
   };
 
@@ -21,7 +19,7 @@
     modal.innerHTML = `
       <div style="background:#111827;border:1px solid #1f2937;border-radius:12px;max-width:540px;width:100%;padding:22px;color:#e5e7eb;font-family:system-ui,sans-serif;box-shadow:0 20px 50px rgba(0,0,0,.5)">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-          <strong style="font-size:16px;color:#34d399">Pro License Provisioning</strong>
+          <strong style="font-size:16px;color:#34d399">MeshForge Pro License Provisioning</strong>
           <button id="p8-modal-close" style="background:transparent;border:0;color:#9ca3af;font-size:20px;cursor:pointer">&times;</button>
         </div>
         <p id="p8-modal-status" style="font-size:13px;color:#9ca3af;margin:0 0 12px">Waiting for Paddle webhook confirmation...</p>
@@ -50,7 +48,7 @@
     const keyEl = modal.querySelector("#p8-modal-key");
     const verifyEl = modal.querySelector("#p8-modal-verify");
     modal.style.display = "flex";
-    statusEl.textContent = `Payment received (${txId}). Provisioning your live Pro API key...`;
+    statusEl.textContent = `Payment received (${txId}). Provisioning your live MeshForge Pro key...`;
     keyEl.value = "Provisioning...";
     verifyEl.textContent = "";
 
@@ -61,7 +59,8 @@
           const data = await res.json();
           if (data.found && data.license_key) {
             keyEl.value = data.license_key;
-            statusEl.textContent = `Active (${data.product_code}). Save this key — verified live against /v1/license/verify:`;
+            statusEl.textContent =
+              "Active (meshforge). Save this key. Your private MeshForge-RS v1.1.0 Pro download link will be emailed to your Paddle billing address within 1 business day (or email ttthkim@gmail.com with this key/transaction ID).";
             const vRes = await fetch(
               `${WORKER_BASE}/v1/license/verify?key=${encodeURIComponent(data.license_key)}&product=${encodeURIComponent(data.product_code)}`
             );
@@ -74,7 +73,7 @@
       await new Promise((r) => setTimeout(r, 1500));
     }
     statusEl.textContent =
-      `Transaction ${txId} recorded. If webhook delivery is still in flight, check your receipt email or verify your key below.`;
+      `Transaction ${txId} recorded. If webhook delivery is still in flight, email ttthkim@gmail.com with your transaction ID or verify your key below.`;
     keyEl.value = txId;
   }
 
@@ -93,15 +92,19 @@
   }
 
   function openCheckout(productKeyOrPriceId, productCode) {
+    if (!Object.prototype.hasOwnProperty.call(PRICES, productKeyOrPriceId)) {
+      alert("This plan has been retired.");
+      return;
+    }
     initPaddle();
-    const priceId = PRICES[productKeyOrPriceId] || productKeyOrPriceId;
+    const priceId = PRICES[productKeyOrPriceId];
     if (typeof window.Paddle === "undefined") {
       alert("Paddle Checkout is loading. Please try again in a second.");
       return;
     }
     window.Paddle.Checkout.open({
       items: [{ priceId, quantity: 1 }],
-      customData: productCode ? { product_code: productCode } : undefined,
+      customData: { product_code: productCode || productKeyOrPriceId },
       settings: { displayMode: "overlay", theme: "dark", locale: "en" },
     });
   }

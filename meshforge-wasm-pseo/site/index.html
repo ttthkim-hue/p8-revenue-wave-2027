@@ -3,260 +3,488 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>P8 Compliance &amp; MeshForge WASM — EN 16931, PDF/UA, EU CRA &amp; 3D Mesh Tools</title>
-  <meta name="description" content="Zero-upload browser validators &amp; commercial B2B APIs for EU EN 16931 ZUGFeRD/Factur-X e-invoicing, EAA PDF/UA accessibility, EU CRA SBOM gates, and Rust WASM GLB/STL mesh inspection."/>
+  <title>MeshForge Studio — 3D Asset QA Gate &amp; Fast Offline PBR Pipeline</title>
+  <meta name="description" content="Gate, repair, LOD, and PBR-bake AI-generated and scanned 3D meshes 100% offline on CPU. Free 10-gate GLB/OBJ QA CLI and MeshForge-RS v1.1.0 Blender 4.2-5.2+ extension."/>
   <link rel="canonical" href="https://meshforge-wasm-pseo.pages.dev/"/>
   <meta name="robots" content="index,follow,max-snippet:-1"/>
   <meta property="og:type" content="website"/>
-  <meta property="og:site_name" content="P8 Compliance &amp; MeshForge WASM"/>
-  <meta property="og:title" content="P8 Compliance &amp; MeshForge WASM — EN 16931, PDF/UA, EU CRA &amp; 3D Mesh Tools"/>
-  <meta property="og:description" content="Zero-upload browser validators &amp; commercial B2B APIs for EU EN 16931 ZUGFeRD/Factur-X e-invoicing, EAA PDF/UA accessibility, EU CRA SBOM gates, and Rust WASM GLB/STL mesh inspection."/>
+  <meta property="og:site_name" content="MeshForge Studio"/>
+  <meta property="og:title" content="MeshForge Studio — 3D Asset QA Gate &amp; Fast Offline PBR Pipeline"/>
+  <meta property="og:description" content="Deterministic GLB/OBJ QA gate + offline Rust Blender pipeline for per-LOD UV-aligned 4-map PBR baking and 3-tier LODs."/>
   <meta property="og:url" content="https://meshforge-wasm-pseo.pages.dev/"/>
   <meta name="twitter:card" content="summary"/>
-  <meta name="twitter:title" content="P8 Compliance &amp; MeshForge WASM — EN 16931, PDF/UA, EU CRA &amp; 3D Mesh Tools"/>
-  <meta name="twitter:description" content="Zero-upload browser validators &amp; commercial B2B APIs for EU EN 16931, PDF/UA, EU CRA SBOM, and 3D Mesh inspection."/>
+  <meta name="twitter:title" content="MeshForge Studio — 3D Asset QA Gate &amp; Fast Offline PBR Pipeline"/>
+  <meta name="twitter:description" content="100% offline CPU 3D mesh repair, 3-tier UV-aligned LODs, single-atlas PBR baking, and automated CI QA gates."/>
   <script src="https://cdn.paddle.com/paddle/v2/paddle.js" defer></script>
   <script src="/p8-checkout.js" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "P8 Compliance & MeshForge WASM Suite",
+    "name": "MeshForge Studio",
     "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "Web, Linux, Windows, macOS",
+    "operatingSystem": "Windows, macOS, Linux, Web",
     "url": "https://meshforge-wasm-pseo.pages.dev/",
     "offers": [
-      {"@type": "Offer", "name": "Browser WASM Validators", "price": "0", "priceCurrency": "USD"},
-      {"@type": "Offer", "name": "PDF/UA Accessibility API", "price": "19", "priceCurrency": "USD"},
-      {"@type": "Offer", "name": "ZUGFeRD / Factur-X EN 16931 API", "price": "29", "priceCurrency": "USD"},
-      {"@type": "Offer", "name": "EU CRA / MeshForge Pro", "price": "49", "priceCurrency": "USD"}
+      {"@type": "Offer", "name": "MeshForge Open QA Gate CLI", "price": "0", "priceCurrency": "USD"},
+      {"@type": "Offer", "name": "MeshForge Pro Team (Offline Bundle + MCP)", "price": "49", "priceCurrency": "USD"}
     ]
   }
   </script>
   <style>
-    :root{--bg:#0b1120;--card:#111827;--border:#1f2937;--text:#e5e7eb;--muted:#9ca3af;--accent:#38bdf8;--green:#34d399}
-    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,sans-serif;line-height:1.6}
-    header{border-bottom:1px solid var(--border);padding:14px 24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;max-width:1040px;margin:0 auto}
-    header a{color:var(--text);text-decoration:none;font-size:14px}header a:hover{color:var(--accent)}
-    .nav{display:flex;gap:16px;flex-wrap:wrap}
-    main{max-width:1040px;margin:0 auto;padding:36px 24px}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:28px 0}
-    .card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px;display:flex;flex-direction:column;justify-content:space-between}
-    .badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:#0f172a;color:var(--accent);border:1px solid #1e3a8a;margin-bottom:8px}
-    .btn{display:inline-block;padding:9px 14px;border-radius:6px;background:var(--accent);color:#0b1120;font-weight:600;text-decoration:none;font-size:14px;margin-top:10px;text-align:center;border:0;cursor:pointer}
-    .btn.sec{background:transparent;color:var(--accent);border:1px solid var(--accent)}
-    .btn.green{background:var(--green);color:#022c22}
-    input[type="text"],select{padding:9px 12px;border-radius:6px;border:1px solid var(--border);background:#020617;color:var(--text);font-size:14px}
-    pre{background:#020617;border:1px solid var(--border);padding:14px;border-radius:8px;overflow:auto;font-size:13px;color:#cbd5e1}
-    table{width:100%;border-collapse:collapse;margin:24px 0;font-size:14px}
-    th,td{border-bottom:1px solid var(--border);padding:10px 8px;text-align:left}
-    footer{max-width:1040px;margin:0 auto;padding:24px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+    :root {
+      --bg: #070b12;
+      --bg2: #0e1420;
+      --card: #131b2b;
+      --border: #23324d;
+      --text: #eef3fb;
+      --muted: #93a6c4;
+      --accent: #3b82f6;
+      --accent-hi: #60a5fa;
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --bad: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 18% 0%, #11203a 0%, var(--bg) 52%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.58;
+    }
+    a { color: var(--accent-hi); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    header {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+      padding: 18px 0; border-bottom: 1px solid rgba(35,50,77,.65);
+    }
+    .brand { font-weight: 800; font-size: 18px; letter-spacing: -.02em; display: flex; align-items: center; gap: 10px; color: var(--text); }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 12px var(--ok); }
+    .nav { display: flex; gap: 20px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
+    .nav a { color: var(--muted); }
+    .nav a:hover { color: var(--text); text-decoration: none; }
+    .hero { padding: 56px 0 42px; text-align: center; }
+    .eyebrow {
+      display: inline-block; padding: 5px 14px; border-radius: 999px;
+      background: rgba(16,185,129,.12); border: 1px solid rgba(16,185,129,.35);
+      color: #6ee7b7; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+    }
+    h1 { font-size: clamp(30px, 4.6vw, 48px); line-height: 1.14; letter-spacing: -.03em; margin: 18px auto 14px; max-width: 820px; }
+    .lead { font-size: 17px; color: var(--muted); max-width: 720px; margin: 0 auto 26px; }
+    .hero-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 14px;
+      cursor: pointer; border: 1px solid transparent; transition: .15s ease; text-decoration: none;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #2563eb; text-decoration: none; }
+    .btn-ok { background: var(--ok); color: #022c22; }
+    .btn-ok:hover { background: #059669; color: #fff; text-decoration: none; }
+    .btn-ghost { background: transparent; color: var(--text); border-color: var(--border); }
+    .btn-ghost:hover { border-color: var(--accent-hi); background: rgba(59,130,246,.08); text-decoration: none; }
+    .trust-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 36px; text-align: left; }
+    .stat { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .stat .v { font-size: 24px; font-weight: 800; color: #fff; }
+    .stat .k { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    section { padding: 48px 0; border-top: 1px solid rgba(35,50,77,.55); }
+    h2 { font-size: 26px; letter-spacing: -.02em; margin: 0 0 8px; }
+    .sec-sub { color: var(--muted); margin: 0 0 24px; max-width: 720px; font-size: 15px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 20px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .card.featured { border-color: var(--ok); box-shadow: 0 0 0 1px rgba(16,185,129,.25); }
+    .badge {
+      display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      background: rgba(59,130,246,.14); color: var(--accent-hi); border: 1px solid rgba(59,130,246,.35); margin-bottom: 10px;
+    }
+    .badge.ok { background: rgba(16,185,129,.14); color: #6ee7b7; border-color: rgba(16,185,129,.4); }
+    .price { font-size: 28px; font-weight: 800; margin: 8px 0 10px; }
+    .price span { font-size: 13px; font-weight: 500; color: var(--muted); }
+    ul.clean { padding-left: 18px; margin: 0 0 18px; color: var(--muted); font-size: 13.5px; }
+    ul.clean li { margin-bottom: 6px; }
+    .table-wrap { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 12px 14px; text-align: left; }
+    th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; background: rgba(255,255,255,.02); }
+    .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .tag-ok { background: rgba(16,185,129,.16); color: #6ee7b7; }
+    .tag-warn { background: rgba(245,158,11,.16); color: #fcd34d; }
+    .tag-bad { background: rgba(239,68,68,.16); color: #fca5a5; }
+    input[type="text"], input[type="file"] {
+      padding: 9px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg2); color: var(--text); font-size: 14px;
+    }
+    pre {
+      background: var(--bg2); border: 1px solid var(--border); padding: 14px; border-radius: 8px;
+      overflow: auto; font-size: 12.5px; color: #cbd5e1; margin: 12px 0 0;
+    }
+    .note { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+    footer {
+      padding: 28px 0 42px; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between;
+    }
   </style>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do browser validators upload my invoices, PDFs, or 3D GLB files?", "acceptedAnswer": {"@type": "Answer", "text": "No. All browser validators run 100% client-side with zero server uploads."}}, {"@type": "Question", "name": "How fast is commercial API license key provisioning?", "acceptedAnswer": {"@type": "Answer", "text": "Paddle processes checkout as Merchant of Record with instant VAT/GST invoicing, and Cloudflare Workers KV provisions your API key automatically within seconds."}}, {"@type": "Question", "name": "Can I cancel or request a refund?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Subscriptions can be cancelled anytime, and a 14-day refund policy applies via Paddle."}}]}</script>
 </head>
 <body>
+<div class="wrap">
   <header>
-    <strong>P8 Compliance &amp; MeshForge</strong>
+    <a class="brand" href="/"><span class="dot"></span>MeshForge Studio</a>
     <nav class="nav">
-      <a href="/">Hub</a>
-      <a href="/zugferd-facturx.html">ZUGFeRD / Factur-X</a>
-      <a href="/pdfua-accessibility.html">EAA PDF/UA</a>
-      <a href="/eu-cra-sbom-action.html">EU CRA SBOM</a>
-      <a href="#paddle-checkout">Pricing</a>
-      <a href="https://apify.com/ttthkim/p8-revenue-wave-2027" target="_blank" rel="noopener">Apify MCP</a>
-      <a href="https://github.com/ttthkim-hue/p8-revenue-wave-2027" target="_blank" rel="noopener">GitHub</a>
+      <a href="#inspector">GLB Preflight</a>
+      <a href="#benchmarks">Benchmarks</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#license-verify">Verify License</a>
+      <a href="#agentbill">AgentBill MIT</a>
+      <a href="/trust.html">Trust &amp; SLA</a>
     </nav>
   </header>
+
   <main>
-    <h1>Zero-Upload EU Compliance &amp; 3D Mesh Validators</h1>
-    <p style="color:var(--muted);max-width:760px">Run deterministic EU regulatory checks (EN 16931 e-invoicing, EAA PDF/UA-1, EU CRA SBOM) and Rust WebAssembly 3D mesh inspection locally in your browser, or activate an instant commercial API key via Paddle.</p>
-
-    <section class="grid">
-      <article class="card">
-        <div>
-          <span class="badge">EU E-Invoicing · $29/mo API</span>
-          <h2 style="margin:6px 0;font-size:18px">ZUGFeRD 2.3 / Factur-X</h2>
-          <p style="color:var(--muted);font-size:14px">Generate &amp; validate EN 16931 CII XML and PDF/A-3 embedded e-invoices for Germany &amp; France B2B mandates.</p>
-        </div>
-        <div>
-          <a class="btn" style="width:100%" href="/zugferd-facturx.html">Open Live Validator</a>
-          <button class="btn sec" style="width:100%" data-paddle-plan="zugferd">Subscribe $29/mo</button>
-        </div>
-      </article>
-      <article class="card">
-        <div>
-          <span class="badge">EAA 2025/2026 · $19/mo API</span>
-          <h2 style="margin:6px 0;font-size:18px">PDF/UA Accessibility</h2>
-          <p style="color:var(--muted);font-size:14px">Audit PDF StructTreeRoot, MarkInfo, Lang, and Title tags locally before European Accessibility Act enforcement.</p>
-        </div>
-        <div>
-          <a class="btn" style="width:100%" href="/pdfua-accessibility.html">Audit PDF in Browser</a>
-          <button class="btn sec" style="width:100%" data-paddle-plan="pdfua">Subscribe $19/mo</button>
-        </div>
-      </article>
-      <article class="card">
-        <div>
-          <span class="badge">EU CRA · OSS / $49/mo Pro</span>
-          <h2 style="margin:6px 0;font-size:18px">CRA SBOM &amp; MeshForge Pro</h2>
-          <p style="color:var(--muted);font-size:14px">Validate CycloneDX &amp; SPDX SBOMs against EU Cyber Resilience Act &amp; BSI TR-03183-2, plus MeshForge Pro automation.</p>
-        </div>
-        <div>
-          <a class="btn" style="width:100%" href="/eu-cra-sbom-action.html">Check SBOM / Get Action</a>
-          <button class="btn sec" style="width:100%" data-paddle-plan="meshforge">Subscribe $49/mo</button>
-        </div>
-      </article>
-      <article class="card">
-        <div>
-          <span class="badge">Apify Store · Pay-Per-Event</span>
-          <h2 style="margin:6px 0;font-size:18px">AgentBill Guard MCP</h2>
-          <p style="color:var(--muted);font-size:14px">Serverless MCP server on Apify Store for SaaS pricing diffs, EU DPP/GPSR checks, and AI agent billing guardrails.</p>
-        </div>
-        <div>
-          <a class="btn green" style="width:100%" href="https://apify.com/ttthkim/p8-revenue-wave-2027" target="_blank" rel="noopener">Run on Apify Store</a>
-          <a class="btn sec" style="width:100%" href="#glb-tool">Inspect GLB Below</a>
-        </div>
-      </article>
-    </section>
-
-    <section id="paddle-checkout" class="card" style="margin-top:24px">
-      <h2 style="margin-top:0">Instant Commercial API Licensing (Paddle Live)</h2>
-      <p style="color:var(--muted);margin-top:0;font-size:14px">Checkout is processed securely by Paddle (Merchant of Record — VAT/Sales Tax invoices included). Your API license key is provisioned automatically within seconds via Cloudflare Workers KV.</p>
-      <table>
-        <thead><tr><th>Product</th><th>Free Browser / OSS</th><th>Commercial Tier</th><th>Instant Activation</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><strong>ZUGFeRD / Factur-X EN 16931</strong></td>
-            <td>In-browser XML builder &amp; validator</td>
-            <td><strong>$29/mo</strong> (PDF/A-3 + REST API)</td>
-            <td><button class="btn" style="margin:0" data-paddle-plan="zugferd">Buy $29/mo</button></td>
-          </tr>
-          <tr>
-            <td><strong>EAA PDF/UA-1 Remediation</strong></td>
-            <td>In-browser PDF/UA structure audit</td>
-            <td><strong>$19/mo</strong> (Auto-patch REST API)</td>
-            <td><button class="btn" style="margin:0" data-paddle-plan="pdfua">Buy $19/mo</button></td>
-          </tr>
-          <tr>
-            <td><strong>EU CRA SBOM &amp; MeshForge Pro</strong></td>
-            <td>MIT GitHub Action + WASM Inspector</td>
-            <td><strong>$49/mo</strong> (Team VEX + Pro Suite)</td>
-            <td><button class="btn" style="margin:0" data-paddle-plan="meshforge">Buy $49/mo</button></td>
-          </tr>
-          <tr>
-            <td><strong>AgentBill Guard MCP</strong></td>
-            <td>Open-source MCP router</td>
-            <td><strong>Pay-Per-Event</strong> (Apify Store)</td>
-            <td><a class="btn sec" style="margin:0" href="https://apify.com/ttthkim/p8-revenue-wave-2027" target="_blank" rel="noopener">Open Apify</a></td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section id="license-verify" class="card" style="margin-top:24px">
-      <h2 style="margin-top:0;font-size:18px">Verify License Key (Live Edge Endpoint)</h2>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <input type="text" id="licKeyInput" placeholder="ZF-PRO-... / UA-PRO-... / MF-PRO-..." style="flex:1;min-width:240px"/>
-        <select id="licProdSelect">
-          <option value="">Any Product</option>
-          <option value="zugferd">ZUGFeRD / Factur-X (zugferd)</option>
-          <option value="pdfua">PDF/UA Fix (pdfua)</option>
-          <option value="meshforge">EU CRA / MeshForge Pro (meshforge)</option>
-        </select>
-        <button class="btn" style="margin:0" id="verifyLicBtn">Verify Key</button>
+    <div class="hero">
+      <span class="eyebrow">100% Offline CPU · Blender 4.2 LTS – 5.2+ &amp; CLI</span>
+      <h1>1-Click 3D Asset QA Gate, Repair, LODs &amp; PBR Atlas Pipeline</h1>
+      <p class="lead">
+        Stop spending 20 minutes manually cleaning every Meshy, Tripo, Hunyuan3D, or photogrammetry asset.
+        Audit GLB/OBJ geometry budgets locally with our free CLI, and automate multi-material single-atlas PBR baking &amp; 3-tier UV-aligned LODs with MeshForge-RS.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://github.com/ttthkim-hue/meshforge-qa-gate" target="_blank" rel="noopener">Free QA Gate CLI ($0)</a>
+        <button class="btn btn-ok" data-paddle-plan="meshforge">Subscribe Pro Team ($49/mo)</button>
+        <a class="btn btn-ghost" href="#inspector">Inspect a GLB in Browser</a>
       </div>
-      <pre id="licOut" style="margin-top:12px">Enter a provisioned Pro license key to verify status against https://p8-paddle-license-worker.ttthkim.workers.dev/v1/license/verify</pre>
+      <div class="trust-strip">
+        <div class="stat"><div class="v">~1.9–2.4 s</div><div class="k">63K–164K tris 3-LOD + 2K PBR bake (48T workstation CPU)</div></div>
+        <div class="stat"><div class="v">100% Local</div><div class="k">Zero cloud uploads, zero GPU required, zero runtime telemetry</div></div>
+        <div class="stat"><div class="v">3-Tier LODs</div><div class="k">Independent UV-aligned 4-map PBR atlas per LOD</div></div>
+        <div class="stat"><div class="v">0–3 Exit Codes</div><div class="k">Deterministic CI/CD pass/warn/fail gate receipts (JSON + HTML)</div></div>
+      </div>
+    </div>
+
+    <section id="inspector">
+      <h2>Instant Client-Side GLB Preflight Inspector</h2>
+      <p class="sec-sub">
+        <strong>100% client-side JavaScript glTF 2.0 binary parser — zero server upload.</strong>
+        Parses the 12-byte GLB header and JSON chunk directly in your browser for quick budget screening against studio targets.
+      </p>
+      <div class="card">
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+          <input type="file" id="glbInput" accept=".glb,model/gltf-binary"/>
+          <span class="note" style="margin:0">Drop a binary <code>.glb</code> asset to audit triangles, draw calls, size, and <code>TEXCOORD_0</code>.</span>
+        </div>
+        <pre id="glbOut">Select a binary .glb file to inspect...</pre>
+        <p class="note">
+          Browser preflight inspects GLB header integrity, triangle counts, material draw calls, file size, and <code>TEXCOORD_0</code> presence.
+          Full 10-gate topology checks (non-manifold edges, degenerate faces, disconnected islands, texture pixel resolution) run locally via the free offline
+          <a href="https://github.com/ttthkim-hue/meshforge-qa-gate" target="_blank" rel="noopener"><code>meshforge_qa_gate</code> CLI</a>.
+        </p>
+      </div>
     </section>
 
-    <section id="glb-tool" class="card" style="margin-top:24px">
-      <h2 style="margin-top:0;font-size:18px">MeshForge WASM — Instant Browser GLB &amp; STL Inspector</h2>
-      <p style="color:var(--muted);margin-top:0">Zero server upload. Runs 100% locally in your browser.</p>
-      <input type="file" id="glbInput" accept=".glb,.gltf,.stl"/>
-      <pre id="out">Select a .glb, .gltf, or .stl file to inspect...</pre>
+    <section id="benchmarks">
+      <h2>Verified v1.1.0 Benchmarks (Unedited CPU Runs)</h2>
+      <p class="sec-sub">
+        Real multi-node glTF 2.0 assets processed end-to-end with mesh repair, shard pruning, QEM + quad-pairing, independent per-LOD UV packing, and 4-map PBR baking (Albedo, OpenGL Normal, 96&sup3; Voxel AO, ORM).
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Real Test Asset</th>
+              <th>Raw Input</th>
+              <th>Output LOD0 / LOD1 / LOD2</th>
+              <th>Repair &amp; Topology</th>
+              <th>Surface RMS</th>
+              <th>Wall Time</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Textured Suzanne (High-Poly GLB)</strong></td>
+              <td>62,976 tris / 188,642 verts</td>
+              <td>5,000 / 2,500 / 1,000 tris</td>
+              <td>81.5% quad-paired · <span class="tag tag-ok">0 non-manifold</span></td>
+              <td>0.35%</td>
+              <td><strong>1.90 s</strong></td>
+            </tr>
+            <tr>
+              <td><strong>NIH 3D Anatomical Heart (14-Node Scan)</strong></td>
+              <td>164,119 tris / 14 meshes</td>
+              <td>8,000 / 3,999 / 1,599 tris</td>
+              <td>16,180 degen &amp; 118 shards pruned · <span class="tag tag-ok">0 non-manifold</span></td>
+              <td>0.35%</td>
+              <td><strong>2.11 s</strong></td>
+            </tr>
+            <tr>
+              <td><strong>3-Material Hard-Surface Assembly</strong></td>
+              <td>120,704 tris / 3 materials</td>
+              <td>9,999 / 4,999 / 1,999 tris</td>
+              <td>81.5% quad-paired · <span class="tag tag-warn">2 non-manifold</span> · 1 atlas</td>
+              <td>0.24%</td>
+              <td><strong>2.35 s</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        Unedited CPU-only runs on AMD Threadripper PRO 7965WX (48 threads, zero GPU, 2K/1K/512px per-LOD PBR). Standard 8–16 thread desktop CPUs typically complete the same 2K 3-LOD bake in ~3–6 s.
+        MeshForge-RS targets props, scans, and environment kits (use manual RetopoFlow / Quad Remesher for deformable character facial edge loops).
+      </p>
     </section>
 
-    <section id="error-guides" class="card" style="margin-top:24px">
-      <h2 style="margin-top:0">All Compliance Error Diagnostics (30 Free Guides)</h2>
-      <ul style="columns:2;gap:24px;padding-left:18px;margin:0;font-size:14px">
-        <li><a href="/errors/br-de-15-buyer-reference-error.html"><strong>BR-DE-15</strong> — Fix EN 16931 / XRechnung Error BR-DE-15 (Missing Buyer Reference BT-10)</a></li>
-        <li><a href="/errors/br-de-16-seller-tax-id-error.html"><strong>BR-DE-16</strong> — Fix ZUGFeRD 2.3 / XRechnung Error BR-DE-16 (Seller VAT ID BT-31 / Tax Number BT-32)</a></li>
-        <li><a href="/errors/br-co-10-line-net-sum-mismatch.html"><strong>BR-CO-10</strong> — Fix EN 16931 Error BR-CO-10 (Sum of Invoice Line Net Amounts BT-106 Mismatch)</a></li>
-        <li><a href="/errors/br-co-13-tax-exclusive-total-error.html"><strong>BR-CO-13</strong> — Fix EN 16931 Error BR-CO-13 (Invoice Total Without VAT BT-109 Mismatch)</a></li>
-        <li><a href="/errors/br-co-15-grand-total-with-vat-error.html"><strong>BR-CO-15</strong> — Fix ZUGFeRD Error BR-CO-15 (Invoice Total With VAT BT-112 Mismatch)</a></li>
-        <li><a href="/errors/br-16-invoice-line-required.html"><strong>BR-16</strong> — Fix EN 16931 Error BR-16 (Invoice Must Contain at Least One Line BG-25)</a></li>
-        <li><a href="/errors/br-s-08-vat-category-s-breakdown.html"><strong>BR-S-08</strong> — Fix ZUGFeRD / Factur-X Error BR-S-08 (Standard Rate VAT Category S Taxable Amount)</a></li>
-        <li><a href="/errors/peppol-en16931-r001-business-process.html"><strong>PEPPOL-EN16931-R001</strong> — Fix PEPPOL-EN16931-R001 (Business Process BT-23 Missing or Invalid)</a></li>
-        <li><a href="/errors/factur-x-pdfa3-xml-embedding-error.html"><strong>FX-PDFA3-AF</strong> — Fix Factur-X / ZUGFeRD PDF/A-3b Embedded factur-x.xml AFRelationship Error</a></li>
-        <li><a href="/errors/zugferd-23-profile-urn-validation.html"><strong>BT-24-URN</strong> — ZUGFeRD 2.3 &amp; Factur-X 1.07 Profile URN Validator (MINIMUM / EN16931 / EXTENDED)</a></li>
-        <li><a href="/errors/bt-2-issue-date-format-102.html"><strong>BT-2-102</strong> — Fix ZUGFeRD Date Error BT-2 (DateTimeString format=&#x27;102&#x27; YYYYMMDD Required)</a></li>
-        <li><a href="/errors/french-facturx-2026-mandate-validator.html"><strong>FR-2026-PDP</strong> — France 2026/2027 Factur-X e-Invoicing Mandatory Validator &amp; API</a></li>
-        <li><a href="/errors/matterhorn-01-001-untagged-real-content.html"><strong>MH-01-001</strong> — Fix PDF/UA Matterhorn 01-001 (Real Content Not Tagged / Missing Artifact)</a></li>
-        <li><a href="/errors/matterhorn-01-005-missing-markinfo.html"><strong>MH-01-005</strong> — Fix PDF/UA Matterhorn 01-005 (Catalog Missing /MarkInfo &lt;&lt; /Marked true &gt;&gt;)</a></li>
-        <li><a href="/errors/matterhorn-06-002-missing-xmp-title.html"><strong>MH-06-002</strong> — Fix PDF/UA Matterhorn 06-002 (XMP Metadata Missing dc:title)</a></li>
-        <li><a href="/errors/matterhorn-07-001-display-doc-title.html"><strong>MH-07-001</strong> — Fix PDF/UA Matterhorn 07-001 (ViewerPreferences DisplayDocTitle Not True)</a></li>
-        <li><a href="/errors/matterhorn-11-001-missing-natural-language.html"><strong>MH-11-001</strong> — Fix PDF/UA Matterhorn 11-001 (Natural Language /Lang Missing in Catalog)</a></li>
-        <li><a href="/errors/matterhorn-13-004-figure-missing-alt-text.html"><strong>MH-13-004</strong> — Fix PDF/UA Matterhorn 13-004 (Figure Structure Element Missing /Alt Text)</a></li>
-        <li><a href="/errors/matterhorn-14-001-heading-hierarchy-skipped.html"><strong>MH-14-001</strong> — Fix PDF/UA Matterhorn 14-001 (Skipped Heading Level H1 to H3)</a></li>
-        <li><a href="/errors/matterhorn-15-003-table-th-scope-missing.html"><strong>MH-15-003</strong> — Fix PDF/UA Matterhorn 15-003 (Table Header TH Missing Scope Attribute)</a></li>
-        <li><a href="/errors/matterhorn-28-002-link-annotation-nesting.html"><strong>MH-28-002</strong> — Fix PDF/UA Matterhorn 28-002 (Link Annotation Not Nested Inside Link Tag)</a></li>
-        <li><a href="/errors/eaa-2025-pdf-accessibility-compliance-checker.html"><strong>EAA-2025</strong> — European Accessibility Act (EAA) PDF/UA-1 Compliance Checker &amp; Auto-Fix API</a></li>
-        <li><a href="/errors/eu-cra-article-14-enisa-srp-24h-reporting.html"><strong>CRA-ART-14</strong> — EU CRA Article 14 ENISA SRP 24h / 72h Vulnerability Reporting Checklist &amp; CI Gate</a></li>
-        <li><a href="/errors/eu-cra-annex-i-sbom-cyclonedx-validator.html"><strong>CRA-ANNEX-I</strong> — EU CRA Annex I Part II Machine-Readable SBOM Validator (CycloneDX 1.6 &amp; SPDX 3.0)</a></li>
-        <li><a href="/errors/bsi-tr-03183-2-sbom-compliance-checker.html"><strong>BSI-TR-03183</strong> — German BSI TR-03183-2 SBOM Technical Guideline Validator &amp; GitHub Action</a></li>
-        <li><a href="/errors/cyclonedx-vs-spdx-eu-cra-compliance.html"><strong>CDX-VS-SPDX</strong> — CycloneDX vs SPDX for EU Cyber Resilience Act (CRA): Which Format Passes Audit?</a></li>
-        <li><a href="/errors/github-action-eu-cra-sbom-gate.html"><strong>CRA-GHA</strong> — Zero-Config Rust GitHub Action for EU CRA SBOM &amp; Vulnerability Gating</a></li>
-        <li><a href="/errors/eu-cra-vex-csaf-advisory-generator.html"><strong>CRA-VEX</strong> — EU CRA VEX &amp; CSAF Security Advisory Validator for Software Manufacturers</a></li>
-        <li><a href="/errors/eu-cra-default-important-critical-classifier.html"><strong>CRA-CLASS</strong> — EU CRA Product Classification Checker (Default vs Important Class I/II vs Critical)</a></li>
-        <li><a href="/errors/rust-wasm-sbom-mesh-compliance-pipeline.html"><strong>MESH-CRA</strong> — Client-Side WASM Compliance &amp; 3D Asset Integrity Pipeline (MeshForge Pro)</a></li>
-      </ul>
+    <section id="pricing">
+      <h2>Products &amp; Licensing</h2>
+      <p class="sec-sub">
+        Start free with the offline 10-gate QA CLI, or activate a commercial Pro Team bundle with instant Paddle Merchant of Record VAT/GST invoicing.
+      </p>
+      <div class="grid">
+        <article class="card">
+          <div>
+            <span class="badge">Free Open CLI</span>
+            <h3 style="margin:4px 0">Open QA Gate</h3>
+            <div class="price">$0 <span>/ forever</span></div>
+            <ul class="clean">
+              <li>10-gate GLB &amp; OBJ audit CLI (<code>meshforge_qa_gate</code>)</li>
+              <li>UE5, Mobile, Khronos AR &amp; AI Scan presets</li>
+              <li>JSON receipt &amp; standalone HTML scorecard</li>
+              <li>Deterministic CI exit codes (0 / 1 / 2 / 3)</li>
+            </ul>
+          </div>
+          <a class="btn btn-ghost" href="https://github.com/ttthkim-hue/meshforge-qa-gate" target="_blank" rel="noopener">Get Free CLI on GitHub</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="badge">One-Time Blender Add-On</span>
+            <h3 style="margin:4px 0">Indie / Studio One-Time</h3>
+            <div class="price">$29 <span>Indie</span> · $99 <span>5-Seat</span></div>
+            <ul class="clean">
+              <li><code>MeshForge-RS v1.1.0</code> Blender 4.2–5.2+ N-Panel + native Rust CLI</li>
+              <li>4K per-LOD PBR baking (GL + UE5 DX normals, 96&sup3; Voxel AO, ORM)</li>
+              <li>Folder batch processor &amp; 4-tool local MCP server</li>
+              <li>One-time purchase via Superhive (listing review pending)</li>
+            </ul>
+          </div>
+          <a class="btn btn-ghost" href="mailto:ttthkim@gmail.com?subject=MeshForge-RS%20v1.1.0%20Indie%20Notification">Superhive v1.1.0 — Review Pending (Notify Me)</a>
+        </article>
+
+        <article class="card featured">
+          <div>
+            <span class="badge ok">Live Paddle Checkout</span>
+            <h3 style="margin:4px 0">MeshForge Pro Team</h3>
+            <div class="price">$49 <span>/ month</span></div>
+            <ul class="clean">
+              <li>Instant license key via Paddle (MoR VAT/GST invoice) &amp; Cloudflare Edge KV</li>
+              <li><code>MeshForge-RS v1.1.0</code> Pro offline bundle (Blender extension + native Rust CLI + 4-tool local MCP) + <code>meshforge_qa_gate</code> CLI</li>
+              <li>4K per-LOD PBR baking, folder batching &amp; zero cloud dependency</li>
+              <li>Private release bundle download link emailed within 1 business day (Windows x64 ready; macOS arm64 &amp; Linux x64 via release build) · 14-day full refund</li>
+            </ul>
+          </div>
+          <button class="btn btn-ok" data-paddle-plan="meshforge">Subscribe $49/mo — Instant Key</button>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="badge">Team &amp; Air-Gapped</span>
+            <h3 style="margin:4px 0">Studio &amp; Enterprise Pilot</h3>
+            <div class="price">$149–$399 <span>/ month</span></div>
+            <ul class="clean">
+              <li>5+ commercial seats &amp; custom JSON studio gate policies</li>
+              <li>Air-gapped container packaging &amp; offline license verification</li>
+              <li>Custom pipeline onboarding &amp; priority response</li>
+            </ul>
+          </div>
+          <a class="btn btn-ghost" href="mailto:ttthkim@gmail.com?subject=MeshForge%20Studio%20Pilot%20Inquiry">Request Studio Pilot (Email)</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="license-verify">
+      <h2>Verify Commercial License Key</h2>
+      <p class="sec-sub">Check active Paddle subscription status in real time against our Cloudflare Workers KV edge endpoint.</p>
+      <div class="card">
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <input type="text" id="licKeyInput" placeholder="MF-PRO-XXXXXX-XXXXXX-XXXXXX" style="flex:1;min-width:240px"/>
+          <button class="btn btn-primary" id="verifyLicBtn">Verify Key</button>
+        </div>
+        <pre id="licOut">Enter your MeshForge Pro license key (product_code: meshforge) to verify status...</pre>
+      </div>
+    </section>
+
+    <section id="agentbill">
+      <h2>Secondary Product: AgentBill (100% Free MIT)</h2>
+      <p class="sec-sub">
+        Local-first AI API billing forensics CLI, stdio MCP server, and zero-upload browser workstation — built from real API overbilling dispute workflows.
+      </p>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:18px">
+          <div style="max-width:660px">
+            <h3 style="margin:0 0 8px">Forensic AI Spend Audit, Vector Dispute PDFs &amp; Agency Invoicing</h3>
+            <ul class="clean" style="margin-bottom:0">
+              <li>Parses OpenAI, Anthropic, Google Gemini &amp; AWS Bedrock CSV / JSON / JSONL / PDF billing exports locally</li>
+              <li>Modified Z-Score (MAD) anomaly detection + 25+ model rate-card delta reconciliation</li>
+              <li>1-click multi-page vector Dispute Evidence Pack PDF + multi-client agency PDF invoices</li>
+              <li>Preventive guardrail code generation (<code>agentbill-guard.ts</code>, <code>litellm-guard.yaml</code>, n8n workflow)</li>
+            </ul>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn btn-primary" href="https://ttthkim-hue.github.io/agentbill/" target="_blank" rel="noopener">Open Web Workstation</a>
+            <a class="btn btn-ghost" href="https://github.com/ttthkim-hue/agentbill" target="_blank" rel="noopener">AgentBill on GitHub (MIT)</a>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
-  <footer>
-    Built by Tae-hyung Kim · Contact: <a style="color:var(--accent)" href="mailto:ttthkim@gmail.com">ttthkim@gmail.com</a> · 14-day refund policy via Paddle ·
-    <a style="color:var(--accent)" href="/trust.html">Trust &amp; SLA</a> ·
-    <a style="color:var(--accent)" href="/terms.html">Terms</a> ·
-    <a style="color:var(--accent)" href="/privacy.html">Privacy</a> ·
-    <a style="color:var(--accent)" href="/openapi.json">OpenAPI</a> ·
-    <a style="color:var(--accent)" href="/llms.txt">llms.txt</a> ·
-    <a style="color:var(--accent)" href="/sitemap.xml">sitemap.xml</a> ·
-    <a style="color:var(--accent)" href="https://github.com/ttthkim-hue/p8-revenue-wave-2027" target="_blank" rel="noopener">Source</a>
-  </footer>
-  <script>
-    const out = document.getElementById("out");
-    document.getElementById("glbInput").addEventListener("change", async (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const buf = new Uint8Array(await file.arrayBuffer());
-      const view = new DataView(buf.buffer);
-      if (buf.length >= 12 && String.fromCharCode(...buf.slice(0, 4)) === "glTF") {
-        const version = view.getUint32(4, true);
-        const declared = view.getUint32(8, true);
-        out.textContent = JSON.stringify({
-          ok: true, format: "GLB", filename: file.name,
-          gltf_version: version, declared_bytes: declared,
-          actual_bytes: buf.length, header_valid: declared === buf.length,
-          engine: "meshforge_wasm_v1"
-        }, null, 2);
-      } else {
-        out.textContent = JSON.stringify({
-          ok: true, format: file.name.toLowerCase().endsWith(".stl") ? "STL" : "GLTF/BINARY",
-          filename: file.name, actual_bytes: buf.length, engine: "meshforge_wasm_v1"
-        }, null, 2);
-      }
-    });
 
-    document.getElementById("verifyLicBtn").addEventListener("click", async () => {
-      const key = document.getElementById("licKeyInput").value.trim();
-      const prod = document.getElementById("licProdSelect").value;
-      const licOut = document.getElementById("licOut");
-      if (!key) { licOut.textContent = "Please enter a license key."; return; }
-      licOut.textContent = "Checking edge KV...";
-      try {
-        const r = await window.P8Checkout.verify(key, prod);
-        licOut.textContent = JSON.stringify({ http_status: r.status, ...r.body }, null, 2);
-      } catch (err) {
-        licOut.textContent = JSON.stringify({ ok: false, error: String(err) }, null, 2);
+  <footer>
+    <span>Operated by Tae-hyung Kim (MeshForge Studio) · <a href="mailto:ttthkim@gmail.com">ttthkim@gmail.com</a> · 14-day refund policy via Paddle</span>
+    <span>
+      <a href="/trust.html">Trust &amp; SLA</a> ·
+      <a href="/terms.html">Terms</a> ·
+      <a href="/privacy.html">Privacy</a> ·
+      <a href="/openapi.json">OpenAPI 3.1</a> ·
+      <a href="https://github.com/ttthkim-hue/p8-revenue-wave-2027" target="_blank" rel="noopener">GitHub</a>
+    </span>
+  </footer>
+</div>
+
+<script>
+  const glbOut = document.getElementById("glbOut");
+
+  function parseGlb(buf) {
+    if (buf.length < 20 || String.fromCharCode(buf[0], buf[1], buf[2], buf[3]) !== "glTF") {
+      return {
+        ok: false,
+        error: "Please select a binary .glb (glTF 2.0) file for full JSON-chunk inspection. For .obj/.glb 10-gate checks, use meshforge_qa_gate CLI."
+      };
+    }
+    const view = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
+    const version = view.getUint32(4, true);
+    const declaredBytes = view.getUint32(8, true);
+    const chunk0Len = view.getUint32(12, true);
+    const chunk0Type = view.getUint32(16, true);
+    const headerValid = version === 2 && declaredBytes === buf.length;
+
+    if (chunk0Type !== 0x4E4F534A || 20 + chunk0Len > buf.length) {
+      return {
+        ok: false,
+        error: "Malformed GLB JSON chunk (expected chunk 0 type JSON within file bounds).",
+        gltf_version: version,
+        declared_bytes: declaredBytes,
+        actual_bytes: buf.length,
+        header_valid: headerValid
+      };
+    }
+
+    let gltf;
+    try {
+      const jsonBytes = buf.subarray(20, 20 + chunk0Len);
+      const jsonText = new TextDecoder("utf-8").decode(jsonBytes).replace(/[\x00\s]+$/g, "");
+      gltf = JSON.parse(jsonText);
+    } catch (err) {
+      return {
+        ok: false,
+        error: "Failed to parse GLB chunk 0 JSON: " + String(err),
+        declared_bytes: declaredBytes,
+        actual_bytes: buf.length
+      };
+    }
+
+    const meshes = Array.isArray(gltf.meshes) ? gltf.meshes : [];
+    const accessors = Array.isArray(gltf.accessors) ? gltf.accessors : [];
+    const materials = Array.isArray(gltf.materials) ? gltf.materials : [];
+    const textures = Array.isArray(gltf.textures) ? gltf.textures : [];
+    const images = Array.isArray(gltf.images) ? gltf.images : [];
+    const nodes = Array.isArray(gltf.nodes) ? gltf.nodes : [];
+
+    let primitives = 0;
+    let totalTris = 0;
+    let uv0Count = 0;
+
+    for (const mesh of meshes) {
+      const prims = Array.isArray(mesh.primitives) ? mesh.primitives : [];
+      for (const prim of prims) {
+        primitives += 1;
+        const attrs = prim.attributes || {};
+        if (attrs.TEXCOORD_0 !== undefined) uv0Count += 1;
+
+        const mode = prim.mode === undefined ? 4 : prim.mode;
+        let count = 0;
+        if (prim.indices !== undefined && accessors[prim.indices]) {
+          count = Number(accessors[prim.indices].count || 0);
+        } else if (attrs.POSITION !== undefined && accessors[attrs.POSITION]) {
+          count = Number(accessors[attrs.POSITION].count || 0);
+        }
+        if (mode === 4) {
+          totalTris += Math.floor(count / 3);
+        } else if (mode === 5 || mode === 6) {
+          totalTris += Math.max(0, count - 2);
+        }
       }
-    });
-  </script>
+    }
+
+    const allHaveUv0 = primitives > 0 && uv0Count === primitives;
+    const sizeMb = Number((buf.length / (1024 * 1024)).toFixed(3));
+    const matCount = materials.length;
+
+    const ue5Pass = headerValid && totalTris <= 15000 && matCount <= 2 && sizeMb <= 15.0 && allHaveUv0;
+    const mobilePass = headerValid && totalTris <= 5000 && matCount <= 1 && sizeMb <= 3.0 && allHaveUv0;
+
+    return {
+      ok: true,
+      parser: "client_side_js_gltf2",
+      gltf_version: version,
+      header_valid: headerValid,
+      declared_bytes: declaredBytes,
+      actual_bytes: buf.length,
+      size_mb: sizeMb,
+      meshes: meshes.length,
+      primitives,
+      total_tris: totalTris,
+      materials: matCount,
+      textures: textures.length,
+      images: images.length,
+      nodes: nodes.length,
+      all_have_uv0: allHaveUv0,
+      extensions_used: Array.isArray(gltf.extensionsUsed) ? gltf.extensionsUsed : [],
+      quick_budget_screen: {
+        UE5_GAME_PROP: ue5Pass ? "PASS_PREFLIGHT" : "FAIL_PREFLIGHT",
+        MOBILE_GAME_PROP: mobilePass ? "PASS_PREFLIGHT" : "FAIL_PREFLIGHT"
+      }
+    };
+  }
+
+  document.getElementById("glbInput").addEventListener("change", async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try {
+      const buf = new Uint8Array(await file.arrayBuffer());
+      const res = parseGlb(buf);
+      glbOut.textContent = JSON.stringify({ filename: file.name, ...res }, null, 2);
+    } catch (err) {
+      glbOut.textContent = JSON.stringify({ ok: false, filename: file.name, error: String(err) }, null, 2);
+    }
+  });
+
+  document.getElementById("verifyLicBtn").addEventListener("click", async () => {
+    const key = document.getElementById("licKeyInput").value.trim();
+    const licOut = document.getElementById("licOut");
+    if (!key) {
+      licOut.textContent = "Please enter a MeshForge Pro license key (MF-PRO-...).";
+      return;
+    }
+    licOut.textContent = "Checking Cloudflare Edge KV...";
+    try {
+      const r = await window.P8Checkout.verify(key, "meshforge");
+      licOut.textContent = JSON.stringify({ http_status: r.status, ...r.body }, null, 2);
+    } catch (err) {
+      licOut.textContent = JSON.stringify({ ok: false, error: String(err) }, null, 2);
+    }
+  });
+</script>
 </body>
 </html>

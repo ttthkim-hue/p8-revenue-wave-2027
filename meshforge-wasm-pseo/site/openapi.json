@@ -1,9 +1,9 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "P8 Compliance & MeshForge Commercial License API",
-    "version": "1.0.0",
-    "description": "Edge license verification and lookup endpoints backed by Paddle Billing and Cloudflare Workers KV for ZUGFeRD/Factur-X ($29/mo), PDF/UA ($19/mo), and EU CRA / MeshForge Pro ($49/mo).",
+    "title": "MeshForge Studio License Verification API",
+    "version": "1.1.0",
+    "description": "Cloudflare Workers KV license lookup and verification endpoints backed by Paddle Billing for MeshForge Pro Team ($49/mo).",
     "contact": {
       "email": "ttthkim@gmail.com",
       "url": "https://meshforge-wasm-pseo.pages.dev/trust.html"
@@ -28,7 +28,7 @@
     },
     "/v1/license/verify": {
       "post": {
-        "summary": "Verify an active commercial API license key",
+        "summary": "Verify an active MeshForge Pro Team license key",
         "requestBody": {
           "required": true,
           "content": {
@@ -41,13 +41,11 @@
                 "properties": {
                   "license_key": {
                     "type": "string",
-                    "example": "UA-PRO-YOUR-KEY"
+                    "example": "MF-PRO-YOUR-KEY"
                   },
                   "product_code": {
                     "type": "string",
                     "enum": [
-                      "zugferd",
-                      "pdfua",
                       "meshforge"
                     ]
                   }
@@ -58,38 +56,52 @@
         },
         "responses": {
           "200": {
-            "description": "License verification result"
+            "description": "License is active and valid"
           },
-          "401": {
-            "description": "Invalid or revoked license key"
+          "400": {
+            "description": "Missing license_key or malformed JSON body"
+          },
+          "403": {
+            "description": "Inactive license status or product mismatch"
+          },
+          "404": {
+            "description": "License key not found"
           }
         }
       }
     },
     "/v1/license/lookup": {
-      "post": {
-        "summary": "Lookup provisioned license key by Paddle transaction ID",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "required": [
-                  "transaction_id"
-                ],
-                "properties": {
-                  "transaction_id": {
-                    "type": "string"
-                  }
-                }
-              }
+      "get": {
+        "summary": "Lookup provisioned license key by Paddle transaction or subscription ID",
+        "parameters": [
+          {
+            "name": "tx",
+            "in": "query",
+            "required": false,
+            "description": "Paddle transaction ID (e.g., txn_...)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sub",
+            "in": "query",
+            "required": false,
+            "description": "Paddle subscription ID (e.g., sub_...)",
+            "schema": {
+              "type": "string"
             }
           }
-        },
+        ],
         "responses": {
           "200": {
-            "description": "Provisioned license record"
+            "description": "Provisioned license record found"
+          },
+          "400": {
+            "description": "Missing both tx and sub query parameters"
+          },
+          "404": {
+            "description": "License record not found or still pending"
           }
         }
       }

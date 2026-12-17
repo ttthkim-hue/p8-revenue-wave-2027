@@ -8,8 +8,7 @@
       "mad_usd": { "type": "number" },
       "anomaly_count": { "type": "integer" },
       "recommended_daily_cap_usd": { "type": "number" },
-      "ppe_event": { "type": "string" },
-      "ppe_usd": { "type": "number" }
+      "billing_charged": { "type": "boolean" }
     }
   },
   "views": {

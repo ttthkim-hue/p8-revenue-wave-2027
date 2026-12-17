@@ -3,50 +3,45 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>Privacy Policy (Zero-Upload GDPR) | P8 Compliance &amp; MeshForge</title>
-  <meta name="description" content="Zero-upload client-side privacy policy and GDPR data minimization practices for P8 Compliance &amp; MeshForge."/>
+  <title>Privacy Policy (Zero-Upload Client-Side) | MeshForge Studio</title>
+  <meta name="description" content="Zero-upload client-side GLB preflight privacy policy and GDPR data-minimization standards for MeshForge Studio."/>
   <meta name="robots" content="index,follow"/>
   <link rel="canonical" href="https://meshforge-wasm-pseo.pages.dev/privacy.html"/>
-
   <style>
-    :root{--bg:#0b1120;--card:#111827;--border:#1f2937;--text:#e5e7eb;--muted:#9ca3af;--accent:#38bdf8;--green:#34d399}
+    :root{--bg:#070b12;--card:#131b2b;--border:#23324d;--text:#eef3fb;--muted:#93a6c4;--accent:#60a5fa}
     *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,sans-serif;line-height:1.65}
     header,main,footer{max-width:920px;margin:0 auto;padding:18px 24px}
     header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-bottom:1px solid var(--border)}
     a{color:var(--accent);text-decoration:none}
     .card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px;margin:18px 0}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-    .badge{display:inline-block;padding:2px 10px;border-radius:999px;background:#0f172a;border:1px solid var(--green);color:var(--green);font-size:12px;font-weight:600}
-    table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid var(--border);padding:10px 8px;text-align:left}
     footer{border-top:1px solid var(--border);color:var(--muted);font-size:13px}
   </style>
-
 </head>
 <body>
   <header>
-    <a href="/"><strong>&larr; P8 Compliance &amp; MeshForge</strong></a>
+    <a href="/"><strong>&larr; MeshForge Studio</strong></a>
     <nav style="display:flex;gap:14px;flex-wrap:wrap;font-size:14px">
       <a href="/trust.html">Trust &amp; SLA</a>
       <a href="/terms.html">Terms</a>
       <a href="/privacy.html">Privacy</a>
       <a href="/openapi.json">OpenAPI</a>
-      <a href="/#paddle-checkout">Pricing</a>
+      <a href="/#pricing">Pricing</a>
     </nav>
   </header>
   <main>
     <h1>Privacy Policy</h1>
     <p style="color:var(--muted)">Effective Date: 2026-12-17 · GDPR Data-Minimization Standard</p>
     <section class="card">
-      <h2 style="margin-top:0">1. Zero-Upload Client-Side Tools</h2>
-      <p>Invoices, PDFs, SBOM manifests, and 3D GLB/STL files inspected in our browser tools are processed strictly locally on your device. No file contents are transmitted to or stored on our servers.</p>
-      <h2>2. Billing &amp; License Provisioning Data</h2>
-      <p>When you subscribe via Paddle Checkout, Paddle processes payment details as Merchant of Record. Our Cloudflare Worker stores only the minimal metadata required to verify active API keys (hashed/generated license key, product code, subscription status, and billing email) in Cloudflare Workers KV.</p>
+      <h2 style="margin-top:0">1. Zero-Upload Client-Side GLB Preflight</h2>
+      <p>Binary <code>.glb</code> assets inspected in our browser tool are parsed strictly locally in JavaScript memory inside your browser. Zero 3D geometry, textures, or file contents are uploaded to or stored on our servers. Local offline CLI tools (<code>meshforge_cli</code>, <code>meshforge_qa_gate</code>, and AgentBill) likewise process all files 100% locally with zero telemetry.</p>
+      <h2>2. Billing &amp; License Metadata</h2>
+      <p>When you subscribe to MeshForge Pro Team via Paddle Checkout, Paddle processes payment information as Merchant of Record. Our Cloudflare Worker stores only the minimal metadata required to verify active license keys (generated license key, product code, subscription status, and billing email/transaction reference) in Cloudflare Workers KV.</p>
       <h2>3. Data Deletion &amp; Contact</h2>
-      <p>To request access, correction, or deletion of your license metadata under GDPR, email <a href="mailto:ttthkim@gmail.com">ttthkim@gmail.com</a>.</p>
+      <p>To request access, correction, or deletion of your license metadata under GDPR, contact <a href="mailto:ttthkim@gmail.com">ttthkim@gmail.com</a>.</p>
     </section>
   </main>
   <footer>
-    P8 Compliance &amp; MeshForge · <a href="/">Hub</a> · <a href="/trust.html">Trust &amp; SLA</a> · <a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="/openapi.json">OpenAPI 3.1</a> · <a href="/llms-full.txt">llms-full.txt</a> · Contact: <a href="mailto:ttthkim@gmail.com">ttthkim@gmail.com</a>
+    MeshForge Studio · <a href="/">Home</a> · <a href="/trust.html">Trust &amp; SLA</a> · <a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="/openapi.json">OpenAPI 3.1</a> · Contact: <a href="mailto:ttthkim@gmail.com">ttthkim@gmail.com</a>
   </footer>
 </body>
 </html>
