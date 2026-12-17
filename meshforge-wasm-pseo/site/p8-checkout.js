@@ -5,7 +5,7 @@
 
   const PRICES = {
     meshforge: "pri_01m9zdtdrgpq7mxf19v84xa9yj",
-    meshforge_indie: null,
+    meshforge_indie: "pri_01ma17hbzfn2xneahn80dsaqpy",
   };
 
   let initialized = false;
