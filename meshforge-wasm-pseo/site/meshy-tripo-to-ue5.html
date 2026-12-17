@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Clean Meshy, Tripo &amp; Hunyuan3D AI Meshes for Unreal Engine 5 &amp; Unity | MeshForge Studio</title>
+  <meta name="description" content="Convert raw Meshy, Tripo, Hunyuan3D, and photogrammetry GLB/OBJ scans into single-atlas 4-map PBR assets with 3 UV-aligned LODs and UE5 DirectX normals in ~2 seconds locally on CPU."/>
+  <link rel="canonical" href="https://meshforge-wasm-pseo.pages.dev/meshy-tripo-to-ue5.html"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:site_name" content="MeshForge Studio"/>
+  <meta property="og:title" content="Clean Meshy, Tripo &amp; Photogrammetry Scans for UE5 / Unity in ~2s Offline"/>
+  <meta property="og:description" content="Fix non-manifold shards, merge multi-material draw calls into 1 PBR atlas, bake 96-cubed voxel AO per LOD, and export DirectX (-Y) normals locally on CPU."/>
+  <meta property="og:url" content="https://meshforge-wasm-pseo.pages.dev/meshy-tripo-to-ue5.html"/>
+  <meta property="og:image" content="https://meshforge-wasm-pseo.pages.dev/assets/v110_showcase_03_hard_surface.jpg"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:image" content="https://meshforge-wasm-pseo.pages.dev/assets/v110_showcase_03_hard_surface.jpg"/>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Clean Meshy, Tripo and Hunyuan3D GLB Assets for Unreal Engine 5 and Unity",
+    "url": "https://meshforge-wasm-pseo.pages.dev/meshy-tripo-to-ue5.html",
+    "author": {"@type": "Person", "name": "Tae-hyung Kim"},
+    "publisher": {"@type": "Organization", "name": "MeshForge Studio"},
+    "about": "Offline CPU 3D mesh QA, repair, 3-tier UV-aligned LOD generation, and single-atlas PBR baking"
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #070b12;
+      --bg2: #0e1420;
+      --card: #131b2b;
+      --border: #23324d;
+      --text: #eef3fb;
+      --muted: #93a6c4;
+      --accent: #3b82f6;
+      --accent-hi: #60a5fa;
+      --ok: #10b981;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 18% 0%, #11203a 0%, var(--bg) 52%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: var(--accent-hi); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px 48px; }
+    header {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+      padding: 18px 0; border-bottom: 1px solid rgba(35,50,77,.65);
+    }
+    .brand { font-weight: 800; font-size: 18px; color: var(--text); display: flex; align-items: center; gap: 10px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 12px var(--ok); }
+    .nav { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; }
+    .nav a { color: var(--muted); }
+    .nav a:hover { color: var(--text); text-decoration: none; }
+    .hero { padding: 42px 0 28px; }
+    .eyebrow {
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      background: rgba(16,185,129,.12); border: 1px solid rgba(16,185,129,.35);
+      color: #6ee7b7; font-size: 12px; font-weight: 600; text-transform: uppercase;
+    }
+    h1 { font-size: clamp(26px, 4vw, 40px); line-height: 1.18; letter-spacing: -.025em; margin: 16px 0 12px; }
+    .lead { color: var(--muted); font-size: 16px; max-width: 760px; margin: 0 0 22px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 8px;
+      font-weight: 600; font-size: 14px; border: 1px solid transparent; text-decoration: none;
+    }
+    .btn-ok { background: var(--ok); color: #022c22; }
+    .btn-ok:hover { background: #059669; color: #fff; text-decoration: none; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #2563eb; text-decoration: none; }
+    .btn-ghost { border-color: var(--border); color: var(--text); }
+    .btn-ghost:hover { border-color: var(--accent-hi); background: rgba(59,130,246,.08); text-decoration: none; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px; margin-top: 24px; }
+    h2 { font-size: 22px; margin: 0 0 10px; letter-spacing: -.02em; }
+    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-top: 20px; }
+    .mini { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+    .mini h3 { margin: 0 0 8px; font-size: 15px; color: #6ee7b7; }
+    .mini p, .mini li { font-size: 13.5px; color: var(--muted); }
+    .mini ul { padding-left: 18px; margin: 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 11px 12px; text-align: left; }
+    th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
+    .shot { width: 100%; border-radius: 10px; border: 1px solid var(--border); margin-top: 14px; display: block; }
+    pre {
+      background: var(--bg2); border: 1px solid var(--border); padding: 14px; border-radius: 8px;
+      overflow: auto; font-size: 12.5px; color: #cbd5e1; margin: 12px 0 0;
+    }
+    footer {
+      margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="/"><span class="dot"></span>MeshForge Studio</a>
+    <nav class="nav">
+      <a href="/">Home</a>
+      <a href="/#inspector">GLB Inspector</a>
+      <a href="/#visual-proof">Visual Proof</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/trust.html">Trust &amp; SLA</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <span class="eyebrow">UE5 · Unity · Godot Asset Pipeline Guide</span>
+    <h1>Fix Raw Meshy, Tripo &amp; Photogrammetry GLBs for Game Engines in ~2 Seconds Offline</h1>
+    <p class="lead">
+      AI-generated meshes and 3D scans typically ship with 60K&ndash;250K raw triangles, disconnected debris shards, non-manifold edges,
+      multiple material draw calls, and smeared LOD textures when decimated naively. MeshForge automates geometry QA and per-LOD PBR atlas baking 100% locally on CPU.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-ok" href="/#inspector">Inspect Your GLB in Browser</a>
+      <a class="btn btn-primary" href="https://github.com/ttthkim-hue/meshforge-rs/releases/tag/v1.1.0" target="_blank" rel="noopener">Free v1.1.0 Blender Add-on (GPLv3)</a>
+      <a class="btn btn-ghost" href="/#pricing">Pro Team 4K &amp; Batch ($49/mo)</a>
+    </div>
+  </section>
+
+  <div class="card">
+    <h2>Why Naive Decimation Breaks AI &amp; Scan Assets at LOD1 / LOD2</h2>
+    <div class="grid2">
+      <div class="mini">
+        <h3>Problem 1: Texture &amp; Normal Seams Across LODs</h3>
+        <p>Standard decimate modifiers reuse LOD0 UVs on coarser triangles, shifting borders and causing visible seams as objects move farther from camera.</p>
+        <p><strong>MeshForge-RS fix:</strong> Each tier (<code>LOD0</code>, <code>LOD1</code>, <code>LOD2</code>) gets independent UV packing and tangent-matched 4-map PBR baking.</p>
+      </div>
+      <div class="mini">
+        <h3>Problem 2: UE5 Inverted Y Normal Maps</h3>
+        <p>glTF 2.0 expects OpenGL (<code>+Y</code>) tangent-space normals, while Unreal Engine 5 expects DirectX (<code>-Y</code>), causing inverted lighting relief if imported unchecked.</p>
+        <p><strong>MeshForge-RS fix:</strong> Keeps glTF previews accurate with OpenGL normals while exporting standalone <code>pbr_normal_dx.png</code> (<code>-Y</code>) ready for UE5.</p>
+      </div>
+      <div class="mini">
+        <h3>Problem 3: Multi-Material Draw-Call Bloat</h3>
+        <p>Multi-part assemblies and scans often import with 3&ndash;6 separate materials per prop, multiplying engine draw calls.</p>
+        <p><strong>MeshForge-RS fix:</strong> Samples all source PBR textures (including source tangent normals) into 1 unified single-atlas 4-map PBR texture set + <code>96^3</code> voxel AO.</p>
+      </div>
+      <div class="mini">
+        <h3>Honest Scope Check Before Downloading</h3>
+        <ul>
+          <li>Best for props, hard-surface assets, photogrammetry, and static environment meshes.</li>
+          <li>Uses silhouette-preserving QEM + greedy quad pairing (~81&ndash;86% quads), not deformable facial edge-loop retopology.</li>
+        </ul>
+      </div>
+    </div>
+    <img class="shot" src="/assets/v110_showcase_03_hard_surface.jpg" alt="3-material assembly baked into single draw-call 2K PBR atlas in 1.17s"/>
+  </div>
+
+  <div class="card">
+    <h2>Verified Local CPU Pipeline Timings (0 GPU, 0 Cloud Uploads)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Asset</th>
+          <th>Raw Triangles</th>
+          <th>Cleaned 3-Tier LODs</th>
+          <th>Repair &amp; Output</th>
+          <th>Wall Time (48T CPU)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Textured Suzanne (GLB)</strong></td>
+          <td>62,976 tris</td>
+          <td>5,000 / 2,500 / 1,000</td>
+          <td>81.5% quads, 0 NM, 2K/1K/512 PBR, 0.35% RMS</td>
+          <td><strong>1.90 s</strong></td>
+        </tr>
+        <tr>
+          <td><strong>NIH 3D Heart (14-Node Scan)</strong></td>
+          <td>164,119 tris</td>
+          <td>8,000 / 3,999 / 1,599</td>
+          <td>16,180 degen &amp; 118 shards pruned, 0 NM, 96&sup3; voxel AO</td>
+          <td><strong>2.11 s</strong></td>
+        </tr>
+        <tr>
+          <td><strong>3-Material Hard-Surface Assembly</strong></td>
+          <td>120,704 tris</td>
+          <td>9,999 / 4,999 / 1,999</td>
+          <td>3 materials merged to 1 draw call, 0.24% RMS</td>
+          <td><strong>2.35 s</strong></td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="font-size:12.5px;color:var(--muted);margin:10px 0 0">Typical 8&ndash;16 thread desktop CPUs complete the same 2K 3-LOD pipeline in ~3&ndash;6 s.</p>
+  </div>
+
+  <div class="card">
+    <h2>2-Minute Workflow: Gate First, Then Bake</h2>
+    <p style="color:var(--muted);font-size:14px;margin:0 0 8px">Run the free MIT 10-gate QA CLI before or after optimization to fail broken assets deterministically in CI:</p>
+    <pre>python -m meshforge_qa_gate raw_meshy_prop.glb --preset ue5_prop --report-html qa.html
+# Exit codes: 0 PASS · 1 WARN · 2 BUDGET EXCEEDED · 3 GEOMETRY FAIL</pre>
+    <div class="cta-row" style="margin-top:16px">
+      <a class="btn btn-primary" href="https://github.com/ttthkim-hue/meshforge-qa-gate" target="_blank" rel="noopener">Free 10-Gate QA CLI (MIT)</a>
+      <a class="btn btn-ghost" href="/#visual-proof">Compare Unedited Before/After Renders</a>
+    </div>
+  </div>
+
+  <footer>
+    <span>Operated by Tae-hyung Kim (MeshForge Studio) · <a href="mailto:ttthkim@gmail.com">ttthkim@gmail.com</a></span>
+    <span><a href="/">Main Hub</a> · <a href="/trust.html">Trust &amp; SLA</a> · <a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a></span>
+  </footer>
+</div>
+</body>
+</html>

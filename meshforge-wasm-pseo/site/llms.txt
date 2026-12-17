@@ -2,10 +2,12 @@
 > Offline 3D asset QA gate & PBR pipeline (MeshForge Studio) + MIT local-first AI API billing forensics (AgentBill).
 
 - Main Hub & Client-Side GLB Preflight: https://meshforge-wasm-pseo.pages.dev/
+- AI Scan & Meshy/Tripo to UE5/Unity Optimization Guide: https://meshforge-wasm-pseo.pages.dev/meshy-tripo-to-ue5.html
 - Free 10-Gate GLB/OBJ QA Gate CLI ($0 MIT): https://github.com/ttthkim-hue/meshforge-qa-gate
 - Commercial License Verifier (Paddle + Edge KV): https://p8-paddle-license-worker.ttthkim.workers.dev/v1/license/verify
 - MeshForge Pro Team ($49/mo): Offline MeshForge-RS v1.1.0 Pro bundle (Blender 4.2-5.2+ extension + native Rust CLI + 4-tool local MCP) + meshforge_qa_gate CLI; private release bundle link emailed within 1 business day.
 - AgentBill (100% Free MIT Billing Forensics CLI/MCP/Web): https://ttthkim-hue.github.io/agentbill/ · https://github.com/ttthkim-hue/agentbill
+- AgentBill Synthetic Sample Audit Reports (PDF): https://meshforge-wasm-pseo.pages.dev/agentbill-samples.html
 - Trust & SLA: https://meshforge-wasm-pseo.pages.dev/trust.html
 - Terms & 14-Day Refund Policy: https://meshforge-wasm-pseo.pages.dev/terms.html
 - Privacy Policy: https://meshforge-wasm-pseo.pages.dev/privacy.html

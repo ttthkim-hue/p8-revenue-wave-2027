@@ -146,6 +146,19 @@
       padding: 28px 0 42px; border-top: 1px solid var(--border);
       color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between;
     }
+    .faq-list { display: grid; gap: 12px; }
+    details.faq-item {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px;
+    }
+    details.faq-item[open] { border-color: var(--ok); }
+    details.faq-item summary {
+      cursor: pointer; font-weight: 600; font-size: 15px; list-style: none;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after { content: "+"; color: var(--accent-hi); font-size: 18px; font-weight: 700; }
+    details.faq-item[open] summary::after { content: "−"; color: #6ee7b7; }
+    details.faq-item p { margin: 10px 0 0; font-size: 13.5px; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -158,6 +171,8 @@
       <a href="#benchmarks">Benchmarks</a>
       <a href="#pricing">Pricing</a>
       <a href="#license-verify">Verify License</a>
+      <a href="#faq">FAQ</a>
+      <a href="/meshy-tripo-to-ue5.html">AI Scan &rarr; UE5 Guide</a>
       <a href="#agentbill">AgentBill MIT</a>
       <a href="/agentbill-samples.html">Sample Audits</a>
       <a href="/trust.html">Trust &amp; SLA</a>
@@ -416,6 +431,45 @@
       </div>
     </section>
 
+    <section id="faq">
+      <h2>Frequently Asked Questions</h2>
+      <p class="sec-sub">Clear engineering scope, instant licensing, and local-only privacy guarantees.</p>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>How fast do I receive Pro bundles and how do I re-download later?</summary>
+          <p>
+            Immediately after Paddle checkout completes, an <code>MF-PRO-...</code> license key appears on screen and stores inside Cloudflare Edge KV.
+            Verified Pro archives (Windows x64, macOS arm64, Linux x64) are emailed within 1 business day, and once R2 auto-delivery is enabled, 1-hour HMAC-signed download buttons appear directly inside <a href="#license-verify">Verify License</a>.
+          </p>
+        </details>
+        <details class="faq-item">
+          <summary>What is the difference between Free Community (GPLv3) and Pro?</summary>
+          <p>
+            Community Edition includes the core Blender 4.2&ndash;5.2+ N-Panel, mesh repair, 3-tier per-LOD UV packing, 96&sup3; voxel AO, up to 2K 4-map PBR baking, and 6 workflow presets for <code>$0</code>.
+            Pro unlocks 4K PBR baking, headless folder batch automation, the 4-tool local MCP server, commercial seats, and VAT/GST invoices via Paddle.
+          </p>
+        </details>
+        <details class="faq-item">
+          <summary>Does MeshForge require a GPU, internet connection, or cloud upload?</summary>
+          <p>
+            No. The native Rust engine executes 100% offline on CPU across Windows, macOS Apple Silicon, and Linux, leaving GPUs free for viewport rendering and keeping client assets strictly local with zero runtime telemetry.
+          </p>
+        </details>
+        <details class="faq-item">
+          <summary>Is this a curvature-field facial character retopologizer?</summary>
+          <p>
+            No &mdash; MeshForge-RS performs silhouette-preserving QEM simplification plus greedy quad-pairing (~81&ndash;86% quads on props, environments, and hard-surface scans), automated cleanup, and multi-material PBR atlas baking. For deformable hero character facial loops, pair with Quad Remesher or RetopoFlow. Need engine-specific settings? Read the <a href="/meshy-tripo-to-ue5.html">AI Scan &rarr; UE5 / Unity Guide</a>.
+          </p>
+        </details>
+        <details class="faq-item">
+          <summary>What if I lose my license key or need a refund?</summary>
+          <p>
+            Look up or re-verify any key anytime in <a href="#license-verify">Verify License</a>, or email <a href="mailto:ttthkim@gmail.com">ttthkim@gmail.com</a> with your Paddle transaction ID (<code>txn_...</code>). All Paddle orders include a full 14-day refund policy.
+          </p>
+        </details>
+      </div>
+    </section>
+
     <section id="agentbill">
       <h2>Secondary Product: AgentBill (100% Free MIT)</h2>
       <p class="sec-sub">
@@ -446,6 +500,7 @@
     <span>Operated by Tae-hyung Kim (MeshForge Studio) · <a href="mailto:ttthkim@gmail.com">ttthkim@gmail.com</a> · 14-day refund policy via Paddle</span>
     <span>
       <a href="/trust.html">Trust &amp; SLA</a> ·
+      <a href="/meshy-tripo-to-ue5.html">AI Scan &rarr; UE5 Guide</a> ·
       <a href="/terms.html">Terms</a> ·
       <a href="/privacy.html">Privacy</a> ·
       <a href="/openapi.json">OpenAPI 3.1</a> ·
