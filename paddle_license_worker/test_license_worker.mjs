@@ -457,3 +457,203 @@ test("7. Mock Resend fulfillment email sends once, ignores webhook retries, fail
   assert.equal(failRes.status, 200);
   assert.equal((await failRes.json()).email_delivery, "failed");
 });
+
+test("8. /v1/events/recent and /v1/events/summary fail closed (503 unset, 401 bad token) and block PII", async () => {
+  const noAuthEnv = {
+    LICENSES_KV: makeMockKv(),
+    PADDLE_WEBHOOK_SECRET: "ev_wh",
+    LICENSE_SIGNING_SECRET: "ev_sign",
+  };
+  const r503 = await handleRequest(new Request("https://worker.local/v1/events/recent"), noAuthEnv);
+  assert.equal(r503.status, 503);
+  const s503 = await handleRequest(new Request("https://worker.local/v1/events/summary"), noAuthEnv);
+  assert.equal(s503.status, 503);
+
+  const env = { ...noAuthEnv, ADMIN_API_TOKEN: "adm_secret_token_99" };
+  const r401 = await handleRequest(
+    new Request("https://worker.local/v1/events/recent", { headers: { "x-admin-token": "wrong_token" } }),
+    env
+  );
+  assert.equal(r401.status, 401);
+
+  const payBody = JSON.stringify({
+    event_type: "transaction.completed",
+    data: {
+      id: "txn_ev_private_1234",
+      subscription_id: "sub_ev_private_1234",
+      customer: { email: "vip@hiddenbuyer.example" },
+      custom_data: { product_code: "meshforge" },
+    },
+  });
+  const whRes = await handleRequest(
+    new Request("https://worker.local/webhooks/paddle", {
+      method: "POST",
+      headers: { "paddle-signature": signPaddle(payBody, env.PADDLE_WEBHOOK_SECRET) },
+      body: payBody,
+    }),
+    env
+  );
+  assert.equal(whRes.status, 200);
+  const { license_key } = await whRes.json();
+
+  const okEvents = await handleRequest(
+    new Request("https://worker.local/v1/events/recent?limit=10", {
+      headers: { "x-admin-token": env.ADMIN_API_TOKEN },
+    }),
+    env
+  );
+  assert.equal(okEvents.status, 200);
+  assert.equal(okEvents.headers.get("cache-control"), "private, no-store");
+  const evText = await okEvents.text();
+  assert.equal(evText.includes("vip@hiddenbuyer.example"), false);
+  assert.equal(evText.includes(license_key), false);
+  const evJson = JSON.parse(evText);
+  assert.equal(evJson.events.length, 1);
+  assert.equal(evJson.events[0].product_code, "meshforge");
+  assert.equal(evJson.summary.paid_count, 1);
+});
+
+test("9. metrics:summary increments paid/refund/cancel idempotently and caps events:recent at 50", async () => {
+  const kv = makeMockKv();
+  const env = {
+    LICENSES_KV: kv,
+    PADDLE_WEBHOOK_SECRET: "idem_wh",
+    LICENSE_SIGNING_SECRET: "idem_sign",
+    ADMIN_API_TOKEN: "idem_admin",
+    MESHFORGE_INDIE_PRICE_ID: "pri_indie_29",
+  };
+  const postWebhook = async (obj) => {
+    const body = JSON.stringify(obj);
+    return handleRequest(
+      new Request("https://worker.local/webhooks/paddle", {
+        method: "POST",
+        headers: { "paddle-signature": signPaddle(body, env.PADDLE_WEBHOOK_SECRET) },
+        body,
+      }),
+      env
+    );
+  };
+
+  // Initial Team paid event + exact retry -> paid_count stays 1
+  const teamPay = {
+    event_type: "transaction.completed",
+    data: { id: "txn_idem_1", subscription_id: "sub_idem_1", custom_data: { product_code: "meshforge" } },
+  };
+  assert.equal((await postWebhook(teamPay)).status, 200);
+  assert.equal((await postWebhook(teamPay)).status, 200);
+
+  // Indie paid event + exact retry -> paid_count becomes 2
+  const indiePay = {
+    event_type: "transaction.completed",
+    data: { id: "txn_idem_2", items: [{ price: { id: "pri_indie_29" } }] },
+  };
+  assert.equal((await postWebhook(indiePay)).status, 200);
+  assert.equal((await postWebhook(indiePay)).status, 200);
+
+  // Refund team + retry -> refund_count stays 1
+  const refundPay = { event_type: "transaction.refunded", data: { id: "txn_idem_1", subscription_id: "sub_idem_1" } };
+  assert.equal((await postWebhook(refundPay)).status, 200);
+  assert.equal((await postWebhook(refundPay)).status, 200);
+
+  // Cancel sub_idem_3 twice -> cancel_count stays 1
+  const cancelPay = {
+    event_type: "subscription.canceled",
+    data: { subscription_id: "sub_idem_3", custom_data: { product_code: "meshforge" } },
+  };
+  assert.equal((await postWebhook(cancelPay)).status, 200);
+  assert.equal((await postWebhook(cancelPay)).status, 200);
+
+  const sumRes = await handleRequest(
+    new Request("https://worker.local/v1/events/summary", { headers: { "x-admin-token": env.ADMIN_API_TOKEN } }),
+    env
+  );
+  assert.equal(sumRes.status, 200);
+  const sumJson = await sumRes.json();
+  assert.equal(sumJson.summary.paid_count, 2);
+  assert.equal(sumJson.summary.refund_count, 1);
+  assert.equal(sumJson.summary.cancel_count, 1);
+  assert.equal(sumJson.summary.by_product.meshforge, 1);
+  assert.equal(sumJson.summary.by_product.meshforge_indie, 1);
+
+  // Ring buffer cap at 50 even after 55 total events
+  for (let i = 0; i < 52; i++) {
+    await postWebhook({
+      event_type: "transaction.completed",
+      data: { id: `txn_cap_${i}`, subscription_id: `sub_cap_${i}`, custom_data: { product_code: "meshforge" } },
+    });
+  }
+  const evCap = await (
+    await handleRequest(
+      new Request("https://worker.local/v1/events/recent?limit=50", { headers: { "x-admin-token": env.ADMIN_API_TOKEN } }),
+      env
+    )
+  ).json();
+  assert.equal(evCap.events.length, 50);
+  assert.equal(evCap.events[0].entity_ref, "...n_cap_51");
+});
+
+test("10. Owner alert fires once per paid/refund/cancel transition, skips retries, and enforces HTTPS", async () => {
+  const alertCalls = [];
+  const fetchImpl = async (url, init) => {
+    alertCalls.push({ url, body: JSON.parse(init.body) });
+    return new Response("ok", { status: 200 });
+  };
+  const env = {
+    LICENSES_KV: makeMockKv(),
+    PADDLE_WEBHOOK_SECRET: "al_wh",
+    LICENSE_SIGNING_SECRET: "al_sign",
+    OWNER_ALERT_WEBHOOK_URL: "https://alerts.example.invalid/hook",
+    RESEND_API_KEY: "re_test_key",
+    EMAIL_FROM: "MeshForge <noreply@example.com>",
+    OWNER_ALERT_EMAIL: "owner@example.com",
+  };
+  const send = async (obj, targetEnv = env, impl = fetchImpl) => {
+    const body = JSON.stringify(obj);
+    return handleRequest(
+      new Request("https://worker.local/webhooks/paddle", {
+        method: "POST",
+        headers: { "paddle-signature": signPaddle(body, targetEnv.PADDLE_WEBHOOK_SECRET) },
+        body,
+      }),
+      targetEnv,
+      { fetchImpl: impl }
+    );
+  };
+
+  // First paid transaction -> triggers 1 webhook + 1 Resend owner alert (no customer email in this payload)
+  const paidObj = {
+    event_type: "transaction.completed",
+    data: { id: "txn_al_1", subscription_id: "sub_al_1", custom_data: { product_code: "meshforge" } },
+  };
+  assert.equal((await send(paidObj)).status, 200);
+  assert.equal(alertCalls.length, 2);
+  // Retry does not re-alert
+  assert.equal((await send(paidObj)).status, 200);
+  assert.equal(alertCalls.length, 2);
+
+  // Refund -> triggers refund alert once
+  const refObj = { event_type: "transaction.refunded", data: { id: "txn_al_1", subscription_id: "sub_al_1" } };
+  assert.equal((await send(refObj)).status, 200);
+  assert.equal(alertCalls.length, 4);
+  assert.equal((await send(refObj)).status, 200);
+  assert.equal(alertCalls.length, 4);
+
+  // Insecure http:// webhook URL is ignored, failure stays HTTP 200
+  const httpCalls = [];
+  const insecureEnv = {
+    LICENSES_KV: makeMockKv(),
+    PADDLE_WEBHOOK_SECRET: "al_wh",
+    LICENSE_SIGNING_SECRET: "al_sign",
+    OWNER_ALERT_WEBHOOK_URL: "http://insecure.example.invalid/hook",
+  };
+  const resHttp = await send(
+    { event_type: "transaction.completed", data: { id: "txn_al_2", custom_data: { product_code: "meshforge" } } },
+    insecureEnv,
+    async (u) => {
+      httpCalls.push(u);
+      throw new Error("should_not_call_http");
+    }
+  );
+  assert.equal(resHttp.status, 200);
+  assert.equal(httpCalls.length, 0);
+});

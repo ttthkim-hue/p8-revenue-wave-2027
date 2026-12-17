@@ -14,6 +14,9 @@ id = "3755d1a443d941f5afafe756205203b0"
 # Optional Worker Secrets / Vars (configure via `wrangler secret put` or Cloudflare Dashboard):
 # - PADDLE_WEBHOOK_SECRET       (required)
 # - LICENSE_SIGNING_SECRET      (recommended dedicated HMAC secret)
+# - ADMIN_API_TOKEN             (fail-closed bearer token for GET /v1/events/recent & /v1/events/summary)
+# - OWNER_ALERT_WEBHOOK_URL     (optional HTTPS webhook URL for paid/refund/cancel alerts)
+# - OWNER_ALERT_EMAIL           (optional owner email when RESEND_API_KEY + EMAIL_FROM are configured)
 # - RESEND_API_KEY              (optional transactional license/link delivery)
 # - EMAIL_FROM                  (optional verified sender, e.g. "MeshForge Studio <noreply@yourdomain>")
 # - MESHFORGE_INDIE_PRICE_ID    (optional $29 one-time Paddle Price ID)
