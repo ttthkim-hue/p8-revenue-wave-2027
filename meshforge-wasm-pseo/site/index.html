@@ -12,7 +12,11 @@
   <meta property="og:title" content="MeshForge Studio — 3D Asset QA Gate &amp; Fast Offline PBR Pipeline"/>
   <meta property="og:description" content="Deterministic GLB/OBJ QA gate + offline Rust Blender pipeline for per-LOD UV-aligned 4-map PBR baking and 3-tier LODs."/>
   <meta property="og:url" content="https://meshforge-wasm-pseo.pages.dev/"/>
-  <meta name="twitter:card" content="summary"/>
+  <meta property="og:image" content="https://meshforge-wasm-pseo.pages.dev/assets/v110_showcase_01_textured_lods_pbr.jpg"/>
+  <meta property="og:image:width" content="1600"/>
+  <meta property="og:image:height" content="900"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:image" content="https://meshforge-wasm-pseo.pages.dev/assets/v110_showcase_01_textured_lods_pbr.jpg"/>
   <meta name="twitter:title" content="MeshForge Studio — 3D Asset QA Gate &amp; Fast Offline PBR Pipeline"/>
   <meta name="twitter:description" content="100% offline CPU 3D mesh repair, 3-tier UV-aligned LODs, single-atlas PBR baking, and automated CI QA gates."/>
   <script src="https://cdn.paddle.com/paddle/v2/paddle.js" defer></script>
@@ -124,6 +128,20 @@
       overflow: auto; font-size: 12.5px; color: #cbd5e1; margin: 12px 0 0;
     }
     .note { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+    .proof-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+    .proof-tab { padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg2); color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer; }
+    .proof-tab.active { border-color: var(--ok); color: #6ee7b7; background: rgba(16,185,129,.12); }
+    .proof-stage { position: relative; width: 100%; max-width: 860px; aspect-ratio: 4 / 3; margin: 0 auto; overflow: hidden; border-radius: 12px; border: 1px solid var(--border); background: #141a25; }
+    .proof-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; user-select: none; pointer-events: none; }
+    .proof-after { position: absolute; inset: 0; clip-path: inset(0 0 0 50%); }
+    .proof-divider { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: var(--ok); box-shadow: 0 0 10px rgba(16,185,129,.7); pointer-events: none; }
+    .proof-badge { position: absolute; top: 12px; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; color: #fff; pointer-events: none; }
+    .proof-badge.before { left: 12px; background: rgba(153,27,27,.9); }
+    .proof-badge.after { right: 12px; background: rgba(6,95,70,.9); }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 22px; }
+    .gallery figure { margin: 0; background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .gallery img { width: 100%; height: auto; display: block; }
+    .gallery figcaption { padding: 10px 14px; font-size: 12.5px; color: var(--muted); }
     footer {
       padding: 28px 0 42px; border-top: 1px solid var(--border);
       color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between;
@@ -136,10 +154,12 @@
     <a class="brand" href="/"><span class="dot"></span>MeshForge Studio</a>
     <nav class="nav">
       <a href="#inspector">GLB Preflight</a>
+      <a href="#visual-proof">Visual Proof</a>
       <a href="#benchmarks">Benchmarks</a>
       <a href="#pricing">Pricing</a>
       <a href="#license-verify">Verify License</a>
       <a href="#agentbill">AgentBill MIT</a>
+      <a href="/agentbill-samples.html">Sample Audits</a>
       <a href="/trust.html">Trust &amp; SLA</a>
     </nav>
   </header>
@@ -186,6 +206,51 @@
       </div>
     </section>
 
+    <section id="visual-proof">
+      <h2>Real Before / After Proof (Unedited Cycles CPU)</h2>
+      <p class="sec-sub">
+        Drag the slider across real Blender 5.2 Cycles AgX renders processed with <code>MeshForge-RS v1.1.0</code> on local CPU. Zero AI-generated wireframes.
+      </p>
+      <div class="card">
+        <div class="proof-tabs" id="proofTabs">
+          <button class="proof-tab active" data-proof="suz">Textured Suzanne (62,976 &rarr; 5,000)</button>
+          <button class="proof-tab" data-proof="heart">NIH Heart 14-Node Scan (164,119 &rarr; 8,000)</button>
+          <button class="proof-tab" data-proof="hs">3-Material Pod (50,752 &rarr; 8,000)</button>
+        </div>
+        <div class="proof-stage" id="proofStage">
+          <img id="proofBeforeImg" src="/assets/suz_raw.jpg" alt="Raw mesh before MeshForge-RS"/>
+          <div class="proof-after" id="proofAfterWrap">
+            <img id="proofAfterImg" src="/assets/suz_lod0.jpg" alt="LOD0 and PBR atlas after MeshForge-RS"/>
+          </div>
+          <div class="proof-divider" id="proofDivider"></div>
+          <span class="proof-badge before" id="proofBeforeLbl">BEFORE: Raw Textured GLB (62,976 tris)</span>
+          <span class="proof-badge after" id="proofAfterLbl">AFTER: LOD0 (5,000 tris) + 2K 4-Map PBR</span>
+        </div>
+        <div style="max-width:860px;margin:12px auto 0;display:flex;align-items:center;gap:14px">
+          <span style="font-size:12px;color:var(--muted)">Raw</span>
+          <input type="range" id="proofRange" min="5" max="95" value="50" style="flex:1;accent-color:#10b981"/>
+          <span style="font-size:12px;color:#6ee7b7">LOD0 PBR</span>
+        </div>
+        <p class="note" id="proofCaption" style="max-width:860px;margin:10px auto 0">
+          Textured Suzanne: 62,976 &rarr; 5,000 / 2,500 / 1,000 LODs · 0 non-manifold · 0.3478% RMS · 1.90–2.20 s CPU.
+        </p>
+      </div>
+      <div class="gallery">
+        <figure>
+          <img src="/assets/v110_showcase_01_textured_lods_pbr.jpg" alt="MeshForge-RS textured LODs showcase" loading="lazy"/>
+          <figcaption>Per-LOD UV packing (2K / 1K / 512px) prevents texture misalignment across LOD0/1/2.</figcaption>
+        </figure>
+        <figure>
+          <img src="/assets/v110_showcase_02_real_scan_164k_ao.jpg" alt="NIH Heart 14-node scan cleanup and 96-cubed voxel AO" loading="lazy"/>
+          <figcaption>NIH Heart 164K 14-node scan: 16,180 degen &amp; 118 shards pruned in 2.11 s with 96&sup3; voxel AO.</figcaption>
+        </figure>
+        <figure>
+          <img src="/assets/v110_showcase_03_hard_surface.jpg" alt="3-material assembly unified into 1 single-atlas PBR" loading="lazy"/>
+          <figcaption>3 separate materials merged into 1 single draw-call 2K PBR atlas in 1.17 s (85.3% quads, 0 NM).</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section id="benchmarks">
       <h2>Verified v1.1.0 Benchmarks (Unedited CPU Runs)</h2>
       <p class="sec-sub">
@@ -221,12 +286,44 @@
               <td><strong>2.11 s</strong></td>
             </tr>
             <tr>
-              <td><strong>3-Material Hard-Surface Assembly</strong></td>
+              <td><strong>3-Material Hard-Surface Assembly (Receipt)</strong></td>
               <td>120,704 tris / 3 materials</td>
               <td>9,999 / 4,999 / 1,999 tris</td>
               <td>81.5% quad-paired · <span class="tag tag-warn">2 non-manifold</span> · 1 atlas</td>
               <td>0.24%</td>
               <td><strong>2.35 s</strong></td>
+            </tr>
+            <tr>
+              <td><strong>3-Material Pod (Fresh CPU Run)</strong></td>
+              <td>50,752 tris / 3 materials</td>
+              <td>8,000 / 4,000 / 1,600 tris</td>
+              <td>85.3% quad-paired · <span class="tag tag-ok">0 non-manifold</span> · 1 atlas</td>
+              <td>0.41%</td>
+              <td><strong>1.17 s</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Hard-Surface Crate (Fresh CPU Run)</strong></td>
+              <td>110,592 tris</td>
+              <td>8,000 / 4,000 / 1,600 tris</td>
+              <td>85.75% quad-paired · <span class="tag tag-ok">0 non-manifold</span></td>
+              <td>0.50%</td>
+              <td><strong>2.32 s</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Dense Scan + 800 Orphan Shards</strong></td>
+              <td>252,704 tris</td>
+              <td>7,999 / 3,999 / 1,600 tris</td>
+              <td>8 degen &amp; 800 shards pruned · <span class="tag tag-ok">0 non-manifold</span></td>
+              <td>0.18%</td>
+              <td><strong>2.67 s</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Ultra-Dense 1M+ Scan Stress</strong></td>
+              <td>1,008,416 tris</td>
+              <td>7,999 / 3,999 / 1,600 tris</td>
+              <td>116 degen &amp; 800 shards pruned · <span class="tag tag-ok">0 non-manifold</span></td>
+              <td>0.08%</td>
+              <td><strong>13.81 s</strong></td>
             </tr>
           </tbody>
         </table>
@@ -234,6 +331,7 @@
       <p class="note">
         Unedited CPU-only runs on AMD Threadripper PRO 7965WX (48 threads, zero GPU, 2K/1K/512px per-LOD PBR). Standard 8–16 thread desktop CPUs typically complete the same 2K 3-LOD bake in ~3–6 s.
         MeshForge-RS targets props, scans, and environment kits (use manual RetopoFlow / Quad Remesher for deformable character facial edge loops).
+        Full reproducible metrics: <a href="https://github.com/ttthkim-hue/meshforge-rs/blob/main/BENCHMARKS.md" target="_blank" rel="noopener">BENCHMARKS.md</a>.
       </p>
     </section>
 
@@ -253,6 +351,7 @@
               <li>UE5, Mobile, Khronos AR &amp; AI Scan presets</li>
               <li>JSON receipt &amp; standalone HTML scorecard</li>
               <li>Deterministic CI exit codes (0 / 1 / 2 / 3)</li>
+              <li><code>MeshForge Prep</code> 100% pure-Python extension (Blender Extensions — Awaiting Review)</li>
             </ul>
           </div>
           <a class="btn btn-ghost" href="https://github.com/ttthkim-hue/meshforge-qa-gate" target="_blank" rel="noopener">Get Free CLI on GitHub</a>
@@ -270,7 +369,7 @@
               <li>One-time purchase via Superhive (listing review pending)</li>
             </ul>
           </div>
-          <a class="btn btn-ghost" href="mailto:ttthkim@gmail.com?subject=MeshForge-RS%20v1.1.0%20Indie%20Notification">Superhive v1.1.0 — Review Pending (Notify Me)</a>
+          <a class="btn btn-ghost" data-paddle-indie-cta href="mailto:ttthkim@gmail.com?subject=MeshForge-RS%20v1.1.0%20Indie%20Notification">Superhive v1.1.0 — Review Pending (Notify Me)</a>
         </article>
 
         <article class="card featured">
@@ -282,7 +381,7 @@
               <li>Instant license key via Paddle (MoR VAT/GST invoice) &amp; Cloudflare Edge KV</li>
               <li><code>MeshForge-RS v1.1.0</code> Pro offline bundle (Blender extension + native Rust CLI + 4-tool local MCP) + <code>meshforge_qa_gate</code> CLI</li>
               <li>4K per-LOD PBR baking, folder batching &amp; zero cloud dependency</li>
-              <li>Private release bundle download link emailed within 1 business day (Windows x64, macOS arm64 &amp; Linux x64 builds verified) · 14-day full refund</li>
+              <li>Private release bundle download link emailed within 1 business day (Windows x64, macOS arm64 &amp; Linux x64 builds verified); instant signed downloads appear automatically in the verify panel when active · 14-day full refund</li>
             </ul>
           </div>
           <button class="btn btn-ok" data-paddle-plan="meshforge">Subscribe $49/mo — Instant Key</button>
@@ -309,10 +408,11 @@
       <p class="sec-sub">Check active Paddle subscription status in real time against our Cloudflare Workers KV edge endpoint.</p>
       <div class="card">
         <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <input type="text" id="licKeyInput" placeholder="MF-PRO-XXXXXX-XXXXXX-XXXXXX" style="flex:1;min-width:240px"/>
+          <input type="text" id="licKeyInput" placeholder="MF-PRO-XXXXXX-XXXXXX-XXXXXX or MF-IND-..." style="flex:1;min-width:240px"/>
           <button class="btn btn-primary" id="verifyLicBtn">Verify Key</button>
         </div>
-        <pre id="licOut">Enter your MeshForge Pro license key (product_code: meshforge) to verify status...</pre>
+        <div id="licDownloads"></div>
+        <pre id="licOut">Enter your MeshForge Pro Team (MF-PRO-...) or Indie (MF-IND-...) license key to verify status...</pre>
       </div>
     </section>
 
@@ -333,6 +433,7 @@
             </ul>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn btn-ok" href="/agentbill-samples.html">View 3 Sample Audits (PDF)</a>
             <a class="btn btn-primary" href="https://ttthkim-hue.github.io/agentbill/" target="_blank" rel="noopener">Open Web Workstation</a>
             <a class="btn btn-ghost" href="https://github.com/ttthkim-hue/agentbill" target="_blank" rel="noopener">AgentBill on GitHub (MIT)</a>
           </div>
@@ -474,18 +575,84 @@
   document.getElementById("verifyLicBtn").addEventListener("click", async () => {
     const key = document.getElementById("licKeyInput").value.trim();
     const licOut = document.getElementById("licOut");
+    const licDownloads = document.getElementById("licDownloads");
+    licDownloads.textContent = "";
     if (!key) {
-      licOut.textContent = "Please enter a MeshForge Pro license key (MF-PRO-...).";
+      licOut.textContent = "Please enter a MeshForge license key (MF-PRO-... or MF-IND-...).";
       return;
     }
     licOut.textContent = "Checking Cloudflare Edge KV...";
     try {
-      const r = await window.P8Checkout.verify(key, "meshforge");
+      const r = await window.P8Checkout.verify(key);
+      if (r.body && r.body.downloads_ready) {
+        window.P8Checkout.renderDownloads(licDownloads, r.body.downloads);
+      }
       licOut.textContent = JSON.stringify({ http_status: r.status, ...r.body }, null, 2);
     } catch (err) {
       licOut.textContent = JSON.stringify({ ok: false, error: String(err) }, null, 2);
     }
   });
+
+  (() => {
+    const PROOF_ITEMS = {
+      suz: {
+        before: "/assets/suz_raw.jpg",
+        after: "/assets/suz_lod0.jpg",
+        aspect: "4 / 3",
+        beforeLbl: "BEFORE: Raw Textured GLB (62,976 tris)",
+        afterLbl: "AFTER: LOD0 (5,000 tris) + 2K 4-Map PBR",
+        caption: "Textured Suzanne: 62,976 -> 5,000 / 2,500 / 1,000 LODs · 0 non-manifold · 0.3478% RMS · 1.90–2.20 s CPU."
+      },
+      heart: {
+        before: "/assets/heart_raw.jpg",
+        after: "/assets/heart_lod0.jpg",
+        aspect: "4 / 3",
+        beforeLbl: "BEFORE: Raw Untextured 14-Node Scan (164,119 tris)",
+        afterLbl: "AFTER: LOD0 (8,000 tris) + 96^3 Voxel AO",
+        caption: "NIH Heart Scan (14 glTF Nodes): 164,119 -> 8,000 / 3,999 / 1,599 · 16,180 degen & 118 shards pruned in 2.11 s."
+      },
+      hs: {
+        before: "/assets/hs_raw.jpg",
+        after: "/assets/hs_lod0.jpg",
+        aspect: "16 / 9",
+        beforeLbl: "BEFORE: 3 Separate Materials (50,752 tris)",
+        afterLbl: "AFTER: LOD0 (8,000 tris) + 1 Unified 2K PBR Atlas",
+        caption: "3-Material Pod: 50,752 -> 8,000 / 4,000 / 1,600 LODs · 85.30% quads · 0 non-manifold · 0.4119% RMS · 1.17 s CPU."
+      }
+    };
+    const stage = document.getElementById("proofStage");
+    const beforeImg = document.getElementById("proofBeforeImg");
+    const afterImg = document.getElementById("proofAfterImg");
+    const afterWrap = document.getElementById("proofAfterWrap");
+    const divider = document.getElementById("proofDivider");
+    const beforeLbl = document.getElementById("proofBeforeLbl");
+    const afterLbl = document.getElementById("proofAfterLbl");
+    const caption = document.getElementById("proofCaption");
+    const slider = document.getElementById("proofRange");
+
+    function updateSplit(pct) {
+      afterWrap.style.clipPath = `inset(0 0 0 ${pct}%)`;
+      divider.style.left = `${pct}%`;
+    }
+    slider.addEventListener("input", () => updateSplit(Number(slider.value)));
+
+    document.querySelectorAll("[data-proof]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-proof");
+        const cfg = PROOF_ITEMS[key];
+        if (!cfg) return;
+        document.querySelectorAll("[data-proof]").forEach((b) => b.classList.toggle("active", b === btn));
+        stage.style.aspectRatio = cfg.aspect;
+        beforeImg.src = cfg.before;
+        afterImg.src = cfg.after;
+        beforeLbl.textContent = cfg.beforeLbl;
+        afterLbl.textContent = cfg.afterLbl;
+        caption.textContent = cfg.caption;
+        slider.value = "50";
+        updateSplit(50);
+      });
+    });
+  })();
 </script>
 </body>
 </html>

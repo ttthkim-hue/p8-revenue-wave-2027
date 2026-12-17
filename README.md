@@ -13,7 +13,7 @@ Production licensing hub, client-side GLB preflight landing page, and full v2.0.
 - **Paddle Edge License Worker**: `https://p8-paddle-license-worker.ttthkim.workers.dev` (`/health`, `GET /v1/license/lookup`, `POST /v1/license/verify`)
 - **MeshForge-RS Community Edition v1.1.0 (Free GPLv3 — Windows / macOS / Linux)**: https://github.com/ttthkim-hue/meshforge-rs
 - **Free Open QA Gate CLI (`meshforge_qa_gate`, MIT)**: https://github.com/ttthkim-hue/meshforge-qa-gate
-- **AgentBill Billing Forensics Suite (MIT)**: https://github.com/ttthkim-hue/agentbill · https://ttthkim-hue.github.io/agentbill/
+- **AgentBill Billing Forensics Suite (MIT)**: https://github.com/ttthkim-hue/agentbill · https://ttthkim-hue.github.io/agentbill/ · [3 Sample Audit PDFs](https://meshforge-wasm-pseo.pages.dev/agentbill-samples.html)
 - **Trust, Terms & Privacy**: [Trust & SLA](https://meshforge-wasm-pseo.pages.dev/trust.html) · [Terms](https://meshforge-wasm-pseo.pages.dev/terms.html) · [Privacy](https://meshforge-wasm-pseo.pages.dev/privacy.html) · [OpenAPI 3.1](https://meshforge-wasm-pseo.pages.dev/openapi.json)
 
 ## Commercial Licensing (MeshForge Pro Team)
@@ -21,7 +21,7 @@ Production licensing hub, client-side GLB preflight landing page, and full v2.0.
 | Tier | Scope | Pricing | Fulfillment |
 | :--- | :--- | :--- | :--- |
 | **Open QA Gate & Community Add-On** | 10-gate offline GLB/OBJ audit CLI (`meshforge_qa_gate`, MIT) + `MeshForge-RS` Community 2K PBR (GPLv3) | **$0** | Public GitHub repositories |
-| **MeshForge Pro Team** | Offline `MeshForge-RS v1.1.0` Pro bundle (Blender 4.2–5.2+ extension, native Rust CLI, 4-tool local MCP — Win/macOS/Linux) + `meshforge_qa_gate` | **$49/mo** (Paddle MoR) | Instant Cloudflare KV license key + private download link emailed within 1 business day (14-day refund policy) |
+| **MeshForge Pro Team** | Offline `MeshForge-RS v1.1.0` Pro bundle (Blender 4.2–5.2+ extension, native Rust CLI, 4-tool local MCP — Win/macOS/Linux) + `meshforge_qa_gate` | **$49/mo** (Paddle MoR) | Instant Cloudflare KV license key (`MF-PRO-`) + private link emailed within 1 business day (Worker v2.0 also supports expiring HMAC-SHA256 R2 signed downloads & optional `$29` `MF-IND-` one-time key verification; 14-day refund policy) |
 
 ## AgentBill Billing Forensics MCP Server (v2.0.0, 5 Tools)
 

@@ -1,9 +1,9 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "MeshForge Studio License Verification API",
-    "version": "1.1.0",
-    "description": "Cloudflare Workers KV license lookup and verification endpoints backed by Paddle Billing for MeshForge Pro Team ($49/mo).",
+    "title": "MeshForge Studio License & Bundle Delivery API",
+    "version": "2.0.0",
+    "description": "Cloudflare Workers KV license lookup, verification, and HMAC-SHA256 expiring R2 Pro bundle delivery backed by Paddle Billing for MeshForge Pro Team ($49/mo) and MeshForge Pro Indie ($29 one-time, when configured).",
     "contact": {
       "email": "ttthkim@gmail.com",
       "url": "https://meshforge-wasm-pseo.pages.dev/trust.html"
@@ -18,91 +18,81 @@
   "paths": {
     "/health": {
       "get": {
-        "summary": "Edge service health & KV binding check",
+        "summary": "Edge service health, KV/R2 binding, email, and tier readiness check",
         "responses": {
-          "200": {
-            "description": "Service healthy"
-          }
+          "200": { "description": "Service healthy" }
         }
       }
     },
     "/v1/license/verify": {
       "post": {
-        "summary": "Verify an active MeshForge Pro Team license key",
+        "summary": "Verify an active MeshForge Pro Team (MF-PRO) or Indie (MF-IND) license key",
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "license_key"
-                ],
+                "required": ["license_key"],
                 "properties": {
-                  "license_key": {
-                    "type": "string",
-                    "example": "MF-PRO-YOUR-KEY"
-                  },
-                  "product_code": {
-                    "type": "string",
-                    "enum": [
-                      "meshforge"
-                    ]
-                  }
+                  "license_key": { "type": "string", "example": "MF-PRO-YOUR-KEY" },
+                  "product_code": { "type": "string", "enum": ["meshforge", "meshforge_indie", "meshforge_any"] }
                 }
               }
             }
           }
         },
         "responses": {
-          "200": {
-            "description": "License is active and valid"
-          },
-          "400": {
-            "description": "Missing license_key or malformed JSON body"
-          },
-          "403": {
-            "description": "Inactive license status or product mismatch"
-          },
-          "404": {
-            "description": "License key not found"
-          }
+          "200": { "description": "License active; includes signed download links when PRO_BUNDLES R2 storage is bound" },
+          "400": { "description": "Missing license_key or malformed JSON body" },
+          "403": { "description": "Inactive/refunded/canceled license or product mismatch" },
+          "404": { "description": "License key not found" }
         }
       }
     },
     "/v1/license/lookup": {
       "get": {
-        "summary": "Lookup provisioned license key by Paddle transaction or subscription ID",
+        "summary": "Lookup provisioned license key and signed downloads by Paddle transaction or subscription ID",
         "parameters": [
-          {
-            "name": "tx",
-            "in": "query",
-            "required": false,
-            "description": "Paddle transaction ID (e.g., txn_...)",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "sub",
-            "in": "query",
-            "required": false,
-            "description": "Paddle subscription ID (e.g., sub_...)",
-            "schema": {
-              "type": "string"
-            }
-          }
+          { "name": "tx", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "sub", "in": "query", "required": false, "schema": { "type": "string" } }
         ],
         "responses": {
-          "200": {
-            "description": "Provisioned license record found"
-          },
-          "400": {
-            "description": "Missing both tx and sub query parameters"
-          },
-          "404": {
-            "description": "License record not found or still pending"
-          }
+          "200": { "description": "Provisioned license record found" },
+          "400": { "description": "Missing both tx and sub parameters" },
+          "404": { "description": "License record not found or pending" }
+        }
+      }
+    },
+    "/v1/license/downloads": {
+      "get": {
+        "summary": "Generate short-lived (1-hour) HMAC-SHA256 signed Pro bundle download URLs for an active license key",
+        "parameters": [
+          { "name": "key", "in": "query", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Returns downloads_ready flag and 3 OS bundle URLs when R2 is configured" },
+          "400": { "description": "Missing license key" },
+          "403": { "description": "Inactive, canceled, or refunded license" },
+          "404": { "description": "License key not found" }
+        }
+      }
+    },
+    "/v1/downloads/{platform}": {
+      "get": {
+        "summary": "Stream private Pro bundle ZIP after verifying HMAC signature, expiry, and active KV license status",
+        "parameters": [
+          { "name": "platform", "in": "path", "required": true, "schema": { "type": "string", "enum": ["windows_x64", "macos_arm64", "linux_x64"] } },
+          { "name": "key", "in": "query", "required": true, "schema": { "type": "string" } },
+          { "name": "exp", "in": "query", "required": true, "schema": { "type": "integer" } },
+          { "name": "sig", "in": "query", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "application/zip stream" },
+          "400": { "description": "Missing or invalid query parameters" },
+          "403": { "description": "Expired link, invalid HMAC signature, or inactive/refunded license" },
+          "404": { "description": "Unknown platform or missing R2 archive" },
+          "503": { "description": "Private R2 download storage not yet configured" }
         }
       }
     }

@@ -6,5 +6,18 @@ compatibility_date = "2026-12-01"
 binding = "LICENSES_KV"
 id = "3755d1a443d941f5afafe756205203b0"
 
+# Uncomment after creating the private Cloudflare R2 bucket and uploading Pro ZIPs:
+# [[r2_buckets]]
+# binding = "PRO_BUNDLES"
+# bucket_name = "meshforge-pro-bundles"
+
+# Optional Worker Secrets / Vars (configure via `wrangler secret put` or Cloudflare Dashboard):
+# - PADDLE_WEBHOOK_SECRET       (required)
+# - LICENSE_SIGNING_SECRET      (recommended dedicated HMAC secret)
+# - RESEND_API_KEY              (optional transactional license/link delivery)
+# - EMAIL_FROM                  (optional verified sender, e.g. "MeshForge Studio <noreply@yourdomain>")
+# - MESHFORGE_INDIE_PRICE_ID    (optional $29 one-time Paddle Price ID)
+# - MESHFORGE_INDIE_PRODUCT_ID  (optional $29 one-time Paddle Product ID)
+
 [vars]
 ENVIRONMENT = "production"
