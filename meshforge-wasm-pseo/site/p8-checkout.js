@@ -1,11 +1,11 @@
 // MeshForge Studio — Live Paddle.js v2 Checkout, Edge KV Verification & Expiring Bundle Downloads
 (() => {
   const WORKER_BASE = "https://p8-paddle-license-worker.ttthkim.workers.dev";
-  const PADDLE_CLIENT_TOKEN = "live_02f9850e2a1a6d72e5a201c238f";
+  const PADDLE_CLIENT_TOKEN = null;
 
   const PRICES = {
-    meshforge: "pri_01m9zdtdrgpq7mxf19v84xa9yj",
-    meshforge_indie: "pri_01ma17hbzfn2xneahn80dsaqpy",
+    meshforge: null,
+    meshforge_indie: null,
   };
 
   let initialized = false;
@@ -124,7 +124,7 @@
   }
 
   function initPaddle() {
-    if (initialized || typeof window.Paddle === "undefined") return;
+    if (!PADDLE_CLIENT_TOKEN || initialized || typeof window.Paddle === "undefined") return;
     window.Paddle.Initialize({
       token: PADDLE_CLIENT_TOKEN,
       eventCallback(evt) {
@@ -138,25 +138,8 @@
   }
 
   function openCheckout(productKeyOrPriceId, productCode) {
-    if (!Object.prototype.hasOwnProperty.call(PRICES, productKeyOrPriceId)) {
-      alert("This plan has been retired.");
-      return;
-    }
-    const priceId = PRICES[productKeyOrPriceId];
-    if (!priceId) {
-      alert("Direct Indie checkout is not yet enabled — email ttthkim@gmail.com or check Superhive.");
-      return;
-    }
-    initPaddle();
-    if (typeof window.Paddle === "undefined") {
-      alert("Paddle Checkout is loading. Please try again in a second.");
-      return;
-    }
-    window.Paddle.Checkout.open({
-      items: [{ priceId, quantity: 1 }],
-      customData: { product_code: productCode || productKeyOrPriceId },
-      settings: { displayMode: "overlay", theme: "dark", locale: "en" },
-    });
+    alert("Commercial checkout is currently paused by the owner.");
+    return;
   }
 
   async function verifyKey(key, productCode) {
@@ -193,10 +176,10 @@
   document.addEventListener("DOMContentLoaded", () => {
     initPaddle();
     document.querySelectorAll("[data-paddle-plan]").forEach((btn) => {
+      btn.disabled = true;
       btn.addEventListener("click", (e) => {
         e.preventDefault();
-        const plan = btn.getAttribute("data-paddle-plan");
-        openCheckout(plan, plan);
+        openCheckout("paused", "paused");
       });
     });
     if (PRICES.meshforge_indie) {
