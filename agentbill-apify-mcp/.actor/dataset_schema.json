@@ -1,0 +1,37 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "ok": { "type": "boolean" },
+      "median_usd": { "type": "number" },
+      "mad_usd": { "type": "number" },
+      "anomaly_count": { "type": "integer" },
+      "recommended_daily_cap_usd": { "type": "number" },
+      "ppe_event": { "type": "string" },
+      "ppe_usd": { "type": "number" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Audit Overview",
+      "transformation": {
+        "fields": [
+          "median_usd",
+          "mad_usd",
+          "anomaly_count",
+          "recommended_daily_cap_usd"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "median_usd": { "label": "Median (USD)", "format": "number" },
+          "mad_usd": { "label": "MAD (USD)", "format": "number" },
+          "anomaly_count": { "label": "Anomalies", "format": "number" },
+          "recommended_daily_cap_usd": { "label": "Recommended Cap (USD)", "format": "number" }
+        }
+      }
+    }
+  }
+}
